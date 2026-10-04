@@ -43,3 +43,6 @@ __pycache__/
 .env
 .env.local.claude
 .claude/
+
+# Local playtest exports and isolated import cache
+/build/

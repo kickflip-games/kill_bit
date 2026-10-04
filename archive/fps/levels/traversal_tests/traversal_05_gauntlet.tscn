@@ -1,0 +1,133 @@
+[gd_scene format=3]
+[ext_resource type="Script" path="res://levels/traversal_tests/traversal_room.gd" id="Room"]
+[ext_resource type="PackedScene" path="res://scenes/player/player.tscn" id="Player"]
+[ext_resource type="PackedScene" path="res://scenes/enemies/melee/enemy_melee.tscn" id="Melee"]
+[ext_resource type="PackedScene" path="res://scenes/enemies/shooter/enemy_shooter.tscn" id="Shooter"]
+[ext_resource type="PackedScene" path="res://levels/traversal_tests/reset_hazard.tscn" id="Hazard"]
+[ext_resource type="PackedScene" path="res://scenes/playtest/level_exit.tscn" id="Exit"]
+[ext_resource type="Material" path="res://scenes/shaders/noir_world.tres" id="NoirWorld"]
+[ext_resource type="Environment" path="res://scenes/shaders/noir_environment.tres" id="NoirEnvironment"]
+[sub_resource type="StandardMaterial3D" id="Stripe"]
+shading_mode = 0
+albedo_color = Color(0.95, 0.95, 0.95, 1)
+[node name="TraversalRoom" type="Node3D"]
+script = ExtResource("Room")
+challenge_name = "05 · COMBAT TRAVERSAL"
+route_hint = "Shoot to turn enemies RED, then hook. A second shot leaves a hookable corpse for 2 seconds."
+combat_room = true
+allow_air_dash = true
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = ExtResource("NoirEnvironment")
+[node name="Sun" type="DirectionalLight3D" parent="."]
+transform = Transform3D(0.70710295, 0.00039885938, 0.7071105, -0.3540515, 0.86581945, 0.35355932, -0.61208904, -0.5003564, 0.6123647, 0, 0, 0)
+light_color = Color(1, 0.98, 0.95, 1)
+light_energy = 1.0
+shadow_enabled = true
+shadow_bias = 10.0
+shadow_normal_bias = 10.0
+shadow_transmittance_bias = -16.0
+shadow_opacity = 0.42
+shadow_blur = 0.0
+sky_mode = 1
+[node name="Platforms" type="Node3D" parent="."]
+[node name="Platform0" type="CSGBox3D" parent="Platforms"]
+position = Vector3(0, -0.4, 2)
+size = Vector3(12, 0.8, 8)
+use_collision = true
+material = ExtResource("NoirWorld")
+[node name="LaunchEdge0" type="CSGBox3D" parent="Platforms"]
+position = Vector3(0, 0.025, -1.85)
+size = Vector3(21.6, 0.04, 0.3)
+material = SubResource("Stripe")
+[node name="Platform1" type="CSGBox3D" parent="Platforms"]
+position = Vector3(0, -0.4, -22)
+size = Vector3(10, 0.8, 8)
+use_collision = true
+material = ExtResource("NoirWorld")
+[node name="LaunchEdge1" type="CSGBox3D" parent="Platforms"]
+position = Vector3(0, 0.025, -25.85)
+size = Vector3(9.6, 0.04, 0.3)
+material = SubResource("Stripe")
+[node name="Platform2" type="CSGBox3D" parent="Platforms"]
+position = Vector3(0, -0.4, -48)
+size = Vector3(22, 0.8, 14)
+use_collision = true
+material = ExtResource("NoirWorld")
+[node name="LaunchEdge2" type="CSGBox3D" parent="Platforms"]
+position = Vector3(0, 0.025, -54.85)
+size = Vector3(21.6, 0.04, 0.3)
+material = SubResource("Stripe")
+[node name="Platform3" type="CSGBox3D" parent="Platforms"]
+position = Vector3(0, -0.4, -72)
+size = Vector3(20, 0.8, 24)
+use_collision = true
+material = ExtResource("NoirWorld")
+[node name="LaunchEdge3" type="CSGBox3D" parent="Platforms"]
+position = Vector3(0, 0.025, -79.85)
+size = Vector3(15.6, 0.04, 0.3)
+material = SubResource("Stripe")
+[node name="Anchors" type="Node3D" parent="."]
+[node name="Anchor1" parent="Anchors" instance=ExtResource("Shooter")]
+position = Vector3(0, 3, -12)
+traversal_anchor = true
+corpse_hook_grace = 2.0
+[node name="RouteNumber" type="Label3D" parent="Anchors/Anchor1"]
+position = Vector3(0, 2.5, 0)
+text = "1"
+font_size = 64
+pixel_size = 0.012
+billboard = 1
+no_depth_test = false
+modulate = Color(1, 1, 1, 1)
+[node name="Anchor2" parent="Anchors" instance=ExtResource("Shooter")]
+position = Vector3(3, 3.7, -34)
+traversal_anchor = true
+corpse_hook_grace = 2.0
+[node name="RouteNumber" type="Label3D" parent="Anchors/Anchor2"]
+position = Vector3(0, 2.5, 0)
+text = "2"
+font_size = 64
+pixel_size = 0.012
+billboard = 1
+no_depth_test = false
+modulate = Color(1, 1, 1, 1)
+[node name="Anchor3" parent="Anchors" instance=ExtResource("Shooter")]
+position = Vector3(-4, 3, -57)
+traversal_anchor = true
+corpse_hook_grace = 2.0
+[node name="RouteNumber" type="Label3D" parent="Anchors/Anchor3"]
+position = Vector3(0, 2.5, 0)
+text = "3"
+font_size = 64
+pixel_size = 0.012
+billboard = 1
+no_depth_test = false
+modulate = Color(1, 1, 1, 1)
+[node name="ResetHazard" parent="." instance=ExtResource("Hazard")]
+position = Vector3(0, -2, -35)
+[node name="PlayerSpawn" type="Node3D" parent="."]
+[node name="Player" parent="PlayerSpawn" instance=ExtResource("Player")]
+position = Vector3(0, 0.55, 3)
+traversal_test_mode = true
+[node name="ExitTrigger" parent="." instance=ExtResource("Exit")]
+position = Vector3(0, 1, -75)
+[node name="ExitMarker" type="Label3D" parent="."]
+position = Vector3(0, 3, -75)
+text = "EXIT"
+font_size = 64
+pixel_size = 0.015
+billboard = 1
+[node name="TrialOverlay" type="CanvasLayer" parent="."]
+layer = 5
+[node name="Stopwatch" type="Label" parent="TrialOverlay"]
+offset_left = 20.0
+offset_top = 40.0
+offset_right = 1150.0
+offset_bottom = 74.0
+theme_override_font_sizes/font_size = 24
+[node name="Hint" type="Label" parent="TrialOverlay"]
+offset_left = 20.0
+offset_top = 76.0
+offset_right = 1150.0
+offset_bottom = 148.0
+theme_override_font_sizes/font_size = 18

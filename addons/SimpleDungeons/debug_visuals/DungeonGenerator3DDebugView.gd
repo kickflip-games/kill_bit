@@ -8,6 +8,8 @@ var debug_alert : Node3D = null
 func update_visual():
 	var show_editor = Engine.is_editor_hint() and dungeon_generator.show_debug_in_editor
 	var show_game = not Engine.is_editor_hint() and dungeon_generator.show_debug_in_game
+	# Runtime flags wake this callback through the generator's setters.
+	set_process(Engine.is_editor_hint() or show_game)
 	if not show_editor and not show_game:
 		if wireframe_cube and is_instance_valid(wireframe_cube):
 			remove_child(wireframe_cube)

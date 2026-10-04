@@ -1,67 +1,25 @@
-[gd_scene format=3 uid="uid://giwqconkotrq"]
+[gd_scene load_steps=9 format=3 uid="uid://giwqconkotrq"]
 
-[ext_resource type="Script" uid="uid://71xguttnn0xj" path="res://scenes/player/player.gd" id="1_8afob"]
-[ext_resource type="PackedScene" uid="uid://d0b80m8yh32d4" path="res://scenes/general/health.tscn" id="2_dovo2"]
-[ext_resource type="PackedScene" uid="uid://b2gjcrk62b1x0" path="res://scenes/weapons/weapon.tscn" id="3_gmlin"]
-[ext_resource type="Script" uid="uid://bxqn8v7lvofxb" path="res://scenes/player/hud.gd" id="4_75vfm"]
-[ext_resource type="Texture2D" uid="uid://bwclduea7lrdp" path="res://scenes/player/hands.png" id="4_p47bc"]
-[ext_resource type="Script" uid="uid://du0fa3jydyrk7" path="res://addons/health_bar_x/runtime/health_bar_x_control.gd" id="5_healthbar_script"]
-[ext_resource type="Resource" path="res://scenes/player/health_bar_style.tres" id="5_bar_style"]
-[ext_resource type="Texture2D" uid="uid://b4hxf7cxdcl71" path="res://scenes/player/reticle.png" id="5_75vfm"]
-[ext_resource type="Texture2D" uid="uid://dsvuti1bko427" path="res://scenes/player/hurt_vignette.png" id="6_vignette"]
-[ext_resource type="Shader" uid="uid://v7ye1wic67u1" path="res://scenes/player/speedlines.gdshader" id="7_speedlines"]
+[ext_resource type="Script" path="res://scenes/player/player.gd" id="PlayerScript"]
+[ext_resource type="PackedScene" path="res://scenes/parkour/grapple_controller.tscn" id="Grapple"]
+[ext_resource type="Script" path="res://scenes/player/hud.gd" id="HudScript"]
+[ext_resource type="Shader" path="res://scenes/player/speedlines.gdshader" id="Speedlines"]
 
-[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_dovo2"]
+[sub_resource type="CapsuleShape3D" id="PlayerCapsule"]
 radius = 0.3515625
 height = 2.2180176
 
-[sub_resource type="Animation" id="Animation_5bwha"]
-length = 0.001
-tracks/0/type = "value"
-tracks/0/imported = false
-tracks/0/enabled = true
-tracks/0/path = NodePath("Control/GunSprite:frame")
-tracks/0/interp = 1
-tracks/0/loop_wrap = true
-tracks/0/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
-"update": 1,
-"values": [0]
-}
-
-[sub_resource type="Animation" id="Animation_xivtj"]
-resource_name = "shoot"
-length = 0.5
-tracks/0/type = "value"
-tracks/0/imported = false
-tracks/0/enabled = true
-tracks/0/path = NodePath("Control/GunSprite:frame")
-tracks/0/interp = 1
-tracks/0/loop_wrap = true
-tracks/0/keys = {
-"times": PackedFloat32Array(0, 0.13333334, 0.23333333, 0.33333334, 0.43333334),
-"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
-"update": 1,
-"values": [0, 1, 2, 3, 0]
-}
-
-[sub_resource type="AnimationLibrary" id="AnimationLibrary_xpwvb"]
-_data = {
-&"RESET": SubResource("Animation_5bwha"),
-&"shoot": SubResource("Animation_xivtj")
-}
-
-[sub_resource type="FastNoiseLite" id="FastNoiseLite_speed"]
+[sub_resource type="FastNoiseLite" id="SpeedNoise"]
 frequency = 0.05
 
-[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_speed"]
-noise = SubResource("FastNoiseLite_speed")
+[sub_resource type="NoiseTexture2D" id="SpeedTexture"]
+noise = SubResource("SpeedNoise")
 seamless = true
 
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_speed"]
-shader = ExtResource("7_speedlines")
-shader_parameter/noise = SubResource("NoiseTexture2D_speed")
+[sub_resource type="ShaderMaterial" id="SpeedMaterial"]
+resource_local_to_scene = true
+shader = ExtResource("Speedlines")
+shader_parameter/noise = SubResource("SpeedTexture")
 shader_parameter/line_color = Color(1, 1, 1, 0.85)
 shader_parameter/line_count = 0.5
 shader_parameter/line_density = 0.0
@@ -70,87 +28,31 @@ shader_parameter/mask_size = 0.1
 shader_parameter/mask_edge = 0.5
 shader_parameter/animation_speed = 10.0
 
-[node name="Player" type="CharacterBody3D" unique_id=865191397]
+[node name="Player" type="CharacterBody3D"]
 collision_layer = 4
-collision_mask = 35
-platform_floor_layers = 4278190081
-script = ExtResource("1_8afob")
+collision_mask = 1
+platform_floor_layers = 1
+script = ExtResource("PlayerScript")
+parkour_mode = true
 
-[node name="Camera3D" type="Camera3D" parent="." unique_id=1476398568]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.1516392, 0)
+[node name="Camera3D" type="Camera3D" parent="."]
+position = Vector3(0, 1.1516392, 0)
 
-[node name="Health" parent="." unique_id=1026362721 instance=ExtResource("2_dovo2")]
-
-[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=198619715]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.6090088, 0)
-shape = SubResource("CapsuleShape3D_dovo2")
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+position = Vector3(0, 0.6090088, 0)
+shape = SubResource("PlayerCapsule")
 debug_color = Color(0.9137255, 0, 0.13333334, 1)
 
-[node name="Weapon" parent="." unique_id=1064344690 instance=ExtResource("3_gmlin")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.31992096, 0)
+[node name="Grapple" parent="." instance=ExtResource("Grapple")]
+position = Vector3(0, 0.31992096, 0)
 
-[node name="Hud" type="CanvasLayer" parent="." unique_id=920206850]
+[node name="Hud" type="CanvasLayer" parent="."]
 process_mode = 3
-script = ExtResource("4_75vfm")
+script = ExtResource("HudScript")
 
-[node name="Control" type="Control" parent="Hud" unique_id=187724588]
-layout_mode = 3
-anchors_preset = 7
-anchor_left = 0.5
-anchor_top = 1.0
-anchor_right = 0.5
-anchor_bottom = 1.0
-offset_left = -20.0
-offset_top = -40.0
-offset_right = 20.0
-grow_horizontal = 2
-grow_vertical = 0
-metadata/_edit_use_anchors_ = true
-
-[node name="GunSprite" type="Sprite2D" parent="Hud/Control" unique_id=1798048827]
-position = Vector2(161, -214)
-texture = ExtResource("4_p47bc")
-hframes = 4
-
-[node name="Reticle" type="TextureRect" parent="Hud" unique_id=120212973]
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = -20.0
-offset_top = -20.0
-offset_right = 20.0
-offset_bottom = 20.0
-grow_horizontal = 2
-grow_vertical = 2
-texture = ExtResource("5_75vfm")
-metadata/_edit_use_anchors_ = true
-
-[node name="AnimationPlayer" type="AnimationPlayer" parent="Hud" unique_id=998041333]
-libraries/ = SubResource("AnimationLibrary_xpwvb")
-
-[node name="HealthBar" type="Control" parent="Hud" unique_id=999000001]
-script = ExtResource("5_healthbar_script")
-custom_minimum_size = Vector2(160, 20)
-offset_right = 160.0
-offset_bottom = 20.0
-style = ExtResource("5_bar_style")
-
-[node name="AmmoLabel" type="Label" parent="Hud" unique_id=999000004]
-anchors_preset = 1
-anchor_left = 1.0
-anchor_right = 1.0
-offset_left = -150.0
-offset_bottom = 40.0
-grow_horizontal = 0
-theme_override_font_sizes/font_size = 32
-text = "30/30"
-horizontal_alignment = 2
-
-[node name="SpeedlinesOverlay" type="ColorRect" parent="Hud" unique_id=999000003]
+[node name="SpeedlinesOverlay" type="ColorRect" parent="Hud"]
 visible = false
-material = SubResource("ShaderMaterial_speed")
+material = SubResource("SpeedMaterial")
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
@@ -159,56 +61,7 @@ grow_vertical = 2
 mouse_filter = 2
 color = Color(0, 0, 0, 0)
 
-[node name="VignetteOverlay" type="TextureRect" parent="Hud" unique_id=999000002]
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-texture = ExtResource("6_vignette")
-expand_mode = 1
-
-[node name="StartScreen" type="Control" parent="Hud" unique_id=443327008]
-layout_mode = 3
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-
-[node name="PanelContainer" type="PanelContainer" parent="Hud/StartScreen" unique_id=1939150239]
-layout_mode = 1
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = -190.0
-offset_top = -140.0
-offset_right = 190.0
-offset_bottom = 140.0
-grow_horizontal = 2
-grow_vertical = 2
-
-[node name="VBoxContainer" type="VBoxContainer" parent="Hud/StartScreen/PanelContainer" unique_id=194442825]
-layout_mode = 2
-theme_override_constants/separation = 16
-
-[node name="GameLogo" type="Label" parent="Hud/StartScreen/PanelContainer/VBoxContainer" unique_id=939579032]
-layout_mode = 2
-theme_override_font_sizes/font_size = 36
-text = "FPS 2D"
-horizontal_alignment = 1
-
-[node name="StartButton" type="Button" parent="Hud/StartScreen/PanelContainer/VBoxContainer" unique_id=2053734307]
-layout_mode = 2
-text = "Start"
-
-[node name="OptionsButton" type="Button" parent="Hud/StartScreen/PanelContainer/VBoxContainer" unique_id=1708959119]
-layout_mode = 2
-text = "Options"
-
-[node name="PauseScreen" type="Control" parent="Hud" unique_id=888000001]
+[node name="PauseScreen" type="Control" parent="Hud"]
 process_mode = 3
 visible = false
 layout_mode = 3
@@ -218,71 +71,38 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="PanelContainer" type="PanelContainer" parent="Hud/PauseScreen" unique_id=888000002]
+[node name="PanelContainer" type="PanelContainer" parent="Hud/PauseScreen"]
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -160.0
-offset_top = -100.0
-offset_right = 160.0
-offset_bottom = 100.0
+offset_left = -200.0
+offset_top = -175.0
+offset_right = 200.0
+offset_bottom = 175.0
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="VBoxContainer" type="VBoxContainer" parent="Hud/PauseScreen/PanelContainer" unique_id=888000003]
+[node name="VBoxContainer" type="VBoxContainer" parent="Hud/PauseScreen/PanelContainer"]
 layout_mode = 2
 theme_override_constants/separation = 16
 
-[node name="PauseTitle" type="Label" parent="Hud/PauseScreen/PanelContainer/VBoxContainer" unique_id=888000004]
+[node name="PauseTitle" type="Label" parent="Hud/PauseScreen/PanelContainer/VBoxContainer"]
 layout_mode = 2
-theme_override_font_sizes/font_size = 34
-text = "Paused"
+theme_override_font_sizes/font_size = 32
+text = "PAUSED"
 horizontal_alignment = 1
 
-[node name="ResumeButton" type="Button" parent="Hud/PauseScreen/PanelContainer/VBoxContainer" unique_id=888000005]
+[node name="ResumeButton" type="Button" parent="Hud/PauseScreen/PanelContainer/VBoxContainer"]
 layout_mode = 2
-text = "Resume"
+text = "RESUME"
 
-[node name="QuitButton" type="Button" parent="Hud/PauseScreen/PanelContainer/VBoxContainer" unique_id=888000006]
+[node name="RetryButton" type="Button" parent="Hud/PauseScreen/PanelContainer/VBoxContainer"]
 layout_mode = 2
-text = "Quit to Menu"
+text = "RETRY COURSE"
 
-[node name="EndScreen" type="Control" parent="Hud" unique_id=401472792]
-visible = false
-layout_mode = 3
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-
-[node name="PanelContainer" type="PanelContainer" parent="Hud/EndScreen" unique_id=376127903]
-layout_mode = 1
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = -180.0
-offset_top = -110.0
-offset_right = 180.0
-offset_bottom = 110.0
-grow_horizontal = 2
-grow_vertical = 2
-
-[node name="VBoxContainer" type="VBoxContainer" parent="Hud/EndScreen/PanelContainer" unique_id=2138988754]
+[node name="QuitButton" type="Button" parent="Hud/PauseScreen/PanelContainer/VBoxContainer"]
 layout_mode = 2
-theme_override_constants/separation = 14
-
-[node name="EndTitle" type="Label" parent="Hud/EndScreen/PanelContainer/VBoxContainer" unique_id=2722641]
-layout_mode = 2
-theme_override_font_sizes/font_size = 34
-text = "You Died"
-horizontal_alignment = 1
-
-[node name="RestartButton" type="Button" parent="Hud/EndScreen/PanelContainer/VBoxContainer" unique_id=1706870965]
-layout_mode = 2
-text = "Restart"
+text = "COURSES"

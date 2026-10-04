@@ -95,12 +95,20 @@ enum AStarHeuristics { NONE_DIJKSTRAS = 0, MANHATTAN = 1, EUCLIDEAN = 2 }
 
 @export_group("Debug options")
 @export var show_debug_in_editor : bool = true
-@export var show_debug_in_game : bool = false
+@export var show_debug_in_game : bool = false:
+	set(value):
+		show_debug_in_game = value
+		if is_inside_tree() and not Engine.is_editor_hint() and is_instance_valid(_debug_view):
+			_debug_view.update_visual.call_deferred()
 ## Whether to place the dungeon rooms so far even if the generation failed.
 @export var place_even_if_fail : bool = false
 @export var visualize_generation_progress : bool = false
 # By default hide debug after gen. Othewise will lag.
-@export var hide_debug_visuals_for_all_generated_rooms : bool = true
+@export var hide_debug_visuals_for_all_generated_rooms : bool = true:
+	set(value):
+		hide_debug_visuals_for_all_generated_rooms = value
+		if is_inside_tree() and not Engine.is_editor_hint():
+			_refresh_room_debug_views.call_deferred()
 @export var cycle_debug_draw_when_press_n : bool = false
 ## A timer will be called with this wait time for the next iteration of the generation loop
 @export_range(0, 1000, 1, "or_greater", "suffix:ms") var visualize_generation_wait_between_iterations : int = 100
@@ -118,6 +126,11 @@ func _input(event):
 		vp.debug_draw = (vp.debug_draw + 1 ) % 4
 
 var _debug_view = null
+func _refresh_room_debug_views():
+	for room in get_all_placed_and_preplaced_rooms():
+		if is_instance_valid(room._debug_view):
+			room._debug_view.update_visual()
+
 func add_debug_view_if_not_exist():
 	if not _debug_view:
 		_debug_view = preload("res://addons/SimpleDungeons/debug_visuals/DungeonGenerator3DDebugView.gd").new()
@@ -296,34 +309,11 @@ func _finalize_rooms(ready_callback = null) -> void:
 	if not rooms_container.is_inside_tree():
 		add_child(rooms_container)
 	rooms_container.owner = self.owner
-	var prev_quick_room_check_dict := _quick_room_check_dict if _quick_room_check_dict else {}
-	var prev_quick_corridors_check_dict := _quick_corridors_check_dict if _quick_corridors_check_dict else {}
-	_quick_room_check_dict = {}
-	_quick_corridors_check_dict = {}
-	var virtual_to_real: Dictionary = {}
 	for room in _rooms_placed.slice(0):
 		_rooms_placed.erase(room)
 		var unvirtualized = room.unvirtualize_and_free_clone_if_needed(rooms_container)
 		unvirtualized.owner = self.owner
 		_rooms_placed.push_back(unvirtualized)
-		virtual_to_real[room] = unvirtualized
-
-	for pos in prev_quick_room_check_dict:
-		_quick_room_check_dict[pos] = virtual_to_real.get(prev_quick_room_check_dict[pos], prev_quick_room_check_dict[pos])
-	for pos in prev_quick_corridors_check_dict:
-		_quick_corridors_check_dict[pos] = virtual_to_real.get(prev_quick_corridors_check_dict[pos], prev_quick_corridors_check_dict[pos])
-
-	for room in _rooms_placed:
-		var aabbi = room.get_grid_aabbi(false)
-		for x in aabbi.size.x: for y in aabbi.size.y: for z in aabbi.size.z:
-			var pos = aabbi.position + Vector3i(x, y, z)
-			if not _quick_room_check_dict.has(pos) and not _quick_corridors_check_dict.has(pos):
-				_quick_room_check_dict[pos] = room
-
-	for preplaced_room in get_preplaced_rooms():
-		var aabbi = preplaced_room.get_grid_aabbi(false)
-		for x in aabbi.size.x: for y in aabbi.size.y: for z in aabbi.size.z:
-			_quick_room_check_dict[aabbi.position + Vector3i(x, y, z)] = preplaced_room
 	for room in room_instances:
 		if room and is_instance_valid(room):
 			room.queue_free()
@@ -363,6 +353,8 @@ func _emit_done_signals():
 	for preplaced_room in find_children("*", "DungeonRoom3D", false):
 		preplaced_room.dungeon_done_generating.emit()
 	print("DungeonGenerator3D finished generating.")
+	for room in room_instances:
+		room.queue_free()
 	done_generating.emit()
 
 func _emit_failed_signal(): # So I can call_deferred
@@ -872,12 +864,7 @@ func get_room_at_pos(grid_pos : Vector3i) -> DungeonRoom3D:
 	if stage > BuildStage.CONNECT_ROOMS:
 		 # Can use these vars for speedup if past the connect rooms stage where we set them
 		var quick_check = _quick_room_check_dict.get(grid_pos)
-		if quick_check and is_instance_valid(quick_check):
-			return quick_check
-		var quick_corridor = _quick_corridors_check_dict.get(grid_pos)
-		if quick_corridor and is_instance_valid(quick_corridor):
-			return quick_corridor
-		return null
+		return quick_check if quick_check else _quick_corridors_check_dict.get(grid_pos)
 	for room in get_all_placed_and_preplaced_rooms():
 		if room.get_grid_aabbi(false).contains_point(grid_pos):
 			return room

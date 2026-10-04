@@ -39,7 +39,11 @@ func _validate_property(property: Dictionary):
 
 @export_group("Debug view")
 @export var show_debug_in_editor : bool = true
-@export var show_debug_in_game : bool = false
+@export var show_debug_in_game : bool = false:
+	set(value):
+		show_debug_in_game = value
+		if is_inside_tree() and not Engine.is_editor_hint() and is_instance_valid(_debug_view):
+			_debug_view.update_visual.call_deferred()
 ## For internal debug use only
 @export var show_grid_aabb_with_doors : bool = false
 
@@ -89,10 +93,6 @@ func _ready():
 			dungeon_generator = get_parent()
 		if get_parent().get_parent() is DungeonGenerator3D:
 			dungeon_generator = get_parent().get_parent()
-	if Engine.is_editor_hint():
-		return
-
-func _process(delta):
 	if Engine.is_editor_hint():
 		return
 

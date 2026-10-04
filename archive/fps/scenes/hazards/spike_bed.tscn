@@ -1,0 +1,43 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scenes/hazards/spike_bed.gd" id="1"]
+[ext_resource type="Script" path="res://scenes/general/hurtbox.gd" id="2"]
+
+[sub_resource type="BoxShape3D" id="DamageShape"]
+size = Vector3(4.6, 0.6, 2.6)
+
+[sub_resource type="BoxMesh" id="BedMesh"]
+size = Vector3(5, 0.08, 3)
+
+[sub_resource type="StandardMaterial3D" id="BedMaterial"]
+albedo_color = Color(0.65, 0.015, 0.015, 1)
+shading_mode = 0
+
+[node name="SpikeBed" type="Node3D"]
+script = ExtResource("1")
+
+[node name="Bed" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0.04, 0)
+mesh = SubResource("BedMesh")
+material_override = SubResource("BedMaterial")
+
+[node name="Hurtbox" type="Area3D" parent="."]
+position = Vector3(0, 0.3, 0)
+collision_layer = 0
+collision_mask = 4
+monitorable = false
+script = ExtResource("2")
+damage = 1
+delete_after = false
+repeat_cooldown = 1.0
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Hurtbox"]
+shape = SubResource("DamageShape")
+
+[node name="Warning" type="Label3D" parent="."]
+position = Vector3(0, 0.1, 1.95)
+rotation_degrees = Vector3(-90, 0, 0)
+text = "SPIKES / JUMP OR GO AROUND"
+font_size = 48
+pixel_size = 0.003
+outline_size = 8

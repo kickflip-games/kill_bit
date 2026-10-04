@@ -1,0 +1,3160 @@
+{
+  "description": "Source snapshot before extracting the parkour-only project; shared dependencies retained for recovery. No build/import cache or Git metadata.",
+  "files": [
+    {
+      "path": "AGENTS.md",
+      "sha256": "19c1ac99a426c32d6a481564e5900ff6f1230c5e5ac0c185e67c4a5dc5a627c0",
+      "bytes": 6752
+    },
+    {
+      "path": "CLAUDE.md",
+      "sha256": "2547fe07f61b6b42d1f7eace08794c215f06c4fa267151d14c12236a28a2de76",
+      "bytes": 6890
+    },
+    {
+      "path": "PLAYTEST.md",
+      "sha256": "f7d4983c4333fe444816af3d974928522fe87e3126227d2395ef24151fc6511d",
+      "bytes": 3215
+    },
+    {
+      "path": "README.md",
+      "sha256": "f059b9305293f00c17304de2dde925778c866ec77366def251f7fbb57affb354",
+      "bytes": 1149
+    },
+    {
+      "path": "addons/decal_compatibility/Decal.svg",
+      "sha256": "cff21779d94fc28bda0b3a0ad3fc431e84f663f0cb9e3d8290134f377a317263",
+      "bytes": 290
+    },
+    {
+      "path": "addons/decal_compatibility/Decal.svg.import",
+      "sha256": "1ce7eae4fa1cdce33682ac5245c44727e28d305eba455979ac64c470312b6d1a",
+      "bytes": 1043
+    },
+    {
+      "path": "addons/decal_compatibility/decal.gdshader",
+      "sha256": "65adb74cf64c6f0db31b9faced52ba1b981417c4fe792a6d8ef206095ab4dcb3",
+      "bytes": 3771
+    },
+    {
+      "path": "addons/decal_compatibility/decal.gdshader.uid",
+      "sha256": "8920c2ed59826a538e73746a8b6f6e05d8258adf447c950faf80979120493e3b",
+      "bytes": 19
+    },
+    {
+      "path": "addons/decal_compatibility/decal_compatibility.gd",
+      "sha256": "edfa1ba62f0d226240c98e3614660fc30a701b7fe7f9475e8f947b82f47d42a2",
+      "bytes": 4358
+    },
+    {
+      "path": "addons/decal_compatibility/decal_compatibility.gd.uid",
+      "sha256": "4a4bbd5084667805cd105970a741215ad4e42e7db410cb2761dfdeda859712de",
+      "bytes": 19
+    },
+    {
+      "path": "addons/decal_compatibility/decal_compatibility_plugin.gd",
+      "sha256": "7618e939fe8ad294804b939b52df5e88f9c2cad690f1e2e452d821243cc83957",
+      "bytes": 818
+    },
+    {
+      "path": "addons/decal_compatibility/decal_compatibility_plugin.gd.uid",
+      "sha256": "a7cdb88973371813d1918e47fcb5bf41d8914d1d83e49e2fd426d74ca8cf424c",
+      "bytes": 19
+    },
+    {
+      "path": "addons/decal_compatibility/decal_instance.gdshader",
+      "sha256": "13f9ffe6a83700472d80aa0371195de36b307ff56a8112253a3c3149a4d2ad01",
+      "bytes": 3512
+    },
+    {
+      "path": "addons/decal_compatibility/decal_instance.gdshader.uid",
+      "sha256": "e7417e7929cdd139f4a617d2e32286765bdba525a6f47946d9ce8014f6c62746",
+      "bytes": 19
+    },
+    {
+      "path": "addons/decal_compatibility/decal_instance_compatibility.gd",
+      "sha256": "d5e72982ef882aee2c079a6d1b9372c46972a5f9b346db6844de86739b3ff329",
+      "bytes": 6796
+    },
+    {
+      "path": "addons/decal_compatibility/decal_instance_compatibility.gd.uid",
+      "sha256": "52489f1e2cb59e753e474a86b1b6fe589fa0ce9a9583c6ec748f95dfa5c10e96",
+      "bytes": 20
+    },
+    {
+      "path": "addons/decal_compatibility/plugin.cfg",
+      "sha256": "465dac67899b568e8a8a58d10a1043b4471583b76614cf6430dd46cc5c97767c",
+      "bytes": 184
+    },
+    {
+      "path": "addons/godot_ai/LICENSE",
+      "sha256": "f2afe4af4ec80c453ca34704bc61d5d24a9bd948d365ca22699cabb8b4a18308",
+      "bytes": 1078
+    },
+    {
+      "path": "addons/godot_ai/README.md",
+      "sha256": "696c7e4994cf412400bb2ab25cf45d73cfba5fb1a5cc77957efbde1d6719c705",
+      "bytes": 1659
+    },
+    {
+      "path": "addons/godot_ai/client_configurator.gd",
+      "sha256": "ba94d579dabfeda3c3982abd87eb7a32bca1994ce559967fa414a0640ced059e",
+      "bytes": 80058
+    },
+    {
+      "path": "addons/godot_ai/client_configurator.gd.uid",
+      "sha256": "b11391096156780923df61e627d9241a691efd13330aaa0d69c44de3e91f9ccd",
+      "bytes": 19
+    },
+    {
+      "path": "addons/godot_ai/clients/_atomic_write.gd",
+      "sha256": "cf9ecc9389eb6a4bcabdaf789216440120be5aa38ae57ac26bbd241b580b4740",
+      "bytes": 10275
+    },
+    {
+      "path": "addons/godot_ai/clients/_atomic_write.gd.uid",
+      "sha256": "69d170b100e1477dc969d937664bf32e9f1a41448fbddae997616e4d549f857b",
+      "bytes": 19
+    },
+    {
+      "path": "addons/godot_ai/clients/_base.gd",
+      "sha256": "3cf95bfd6f54272d0bc9fc60b71c2926df4f18a34931d6af8e02ac9714891bb8",
+      "bytes": 22770
+    },
+    {
+      "path": "addons/godot_ai/clients/_base.gd.uid",
+      "sha256": "6ad5fd0be314b164e5a501aaf4afff8c17d3c406e4931b3d490fa55ed9399d75",
+      "bytes": 20
+    },
+    {
+      "path": "addons/godot_ai/clients/_cli_exec.gd",
+      "sha256": "18c55e7c7b93dd101c879576c1e7342d1aecdbc48bc9188f58e90bb8f5d51668",
+      "bytes": 5936
+    },
+    {
+      "path": "addons/godot_ai/clients/_cli_exec.gd.uid",
+      "sha256": "0a011c6ccf204f647bb410e812452397b8d9d3f82e98e9c8c43255e8a8db43be",
+      "bytes": 20
+    },
+    {
+      "path": "addons/godot_ai/clients/_cli_finder.gd",
+      "sha256": "66ec387838fe5c574188ff6d57655ca30c32e992e445e7e1ab2fc957d1b3190c",
+      "bytes": 6820
+    },
+    {
+      "path": "addons/godot_ai/clients/_cli_finder.gd.uid",
+      "sha256": "844ed9a1cb168c6fa4a2ad7369a0b9e2b317a8845780fa551f0ddeb31035d4c7",
+      "bytes": 20
+    },
+    {
+      "path": "addons/godot_ai/clients/_cli_strategy.gd",
+      "sha256": "074dbd63b87dd8b6b5e4ea7b0800908e94e143e9562bcf36c88a20aae6eaee90",
+      "bytes": 17145
+    },
+    {
+      "path": "addons/godot_ai/clients/_cli_strategy.gd.uid",
+      "sha256": "7ea94aa0a18f18001abe6c039d3f9101a20211dafe616bde1171de42e8878188",
+      "bytes": 20
+    },
+    {
+      "path": "addons/godot_ai/clients/_dsh_strategy.gd",
+      "sha256": "5bbd0b4c7ffbab2e66d3fc4d08db0077a355d3e37230681aa09649573f9500fe",
+      "bytes": 31196
+    },
+    {
+      "path": "addons/godot_ai/clients/_dsh_strategy.gd.uid",
+      "sha256": "b603679cc9d3071b0029da2200a85ecbe367bc9f03fb1e352eceb544ebe1f4a1",
+      "bytes": 20
+    },
+    {
+      "path": "addons/godot_ai/clients/_json_strategy.gd",
+      "sha256": "658f81fa2309537730223673df0c34fc7f8ccd964b68557cdaca508c0aff499b",
+      "bytes": 43130
+    },
+    {
+      "path": "addons/godot_ai/clients/_json_strategy.gd.uid",
+      "sha256": "0d7613d1a25a2637491759c219cdad8610156f840258238df5728eb18523a49d",
+      "bytes": 19
+    },
+    {
+      "path": "addons/godot_ai/clients/_manual_command.gd",
+      "sha256": "6f5594a5e85444a684a5e65d464b9f1e5dd102bf19672860824d087296f6beac",
+      "bytes": 17538
+    },
+    {
+      "path": "addons/godot_ai/clients/_manual_command.gd.uid",
+      "sha256": "323e682575c1bf3b1841ec517b59888bf304b3ada97dfd861ec317b8f714635a",
+      "bytes": 20
+    },
+    {
+      "path": "addons/godot_ai/clients/_path_template.gd",
+      "sha256": "444efeb3aa6a582fdbe1dc9ceba2aa7acfce21158d4d42168c29285e48270587",
+      "bytes": 8080
+    },
+    {
+      "path": "addons/godot_ai/clients/_path_template.gd.uid",
+      "sha256": "b110326fea223f45902def5a53b35522f269ad55848718b7ddd143cd63293b86",
+      "bytes": 19
+    },
+    {
+      "path": "addons/godot_ai/clients/_registry.gd",
+      "sha256": "eff2007ce54321db6210a8b806c11f04155b547bf9bc1d23810380b5fbefa1ac",
+      "bytes": 5960
+    },
+    {
+      "path": "addons/godot_ai/clients/_registry.gd.uid",
+      "sha256": "0fb18ab129e0fba2eb85e7e5b784ce566c586b1711f76f8ab429610172a203ab",
+      "bytes": 19
+    },
+    {
+      "path": "addons/godot_ai/clients/_toml_strategy.gd",
+      "sha256": "7538317ccd0eed69dba32e2642271de23e5235c6dc2f8675b5c0395502ea4709",
+      "bytes": 24744
+    },
+    {
+      "path": "addons/godot_ai/clients/_toml_strategy.gd.uid",
+      "sha256": "3f581fce945ceabf62ce7397f0da3c9a64888f7d071fe59edeec9126735c9837",
+      "bytes": 20
+    },
+    {
+      "path": "addons/godot_ai/clients/_yaml_strategy.gd",
+      "sha256": "2ada091b7ce4e05ef7fcbcb697070f507b5e7a1b767a97bb747a6eed9f85e07a",
+      "bytes": 22332
+    },
+    {
+      "path": "addons/godot_ai/clients/_yaml_strategy.gd.uid",
+      "sha256": "bee0844c9cd2c399c1105d4f741e804ac433a0dd89c338a63da9d00b1b983885",
+      "bytes": 20
+    },
+    {
+      "path": "addons/godot_ai/clients/antigravity.gd",
+      "sha256": "b7b34bac3b159947172c4be365dcc14b21fb16598d8a1da58415971460a27f2b",
+      "bytes": 1853
+    },
+    {
+      "path": "addons/godot_ai/clients/antigravity.gd.uid",
+      "sha256": "d247b7f9da8ed483178c3f12e207494060181af364ef829951a6de2dec8fb482",
+      "bytes": 20
+    },
+    {
+      "path": "addons/godot_ai/clients/cherry_studio.gd",
+      "sha256": "4cb6e8364b2887bce8a55aa89c58228e300e1d397a263a17c8b017d44a937cb2",
+      "bytes": 622
+    },
+    {
+      "path": "addons/godot_ai/clients/cherry_studio.gd.uid",
+      "sha256": "bd5e747edf49a788fc4a60a1f6561ee25e6740ebdecef5b92bed276d481f5586",
+      "bytes": 20
+    },
+    {
+      "path": "addons/godot_ai/clients/claude_code.gd",
+      "sha256": "85eb4c98643899fc15875ad0bbf401a4b88b58c56d9a7428a4d9adaa6d898895",
+      "bytes": 5194
+    },
+    {
+      "path": "addons/godot_ai/clients/claude_code.gd.uid",
+      "sha256": "18d1ebc89fe7cd71054545da54c04477465e69b8291d082f8c860abc77dd2c41",
+      "bytes": 20
+    },
+    {
+      "path": "addons/godot_ai/clients/claude_desktop.gd",
+      "sha256": "25cd87161a8985273b5ad3954b397a95af64ab205ecd8359c63da09a0efbc020",
+      "bytes": 1634
+    },
+    {
+      "path": "addons/godot_ai/clients/claude_desktop.gd.uid",
+      "sha256": "e430bb213b5005f3182aca544fdade6c8a7e89128705907c11228f699eb27fc0",
+      "bytes": 20
+    },
+    {
+      "path": "addons/godot_ai/clients/cline.gd",
+      "sha256": "57b4814f810a2c3ead490e0250e4edf0efc213fc22240d4e571ec0ada83d340e",
+      "bytes": 2197
+    },
+    {
+      "path": "addons/godot_ai/clients/cline.gd.uid",
+      "sha256": "c8d58f6b86221ef68289a090b836d31f4006d395c3f42ed3000fc027a020c06d",
+      "bytes": 20
+    },
+    {
+      "path": "addons/godot_ai/clients/codex.gd",
+      "sha256": "36847a1b5aa58b65078798b6455e444d85814e2450cf59f01155008960a9f630",
+      "bytes": 1531
+    },
+    {
+      "path": "addons/godot_ai/clients/codex.gd.uid",
+      "sha256": "4bdcaae2f5f0c2e850430a7cc275d64bb84b880df8076a1cd9710dfb9fdc17e2",
+      "bytes": 19
+    },
+    {
+      "path": "addons/godot_ai/clients/cursor.gd",
+      "sha256": "1e411c84b08152fcd2a853ef8870f0f001c1a050599e111f5961c714dd072ce8",
+      "bytes": 859
+    },
+    {
+      "path": "addons/godot_ai/clients/cursor.gd.uid",
+      "sha256": "3625853ad9bb909b2668f94f22a592231612d216c384a9a19e59f295eece2314",
+      "bytes": 20
+    },
+    {
+      "path": "addons/godot_ai/clients/deepseek_harness.gd",
+      "sha256": "1b57ab764443a77261e541dfd31410d4f759f4941407a0c402ff729cf30ba2c6",
+      "bytes": 2110
+    },
+    {
+      "path": "addons/godot_ai/clients/deepseek_harness.gd.uid",
+      "sha256": "e9f7b2f0544a8c03f4e153af30e21a8c4e4a138814ea16e005416fdc127bc466",
+      "bytes": 20
+    },
+    {
+      "path": "addons/godot_ai/clients/gemini_cli.gd",
+      "sha256": "c50dfb47e679b28d06cc37df36aefabcc5b86acf99f2111dbf76597d668994b2",
+      "bytes": 912
+    },
+    {
+      "path": "addons/godot_ai/clients/gemini_cli.gd.uid",
+      "sha256": "7af07715d59b73f3e69173d39364eb4103f5d84eeee312e13ed04fae4c5279d6",
+      "bytes": 20
+    },
+    {
+      "path": "addons/godot_ai/clients/grok.gd",
+      "sha256": "1ea4db9e8476580865e059011e71a67207ae856fe4c78a8a109ed1cdbfefc8dd",
+      "bytes": 1650
+    },
+    {
+      "path": "addons/godot_ai/clients/grok.gd.uid",
+      "sha256": "e911f4916e044eea03744e3a3e9920d53d18db876a515e0f9415be6f76d3b89b",
+      "bytes": 20
+    },
+    {
+      "path": "addons/godot_ai/clients/hermes.gd",
+      "sha256": "6b9b9ee624bce9413b3d34caaa343f541e62cd16cf718a267eefe881fcd146ee",
+      "bytes": 1994
+    },
+    {
+      "path": "addons/godot_ai/clients/hermes.gd.uid",
+      "sha256": "331b1b1d2699ddc02ed293d674dae6b2d5b69ed5e29a94ce7b6662de6ec24a1e",
+      "bytes": 19
+    },
+    {
+      "path": "addons/godot_ai/clients/kilo_code.gd",
+      "sha256": "4833163802d97f22b8c74969d6814a06f430564a0bc5c9f75a407c0fdd90092d",
+      "bytes": 1975
+    },
+    {
+      "path": "addons/godot_ai/clients/kilo_code.gd.uid",
+      "sha256": "73705b20213a8cdabde5c3207cbfd750acba3ecfdb12e5fc0ad2d32c861fdeee",
+      "bytes": 20
+    },
+    {
+      "path": "addons/godot_ai/clients/kimi_code.gd",
+      "sha256": "c77ccef7c351d13d08a7946001da11692d0dc85209382da7e0f522a2df2b049c",
+      "bytes": 1595
+    },
+    {
+      "path": "addons/godot_ai/clients/kimi_code.gd.uid",
+      "sha256": "caeefab43e4177a581a0a527194db6580c308f640ff3755526b95602c7d284e1",
+      "bytes": 20
+    },
+    {
+      "path": "addons/godot_ai/clients/kiro.gd",
+      "sha256": "dcf72bc228c4fdce7752a9c31ebb426f43cd7fbdad7ae687796286e2f81a31c7",
+      "bytes": 867
+    },
+    {
+      "path": "addons/godot_ai/clients/kiro.gd.uid",
+      "sha256": "e36281df5685847acc757533d5ab4beb44391db897e123ebb0b377ce554e0ce5",
+      "bytes": 20
+    },
+    {
+      "path": "addons/godot_ai/clients/opencode.gd",
+      "sha256": "2e7231167b7ec13dbe65c54df5bad29f34e2a6772636d14bada82bb09eb18ec6",
+      "bytes": 1822
+    },
+    {
+      "path": "addons/godot_ai/clients/opencode.gd.uid",
+      "sha256": "cebbf0729ea920db3266906f32279189520176bd10225ebbeec69882d97b9c09",
+      "bytes": 19
+    },
+    {
+      "path": "addons/godot_ai/clients/pi.gd",
+      "sha256": "c7712a1fe4a4ccb96bf95e16bfbb68ea592b4bb6ad7b93d6f81a6b0299121e1d",
+      "bytes": 2819
+    },
+    {
+      "path": "addons/godot_ai/clients/pi.gd.uid",
+      "sha256": "6ca88777d2a2a46d7ae8cb27c96650c24821c2db31efdaf14ec1c672770b13a7",
+      "bytes": 19
+    },
+    {
+      "path": "addons/godot_ai/clients/qwen_code.gd",
+      "sha256": "70cb0bc80abb7cfa48b30ade5671d7ca04c0889f7ea11c407bcebe5a9536e32e",
+      "bytes": 922
+    },
+    {
+      "path": "addons/godot_ai/clients/qwen_code.gd.uid",
+      "sha256": "124a3efc1063037a79d1ef713b066808dff87f84b062779108e3df0dfe78c70a",
+      "bytes": 19
+    },
+    {
+      "path": "addons/godot_ai/clients/roo_code.gd",
+      "sha256": "c0c95412abfe7b62443825ad05a5bd7a0505bca6727603d804d16cfd091b9736",
+      "bytes": 2187
+    },
+    {
+      "path": "addons/godot_ai/clients/roo_code.gd.uid",
+      "sha256": "60128a673c0122f6cdc2562d2ad517805c4120b98ae24ebce02c5471a5a2b16b",
+      "bytes": 20
+    },
+    {
+      "path": "addons/godot_ai/clients/trae.gd",
+      "sha256": "ba61958144b083845973ca6d294686e1670ccdc848082772e0fe08a7273b675f",
+      "bytes": 911
+    },
+    {
+      "path": "addons/godot_ai/clients/trae.gd.uid",
+      "sha256": "69409fe3a502dd271d2abddbd97ac31187034b3f8aa409226116e2f1bc7199b8",
+      "bytes": 20
+    },
+    {
+      "path": "addons/godot_ai/clients/vscode.gd",
+      "sha256": "3c31cc8f734819f769f5402425dc6dc020f6013f153e3b2fcebe2ea7d5fb6912",
+      "bytes": 1257
+    },
+    {
+      "path": "addons/godot_ai/clients/vscode.gd.uid",
+      "sha256": "738e01d95a248402eeca40d764030a4a4063a246904475b49145c6c159d55ddf",
+      "bytes": 20
+    },
+    {
+      "path": "addons/godot_ai/clients/vscode_insiders.gd",
+      "sha256": "d427d65d22d3023a0066bcaeb5d9a5322a124a251c3195ee2509f66e66fb0422",
+      "bytes": 889
+    },
+    {
+      "path": "addons/godot_ai/clients/vscode_insiders.gd.uid",
+      "sha256": "4fd8b6a9a5e330f7428dac1adb0fd0e5406343febd8bafad0a7fe3e5d214cf88",
+      "bytes": 20
+    },
+    {
+      "path": "addons/godot_ai/clients/windsurf.gd",
+      "sha256": "87d49075364217d4834a73eac2217f213704b47bb97417dd4270eaebdf004c54",
+      "bytes": 1280
+    },
+    {
+      "path": "addons/godot_ai/clients/windsurf.gd.uid",
+      "sha256": "6b348d4a775be6af159c77bbc7ff5df86a921928f76a1920df97060c5f3c5901",
+      "bytes": 20
+    },
+    {
+      "path": "addons/godot_ai/clients/zed.gd",
+      "sha256": "32b79b243655f5d3c715d30eb2af0f6bbf1de65f519f7d9156011a8ee567db61",
+      "bytes": 1256
+    },
+    {
+      "path": "addons/godot_ai/clients/zed.gd.uid",
+      "sha256": "737f5044ffdf88b5d9f00a52e69108378b4bf4dd404fe240b8865a1e13bd45cf",
+      "bytes": 20
+    },
+    {
+      "path": "addons/godot_ai/clients/zoo_code.gd",
+      "sha256": "7df921898cc22132ccede27f20e25c23051c8cd9cf7d0ba8b09eb1cc0061bedd",
+      "bytes": 1780
+    },
+    {
+      "path": "addons/godot_ai/clients/zoo_code.gd.uid",
+      "sha256": "9000f73477a13428779c8e1db0631291275fde02913148ec0094ced66bc0080b",
+      "bytes": 20
+    },
+    {
+      "path": "addons/godot_ai/connection.gd",
+      "sha256": "fdd6736ba889916e95cfb4ba9308cc3dccfe5bdc389aebd152360d9a297e8376",
+      "bytes": 40573
+    },
+    {
+      "path": "addons/godot_ai/connection.gd.uid",
+      "sha256": "5bd784acd459f5d89ce2290026030f9bac4586f2ab9fa2ce6f680acbba6cd7ec",
+      "bytes": 20
+    },
+    {
+      "path": "addons/godot_ai/custom_tools/custom_tool_wrapper.gd",
+      "sha256": "9eee6724dfe81ac94e4c28c89365d9f23c63f0f93adb90bac1afca356997fbe0",
+      "bytes": 3528
+    },
+    {
+      "path": "addons/godot_ai/custom_tools/custom_tool_wrapper.gd.uid",
+      "sha256": "ce5f3ecfd8794eac6ae799df6b73ca6f9ee74637820e99e31eec831ff00bdf70",
+      "bytes": 20
+    },
+    {
+      "path": "addons/godot_ai/custom_tools/mcp_call_context.gd",
+      "sha256": "229fa14a9257878dd3dd7ad2628195c09ac9068680498105551540864e55cbd6",
+      "bytes": 1498
+    },
+    {
+      "path": "addons/godot_ai/custom_tools/mcp_call_context.gd.uid",
+      "sha256": "197960618a07c1962b7ae9e2d6cffdfc7e38f66c3980be5f3922e5dbf8be55a2",
+      "bytes": 20
+    },
+    {
+      "path": "addons/godot_ai/custom_tools/mcp_custom_tool_spec.gd",
+      "sha256": "c9edada47c56e4aea1735b668d9212dae0420a75ffc66ca4e974962bc8351df2",
+      "bytes": 4400
+    },
+    {
+      "path": "addons/godot_ai/custom_tools/mcp_custom_tool_spec.gd.uid",
+      "sha256": "7472166e686079f1054ca3365154fa4d05db5a7fed8f137ce05d2f268b48f3b3",
+      "bytes": 19
+    },
+    {
+      "path": "addons/godot_ai/custom_tools/mcp_service_locator.gd",
+      "sha256": "f329eac25097a201c3d00f342ccdb5c9e4cd5bd758bc5504726abe2a6c5b3069",
+      "bytes": 377
+    },
+    {
+      "path": "addons/godot_ai/custom_tools/mcp_service_locator.gd.uid",
+      "sha256": "4b878baf63f39983325ac5435cb6fc456090a24610f5db7dfefe1d8aa344a9bf",
+      "bytes": 20
+    },
+    {
+      "path": "addons/godot_ai/custom_tools/mcp_tool_registry.gd",
+      "sha256": "d9b69c3464dc09e4e1fa224f4cb8b4c928a9190d6d44bd2216c48e3026ea70dc",
+      "bytes": 10436
+    },
+    {
+      "path": "addons/godot_ai/custom_tools/mcp_tool_registry.gd.uid",
+      "sha256": "1c6f5521d3757f347c4cd4171541328008245c9423500f379c4c9bd9ed0cf0fd",
+      "bytes": 20
+    },
+    {
+      "path": "addons/godot_ai/debugger/mcp_debugger_plugin.gd",
+      "sha256": "0145fc986c25ad3afa6f116d57847679a9158ec60badff8dd2485dba59ab2124",
+      "bytes": 64675
+    },
+    {
+      "path": "addons/godot_ai/debugger/mcp_debugger_plugin.gd.uid",
+      "sha256": "be3050234c07a27e62be35eb521fb48d37037de4beefe88cbea9e2232051d75c",
+      "bytes": 20
+    },
+    {
+      "path": "addons/godot_ai/dispatcher.gd",
+      "sha256": "5c7f46bedd9d463a9f8bd9d6c78d417884d37a7830005432d7d08664f085001d",
+      "bytes": 20183
+    },
+    {
+      "path": "addons/godot_ai/dispatcher.gd.uid",
+      "sha256": "66d99fb65718903951361405e5f161cab7aa44636aa080c0bb4c7eef774a10c6",
+      "bytes": 20
+    },
+    {
+      "path": "addons/godot_ai/dock_panels/log_viewer.gd",
+      "sha256": "53211903eb9a07ff8b06841c67acf3b821765e0d5f52aefafdd75186ae2e62b2",
+      "bytes": 3912
+    },
+    {
+      "path": "addons/godot_ai/dock_panels/log_viewer.gd.uid",
+      "sha256": "0c49d5ca8c63cc2d29614dbc7cbc1dcdc046f4dd85ddfd46cda93c3b3246426c",
+      "bytes": 20
+    },
+    {
+      "path": "addons/godot_ai/dock_panels/port_picker_panel.gd",
+      "sha256": "9ec192cecf6f975e8bbf33eab70137a773254fce573461da6e418a12cd4ca11d",
+      "bytes": 2922
+    },
+    {
+      "path": "addons/godot_ai/dock_panels/port_picker_panel.gd.uid",
+      "sha256": "c4c8bfff382983add25baf1000e1214a6c6d227cb9ae4dd9c94e078513b74cd1",
+      "bytes": 19
+    },
+    {
+      "path": "addons/godot_ai/export/mcp_export_plugin.gd",
+      "sha256": "e32fd58f473c4d9c974d866ada447058e1f71b933aadcf4b1ef6c6c4ad2a470a",
+      "bytes": 3039
+    },
+    {
+      "path": "addons/godot_ai/export/mcp_export_plugin.gd.uid",
+      "sha256": "35c878e5453ee13abf3955993de021f7cb71b3c50c30a2b3dc84236959eb7e6e",
+      "bytes": 19
+    },
+    {
+      "path": "addons/godot_ai/handlers/_node_validator.gd",
+      "sha256": "f24931cfddfec7e0b311e9f53778a5ea7e75026c5a776a6ee75ef1d82050bb7d",
+      "bytes": 2864
+    },
+    {
+      "path": "addons/godot_ai/handlers/_node_validator.gd.uid",
+      "sha256": "3d293beeb180ea1e5ed05a17655a9ba61498d49ddd3ade61608cd56613cc27bb",
+      "bytes": 20
+    },
+    {
+      "path": "addons/godot_ai/handlers/_param_validators.gd",
+      "sha256": "d9104c864b375304cf54d7d8825376bae3f606c7ab0956c302b8714968036a33",
+      "bytes": 1397
+    },
+    {
+      "path": "addons/godot_ai/handlers/_param_validators.gd.uid",
+      "sha256": "f77bead393cdf61b23131c5151bd75b08f6671a2457cff7ea3c7cfe38278eb66",
+      "bytes": 20
+    },
+    {
+      "path": "addons/godot_ai/handlers/_property_errors.gd",
+      "sha256": "92ddc1dfd433a4aae7d4088a53a0cff36b0b196aaca9d0488e43b7f2614bbd97",
+      "bytes": 2837
+    },
+    {
+      "path": "addons/godot_ai/handlers/_property_errors.gd.uid",
+      "sha256": "2b49d3d85542c5e0af947ab114fbb7f71885d0310f35a026411323df007c0a2c",
+      "bytes": 20
+    },
+    {
+      "path": "addons/godot_ai/handlers/animation_handler.gd",
+      "sha256": "22fbe4e5e08ede669e546e2a8f7ff2d61ecfc3e532ffc8443f95dfe31defb453",
+      "bytes": 33771
+    },
+    {
+      "path": "addons/godot_ai/handlers/animation_handler.gd.uid",
+      "sha256": "47b49982ea7e09cddf957ab596d401b28b8838190a434e07c2afd02ad5381567",
+      "bytes": 20
+    },
+    {
+      "path": "addons/godot_ai/handlers/animation_presets.gd",
+      "sha256": "39cdcfb12975d194b6cd58c75d5aa4eb08d31aaa36558cb68c9e45198625f47b",
+      "bytes": 20151
+    },
+    {
+      "path": "addons/godot_ai/handlers/animation_presets.gd.uid",
+      "sha256": "8678c72d4d8d9883c7f0282a80058f0d19c41aaf82d32e17215cf3378171c1bd",
+      "bytes": 20
+    },
+    {
+      "path": "addons/godot_ai/handlers/animation_values.gd",
+      "sha256": "6bf7f8e3af25a4993699dd26b16142c0c785daadd04c4cb5eb27f0b9d0b0c03f",
+      "bytes": 16580
+    },
+    {
+      "path": "addons/godot_ai/handlers/animation_values.gd.uid",
+      "sha256": "d251c65c53fa71891d10e420ed8ca06ac1ca308f853b6a758badad17acc90aa9",
+      "bytes": 20
+    },
+    {
+      "path": "addons/godot_ai/handlers/api_handler.gd",
+      "sha256": "4d999f5f91df121669c9d291c9ce4462a02c3f65964c7a01771b49bdc42bf23b",
+      "bytes": 3386
+    },
+    {
+      "path": "addons/godot_ai/handlers/api_handler.gd.uid",
+      "sha256": "b22ddf4e5b697aab7099ce15d47c2086624997f8e86d2e93c92a585fe23eb5b8",
+      "bytes": 19
+    },
+    {
+      "path": "addons/godot_ai/handlers/audio_handler.gd",
+      "sha256": "1489e6032e3b4cc6d902c6f80b91b0fc232d6e414260e5c61b6256fc34d864ab",
+      "bytes": 11460
+    },
+    {
+      "path": "addons/godot_ai/handlers/audio_handler.gd.uid",
+      "sha256": "64b5a9af05623f153e788733749516412509423eb57b945146b0778cd867b146",
+      "bytes": 20
+    },
+    {
+      "path": "addons/godot_ai/handlers/autoload_handler.gd",
+      "sha256": "f21b39b1a642ff797be67120799682304b876fd1d0af71f42c4d9861f45765a2",
+      "bytes": 3071
+    },
+    {
+      "path": "addons/godot_ai/handlers/autoload_handler.gd.uid",
+      "sha256": "aa05d871c5800e244428010f2a19dc357f0f29b8a025b8c64614357c4db31956",
+      "bytes": 20
+    },
+    {
+      "path": "addons/godot_ai/handlers/batch_handler.gd",
+      "sha256": "4789530b611205a39c1297662a6294ed3ddafeb9f2330b7d92d8233264a89dec",
+      "bytes": 8135
+    },
+    {
+      "path": "addons/godot_ai/handlers/batch_handler.gd.uid",
+      "sha256": "e506e0940373f6e8dbf2c775e1bb690cb7c75b1d877f6e1a0d2493b2d364ce05",
+      "bytes": 20
+    },
+    {
+      "path": "addons/godot_ai/handlers/camera_handler.gd",
+      "sha256": "8dab8774731282df0b7f6c0bdcb4790bc096acd996af5658e76dea39324af119",
+      "bytes": 39460
+    },
+    {
+      "path": "addons/godot_ai/handlers/camera_handler.gd.uid",
+      "sha256": "bd89c9cdb3c8834e74b6a8e2fcbf233b516f1c471309f28c21f0b020b9c31792",
+      "bytes": 20
+    },
+    {
+      "path": "addons/godot_ai/handlers/camera_presets.gd",
+      "sha256": "b9a3f6814f183ea15cfba625742496fdc6fc26f0952294cf89f526fab653085d",
+      "bytes": 2208
+    },
+    {
+      "path": "addons/godot_ai/handlers/camera_presets.gd.uid",
+      "sha256": "68ef1f3fe020a144155eabe99b2c2c17feb113c095a41b3af57442dc5d36c471",
+      "bytes": 20
+    },
+    {
+      "path": "addons/godot_ai/handlers/camera_values.gd",
+      "sha256": "874339098d173cf2f531dfd4a7a169c3eb50b892700018a932a96cd573f3256d",
+      "bytes": 4193
+    },
+    {
+      "path": "addons/godot_ai/handlers/camera_values.gd.uid",
+      "sha256": "fa6f2ea8c1bb70167d06426cb01dd29ecd47d8b3cdfe9efa034cfdc16d95427a",
+      "bytes": 20
+    },
+    {
+      "path": "addons/godot_ai/handlers/client_handler.gd",
+      "sha256": "14dc5372195c8504a6d1b2463b3fa74342706022a607687066ddf58a5a78db94",
+      "bytes": 5238
+    },
+    {
+      "path": "addons/godot_ai/handlers/client_handler.gd.uid",
+      "sha256": "2599d215b73e6a60b767aba1083a68da6203674c13bb131d29179e98eef029cf",
+      "bytes": 20
+    },
+    {
+      "path": "addons/godot_ai/handlers/control_draw_recipe_handler.gd",
+      "sha256": "a718c9ca67c638e30ec9a6da2e072a75c74580aa389d4e11aad578257b41cea5",
+      "bytes": 9676
+    },
+    {
+      "path": "addons/godot_ai/handlers/control_draw_recipe_handler.gd.uid",
+      "sha256": "ccb3400c75d59519bdcc4da1931831bae093ce327a9c5fd39938cb3710e37cf3",
+      "bytes": 20
+    },
+    {
+      "path": "addons/godot_ai/handlers/csg_handler.gd",
+      "sha256": "d0bf0ca7a598920c1e87e7d2e2b8480c6ddeeb111504b0a91250fcb1037ab9ed",
+      "bytes": 4438
+    },
+    {
+      "path": "addons/godot_ai/handlers/csg_handler.gd.uid",
+      "sha256": "a593088c8622b9ac81d8a4790eccb1630e79ce57568a87b2c2f87edb6ba25aba",
+      "bytes": 20
+    },
+    {
+      "path": "addons/godot_ai/handlers/curve_handler.gd",
+      "sha256": "6e7ae00a8baa8b9187ed9b1086a8c7456261192c45cd95c030db4450f760b7ad",
+      "bytes": 9322
+    },
+    {
+      "path": "addons/godot_ai/handlers/curve_handler.gd.uid",
+      "sha256": "7fec875de89cf7a634b5fa787d139c601face5e123df6134dc13eecd9e3f3285",
+      "bytes": 20
+    },
+    {
+      "path": "addons/godot_ai/handlers/editor_handler.gd",
+      "sha256": "0f2f3866f3d97029211538afd79a27e1df7d195538e4008eccbf3a64aba7e3b4",
+      "bytes": 45307
+    },
+    {
+      "path": "addons/godot_ai/handlers/editor_handler.gd.uid",
+      "sha256": "d36224d3a7b803805c0e80ce017ea7dcdd395c360ccce81a102edf9b264cc499",
+      "bytes": 20
+    },
+    {
+      "path": "addons/godot_ai/handlers/environment_handler.gd",
+      "sha256": "e6a2325ffcebb85b22e77811d37c6a182090c297422814f6c0da9b8b1d918b9b",
+      "bytes": 6690
+    },
+    {
+      "path": "addons/godot_ai/handlers/environment_handler.gd.uid",
+      "sha256": "88f573289f80073f1b7556c25c0c235762e9454c38973a71d57a3319e34da63e",
+      "bytes": 20
+    },
+    {
+      "path": "addons/godot_ai/handlers/filesystem_handler.gd",
+      "sha256": "9b03dda4b94b0a20fd7ed12c3237d4d450e6ddd4db257c182f69e51ccf9129c7",
+      "bytes": 13533
+    },
+    {
+      "path": "addons/godot_ai/handlers/filesystem_handler.gd.uid",
+      "sha256": "3156268e89d4c2df4d58027620252304ade3622dfffa63621c9cdfa9ea4d8676",
+      "bytes": 20
+    },
+    {
+      "path": "addons/godot_ai/handlers/gridmap_handler.gd",
+      "sha256": "442b8613a5aff440b0be0f8a5e370a3ac67569a2ffd0579350d14d371fbbd502",
+      "bytes": 7886
+    },
+    {
+      "path": "addons/godot_ai/handlers/gridmap_handler.gd.uid",
+      "sha256": "2d7826639c1a23d5b6b2949b4349200b11d4ebd633e1f3fb22b1207cccfab4c0",
+      "bytes": 20
+    },
+    {
+      "path": "addons/godot_ai/handlers/input_handler.gd",
+      "sha256": "33653f5fd4c755e3652db7b1b92a94e0f39d88b6aabab3d43362bc66036b938d",
+      "bytes": 16005
+    },
+    {
+      "path": "addons/godot_ai/handlers/input_handler.gd.uid",
+      "sha256": "33ec35e4bfce00cf0af9bb186a89b6d489690418209d6b3fccdd2d3e5e5a1fce",
+      "bytes": 20
+    },
+    {
+      "path": "addons/godot_ai/handlers/material_handler.gd",
+      "sha256": "b3a357832de0b0469cab3667a387606abda3e8effd628c5cd2b9109fa2127241",
+      "bytes": 28486
+    },
+    {
+      "path": "addons/godot_ai/handlers/material_handler.gd.uid",
+      "sha256": "2ce5a5847745f8992c75e6634fa8292ad145bac78e97a75df6bc3ec5ff4f3c01",
+      "bytes": 20
+    },
+    {
+      "path": "addons/godot_ai/handlers/material_presets.gd",
+      "sha256": "cbcff9a52cd25d36e7f462f9b81e85df04d7570afc340f5f741d6a04d80c06b8",
+      "bytes": 2217
+    },
+    {
+      "path": "addons/godot_ai/handlers/material_presets.gd.uid",
+      "sha256": "25ef884fb537b484f3509bd84558598661ed2f48cd1121893b18203aea55f114",
+      "bytes": 20
+    },
+    {
+      "path": "addons/godot_ai/handlers/material_values.gd",
+      "sha256": "3d2be00ddf10d00694e061eaecac0dabad14ca9ff265f11f901b7cba918e54c2",
+      "bytes": 6718
+    },
+    {
+      "path": "addons/godot_ai/handlers/material_values.gd.uid",
+      "sha256": "c610639c2977ceea714b5c0f9dd97251fd2a4b5b3a500d8ca34cff0b65f502ec",
+      "bytes": 20
+    },
+    {
+      "path": "addons/godot_ai/handlers/node_handler.gd",
+      "sha256": "995c85f45213f462acef84f5bb414dc480a64eadfd77203b84102f9627fe0bd4",
+      "bytes": 52363
+    },
+    {
+      "path": "addons/godot_ai/handlers/node_handler.gd.uid",
+      "sha256": "8a6a204c9cc207814aac0a20f3c2837c174dd8b7d0ba452f2a8694bceb8370bc",
+      "bytes": 19
+    },
+    {
+      "path": "addons/godot_ai/handlers/particle_handler.gd",
+      "sha256": "75ca4a199ec65706932c70d987d692b77f0c858570135e28069794013a6d7f63",
+      "bytes": 30941
+    },
+    {
+      "path": "addons/godot_ai/handlers/particle_handler.gd.uid",
+      "sha256": "e01cc4640e7f68f31ce6a709f5da2b00e1e14fb93d970101bd4df72be351890e",
+      "bytes": 20
+    },
+    {
+      "path": "addons/godot_ai/handlers/particle_presets.gd",
+      "sha256": "6a9d93719af847462f057a8ab58dfef61965dbc360f60f045093f4c30187267c",
+      "bytes": 8261
+    },
+    {
+      "path": "addons/godot_ai/handlers/particle_presets.gd.uid",
+      "sha256": "67e6d4b02f715fdbc8abc9df4667176b7638658f46049d4c040d7ea5b6118b00",
+      "bytes": 20
+    },
+    {
+      "path": "addons/godot_ai/handlers/particle_values.gd",
+      "sha256": "dc5d00ec054b1aaa4c7c6db2de82f5f18047e2b13bbe5f93ba27c83427ca722e",
+      "bytes": 8356
+    },
+    {
+      "path": "addons/godot_ai/handlers/particle_values.gd.uid",
+      "sha256": "7843a953959bd04557fa586070f376ff1f9fb6ad6452d53fa6602dad80ff2059",
+      "bytes": 20
+    },
+    {
+      "path": "addons/godot_ai/handlers/physics_shape_handler.gd",
+      "sha256": "933c9060ba3d4bc4f5b3d85f5f54ead33441da3b232e62bee9bfb1380708406c",
+      "bytes": 12505
+    },
+    {
+      "path": "addons/godot_ai/handlers/physics_shape_handler.gd.uid",
+      "sha256": "c338b89967011e02e6f143c3115da1c25793dcd2394a2e286f5a9f787f8c0d19",
+      "bytes": 20
+    },
+    {
+      "path": "addons/godot_ai/handlers/project_handler.gd",
+      "sha256": "0e66014b24e35a621930df5553abee98e89496aae90e783a147d291656772e0f",
+      "bytes": 26795
+    },
+    {
+      "path": "addons/godot_ai/handlers/project_handler.gd.uid",
+      "sha256": "d2de31aa9f55873f21af809e8933555f5975d208e4555f3e1b788e5d9aad53ca",
+      "bytes": 20
+    },
+    {
+      "path": "addons/godot_ai/handlers/resource_handler.gd",
+      "sha256": "c996ce7ebe56af1715e56af2589550a3aedc962ff90466886d2b067844a288ee",
+      "bytes": 24396
+    },
+    {
+      "path": "addons/godot_ai/handlers/resource_handler.gd.uid",
+      "sha256": "e57815d98359fcc777f4b5c05c0561299da4aff4c1ccf14add572e068dc53daf",
+      "bytes": 19
+    },
+    {
+      "path": "addons/godot_ai/handlers/scene_handler.gd",
+      "sha256": "acad60a894b82357b56c909f5c2b9e7cc0e747e2030d4d4796fe15bf344f6152",
+      "bytes": 15551
+    },
+    {
+      "path": "addons/godot_ai/handlers/scene_handler.gd.uid",
+      "sha256": "7905d18048c92df68d4ad37c176ec366ffaff0f108d8aca733c48142a8f8aae1",
+      "bytes": 19
+    },
+    {
+      "path": "addons/godot_ai/handlers/script_handler.gd",
+      "sha256": "2a8c53f7260fa3eb1d0e65e860706ddc9a0846fec5e64d5fda569cd5a3b137d3",
+      "bytes": 18383
+    },
+    {
+      "path": "addons/godot_ai/handlers/script_handler.gd.uid",
+      "sha256": "4105d57bc4d5524fa01d0a38a227f03ce5ddf0944206c21f72169b030c33a56d",
+      "bytes": 20
+    },
+    {
+      "path": "addons/godot_ai/handlers/signal_handler.gd",
+      "sha256": "9e2d377aab0362fbec27296a587632c279a2c2c9643a28e86b969a31a4bd5aff",
+      "bytes": 11075
+    },
+    {
+      "path": "addons/godot_ai/handlers/signal_handler.gd.uid",
+      "sha256": "81475e35a53bccfb598d9679652169729ea2fa69f365f78005454bd1dd762210",
+      "bytes": 20
+    },
+    {
+      "path": "addons/godot_ai/handlers/test_handler.gd",
+      "sha256": "39e41297c12f16625fe7d699664f40985f563e3caaa4412409f1a99b59c88134",
+      "bytes": 13573
+    },
+    {
+      "path": "addons/godot_ai/handlers/test_handler.gd.uid",
+      "sha256": "e92068b687252be24be2b95b3b93eabf906282214b583059c2ec6a45f69fa29c",
+      "bytes": 20
+    },
+    {
+      "path": "addons/godot_ai/handlers/texture_handler.gd",
+      "sha256": "a820a1a6de43294ce8d890e6e8e6260fbabcd0a2ff929d95e7634e805ed4a217",
+      "bytes": 6426
+    },
+    {
+      "path": "addons/godot_ai/handlers/texture_handler.gd.uid",
+      "sha256": "3bdeafe73069a8f04b9486d8b6697e63c4971bb01f7bab619eaedded39722bf7",
+      "bytes": 20
+    },
+    {
+      "path": "addons/godot_ai/handlers/theme_handler.gd",
+      "sha256": "3472f16d0e869fd625e76c137098af78ae8065e345d0039b9b7e7af63d0ff9b2",
+      "bytes": 18697
+    },
+    {
+      "path": "addons/godot_ai/handlers/theme_handler.gd.uid",
+      "sha256": "e1c87aa079ad87e7624994e2539414bddf2caadd180458fd49dafd0109982004",
+      "bytes": 19
+    },
+    {
+      "path": "addons/godot_ai/handlers/tilemap_handler.gd",
+      "sha256": "47744f3e89b0bb5e5730093283400a4486076fabce7cbc324bc5c9ecaff96bdf",
+      "bytes": 6011
+    },
+    {
+      "path": "addons/godot_ai/handlers/tilemap_handler.gd.uid",
+      "sha256": "3c688fd5b5f2929b092a9d59c7a55c0878834287a78e18b333654c1f4c2421f2",
+      "bytes": 20
+    },
+    {
+      "path": "addons/godot_ai/handlers/tileset_handler.gd",
+      "sha256": "03ab382e55f046058a19e76c0cc381e939749044b0e0820c65dbd3b87502dcd6",
+      "bytes": 5927
+    },
+    {
+      "path": "addons/godot_ai/handlers/tileset_handler.gd.uid",
+      "sha256": "44eedb2ff0845c76c196b498a020e9aeb667cdb1b45e4da5813ea87a0b9b9ec7",
+      "bytes": 20
+    },
+    {
+      "path": "addons/godot_ai/handlers/ui_handler.gd",
+      "sha256": "636deada816aa8ffa29d338e24c043ffd4e7ef83bc92b0b9a24b65e4bfbcb0cf",
+      "bytes": 19039
+    },
+    {
+      "path": "addons/godot_ai/handlers/ui_handler.gd.uid",
+      "sha256": "a0e5f401b82ea94d81b4ec3b7a2a8905d47258335f728932c01bab75476b84ea",
+      "bytes": 20
+    },
+    {
+      "path": "addons/godot_ai/mcp_dock.gd",
+      "sha256": "7dbbc11af5def2ed4732196e1608f416bb525b4ddb8070f67f878fb5ec1d962a",
+      "bytes": 151784
+    },
+    {
+      "path": "addons/godot_ai/mcp_dock.gd.uid",
+      "sha256": "62248eebd93ecd7e65fae56ddb14ca23ec0b85989079a6e999bfd60c314712db",
+      "bytes": 20
+    },
+    {
+      "path": "addons/godot_ai/plugin.cfg",
+      "sha256": "3e339c0b5ed91fea092e0672ce7f50919d42ea498c82ecfb5c8877212d82c1fd",
+      "bytes": 127
+    },
+    {
+      "path": "addons/godot_ai/plugin.gd",
+      "sha256": "47fe2ee505c8af3eda3e1fd34be2335fe61fc60abd2e3e474f424b7672372b92",
+      "bytes": 93654
+    },
+    {
+      "path": "addons/godot_ai/plugin.gd.uid",
+      "sha256": "35a798ab044b50da51e1624b5aa951551b83aa45573ae2fa0ae378146cbb58c7",
+      "bytes": 20
+    },
+    {
+      "path": "addons/godot_ai/runtime/draw_recipe.gd",
+      "sha256": "51ca515c420abb816991c5a730e9ee166b5296086cfad98c89c7abce68a0edff",
+      "bytes": 2131
+    },
+    {
+      "path": "addons/godot_ai/runtime/draw_recipe.gd.uid",
+      "sha256": "7ae9a6fc4fe77482b2189b7421f024a35cb544e8b1368107e7f0f26598a778c8",
+      "bytes": 20
+    },
+    {
+      "path": "addons/godot_ai/runtime/editor_logger.gd",
+      "sha256": "d4093bea61f6a8275ff752e85b2265e6f0834f420bbf08c3a59b62b57e7a06af",
+      "bytes": 5510
+    },
+    {
+      "path": "addons/godot_ai/runtime/editor_logger.gd.uid",
+      "sha256": "587fd5ccabfe31b6a3c78742cb37fcfa696b6e6b9e27746f455a5e3547508542",
+      "bytes": 20
+    },
+    {
+      "path": "addons/godot_ai/runtime/game_helper.gd",
+      "sha256": "d50ec080a3baab03033a2f161f67288650730ac736268f79660c52f2de94ddc6",
+      "bytes": 53665
+    },
+    {
+      "path": "addons/godot_ai/runtime/game_helper.gd.uid",
+      "sha256": "2bb2be95830555d56ff38ad2bcfd69ef29b4a55348f879a9cb61b97b727558ff",
+      "bytes": 19
+    },
+    {
+      "path": "addons/godot_ai/runtime/game_logger.gd",
+      "sha256": "54f4657c2b9ca26b0c8152f21c5d48a2a71a7cb82c062973218172d507e989ac",
+      "bytes": 5606
+    },
+    {
+      "path": "addons/godot_ai/runtime/game_logger.gd.uid",
+      "sha256": "e012598e90decb26fe0acee8a5c722e83ab52760470e74f13a91989c3a0f11b6",
+      "bytes": 20
+    },
+    {
+      "path": "addons/godot_ai/runtime/validation_logger.gd",
+      "sha256": "cc1254c56343d69bd531610b25f99b57f4437fb5b10b1c64312247005bcc2c1d",
+      "bytes": 1065
+    },
+    {
+      "path": "addons/godot_ai/runtime/validation_logger.gd.uid",
+      "sha256": "e1ec736f74292480f977c54421dcafb68c5def09ec2bf4b78569521b37bfd816",
+      "bytes": 20
+    },
+    {
+      "path": "addons/godot_ai/telemetry.gd",
+      "sha256": "4c921cd4eabc0df186997a817215b2b0074463738961df7aa8ca06e889b6dfc0",
+      "bytes": 7563
+    },
+    {
+      "path": "addons/godot_ai/telemetry.gd.uid",
+      "sha256": "641f5ee47d5f74c0591652a500324a81b03b8bd152d874caabceab1489d78920",
+      "bytes": 20
+    },
+    {
+      "path": "addons/godot_ai/testing/script_error_capture.gd",
+      "sha256": "47363f95b07cff8d2dde46956a7dc46d1721ae5c4b5679633c0038ca0b0ea5cb",
+      "bytes": 1102
+    },
+    {
+      "path": "addons/godot_ai/testing/script_error_capture.gd.uid",
+      "sha256": "99acfa0494027479551559fb293ad0770cf463042bf4c6974703b873916990f5",
+      "bytes": 20
+    },
+    {
+      "path": "addons/godot_ai/testing/test_runner.gd",
+      "sha256": "73f1a3efd4024bf6214128c5229c4307f6ee04532a0980defedcf5b3b46301fc",
+      "bytes": 14841
+    },
+    {
+      "path": "addons/godot_ai/testing/test_runner.gd.uid",
+      "sha256": "af6daba585151379f5275a4dca4418521df77249d71f82050ba44135fd04650e",
+      "bytes": 19
+    },
+    {
+      "path": "addons/godot_ai/testing/test_suite.gd",
+      "sha256": "e157834797e6fec81d98664f3cafbb699a63c78ef8ccd83251cc4a7982643a4b",
+      "bytes": 10147
+    },
+    {
+      "path": "addons/godot_ai/testing/test_suite.gd.uid",
+      "sha256": "20d26aae67a6df5b2c40d0f3bd513d1257d4adc8320d9f559f8a87c85cd19744",
+      "bytes": 20
+    },
+    {
+      "path": "addons/godot_ai/tool_catalog.gd",
+      "sha256": "8629fb510f27b8b4f8c8d45d440eb19cedfafa754fa136ca572f9282d050ef87",
+      "bytes": 5299
+    },
+    {
+      "path": "addons/godot_ai/tool_catalog.gd.uid",
+      "sha256": "a5067a52ef97b89d8c9d587679d661d0c5ca7d550e0eef3c3b8a18bb56f31f68",
+      "bytes": 20
+    },
+    {
+      "path": "addons/godot_ai/update_reload_runner.gd",
+      "sha256": "2b6294ba64bfb2921255081ada9b15e9befa8752c1a3e25a3c79b99828a5e265",
+      "bytes": 23946
+    },
+    {
+      "path": "addons/godot_ai/update_reload_runner.gd.uid",
+      "sha256": "6ba45a7412a6c2013eb25c0c6aa26055aaa88256a076ff1d058e7de24c465f6f",
+      "bytes": 20
+    },
+    {
+      "path": "addons/godot_ai/utils/allow_hosts.gd",
+      "sha256": "2decc72bb5e3a880a84b4ee4536050bf458f4f4e4987f3672319fa037e64ada5",
+      "bytes": 6343
+    },
+    {
+      "path": "addons/godot_ai/utils/allow_hosts.gd.uid",
+      "sha256": "6c02022e576afca8d8487f87481b8618543df37030d9e0f19bfdf5d9d9c7b373",
+      "bytes": 20
+    },
+    {
+      "path": "addons/godot_ai/utils/class_introspection.gd",
+      "sha256": "f0708952ed838349630efe705f70dcc878c86073ddb1d8f37aacd7b5c5b5eca7",
+      "bytes": 9452
+    },
+    {
+      "path": "addons/godot_ai/utils/class_introspection.gd.uid",
+      "sha256": "f4cf97e1f9676bb5bfe0c3af123ef61678a7881b176cf4cd68114c5642ffe3a9",
+      "bytes": 20
+    },
+    {
+      "path": "addons/godot_ai/utils/diagnostics_capture.gd",
+      "sha256": "0eaa9aa3e00274405091cb6d74dc1042341efe88048b6bf168955c5c1b873530",
+      "bytes": 2386
+    },
+    {
+      "path": "addons/godot_ai/utils/diagnostics_capture.gd.uid",
+      "sha256": "811bc51627303add74eec6dcc72f85dc61aef633c0dc3231442d8eb4b7130fe9",
+      "bytes": 20
+    },
+    {
+      "path": "addons/godot_ai/utils/editor_log_buffer.gd",
+      "sha256": "f21b0a767b05bd1763f03d1b81e63ad36212071529c1e415b88d874deda0ad43",
+      "bytes": 3395
+    },
+    {
+      "path": "addons/godot_ai/utils/editor_log_buffer.gd.uid",
+      "sha256": "acfbe64271596c496835b86f4b4c2642cd8675e85d456d4ea5e6a8422da5cd29",
+      "bytes": 20
+    },
+    {
+      "path": "addons/godot_ai/utils/error_codes.gd",
+      "sha256": "a6b507418afea889caaf8ae79b2d0c51eab67c77f21927923aaf4d7483423d2b",
+      "bytes": 9086
+    },
+    {
+      "path": "addons/godot_ai/utils/error_codes.gd.uid",
+      "sha256": "df7b436601e68a12ecc38acbad7543bfe0fe6cb152c716b8f9dc7f70a417fe80",
+      "bytes": 20
+    },
+    {
+      "path": "addons/godot_ai/utils/fuzzy_suggestions.gd",
+      "sha256": "bc2306f4b27d5ae3d8b9a76a00a773382a943ec3df4ce412f92d10bdac336308",
+      "bytes": 1072
+    },
+    {
+      "path": "addons/godot_ai/utils/fuzzy_suggestions.gd.uid",
+      "sha256": "07f5f545e8c14bd19b4fad4bc5d683fcf4268bb6adfc1eda5d30a1603bc36459",
+      "bytes": 20
+    },
+    {
+      "path": "addons/godot_ai/utils/game_log_buffer.gd",
+      "sha256": "c3f9e9247ec8b70032bca8ce309c90c938238e859b82f11a7679ce736da55a52",
+      "bytes": 3080
+    },
+    {
+      "path": "addons/godot_ai/utils/game_log_buffer.gd.uid",
+      "sha256": "2d288c2000132251bc1b969c654ca3b9b7593ffb8e32aabe5faa81c0a7d8303b",
+      "bytes": 20
+    },
+    {
+      "path": "addons/godot_ai/utils/json_values.gd",
+      "sha256": "4dd90b764e2eb631fec680c130d53d2696f39694d5fc114bef48f0748d0899dd",
+      "bytes": 3014
+    },
+    {
+      "path": "addons/godot_ai/utils/json_values.gd.uid",
+      "sha256": "c52c80ff8b4fc6120879a598831139a5971fc98551aaac1aaf542f74ec8fed55",
+      "bytes": 19
+    },
+    {
+      "path": "addons/godot_ai/utils/log_backtrace.gd",
+      "sha256": "d7df786a4437991f403715e6bbdd20bbc396009dc5baf48f7dfeacf75ab2b27b",
+      "bytes": 3887
+    },
+    {
+      "path": "addons/godot_ai/utils/log_backtrace.gd.uid",
+      "sha256": "450dc80371aac8d4d974f042ecdedc15e0766a2442e8765fa298cb3dd18b6a20",
+      "bytes": 20
+    },
+    {
+      "path": "addons/godot_ai/utils/log_buffer.gd",
+      "sha256": "81d8a9e24c73b745b3dc90b6b7990f4babada9687189bcffa4379d84f94fb919",
+      "bytes": 2569
+    },
+    {
+      "path": "addons/godot_ai/utils/log_buffer.gd.uid",
+      "sha256": "cdbbcffb78756e9d9b68d19412110fd6e8fb7a8b2dcfe02d9490b2dd1151d1e1",
+      "bytes": 20
+    },
+    {
+      "path": "addons/godot_ai/utils/mcp_adoption_label.gd",
+      "sha256": "95d033d38539f88ae9737cec4788354238260cb53314ec8efa037863b88d52bd",
+      "bytes": 1065
+    },
+    {
+      "path": "addons/godot_ai/utils/mcp_adoption_label.gd.uid",
+      "sha256": "6720efd543a8f55ed448f5e2a8216a9950adca1942714958932b1149920509cd",
+      "bytes": 19
+    },
+    {
+      "path": "addons/godot_ai/utils/mcp_client_refresh_state.gd",
+      "sha256": "ddf6c0eaab06e9bf9ba29d28fadb83cb81b383a2de9b4e5e5a02a4032e776e8f",
+      "bytes": 4357
+    },
+    {
+      "path": "addons/godot_ai/utils/mcp_client_refresh_state.gd.uid",
+      "sha256": "509aec8279aced0e854c8e766e9719cd8a436d945e96ee2e1d223d9f16ea4c3d",
+      "bytes": 20
+    },
+    {
+      "path": "addons/godot_ai/utils/mcp_server_state.gd",
+      "sha256": "7dc5b3e601ee58c5504fc42d3650a6231cc0d4eab1365ec7daa2a1b05234825d",
+      "bytes": 7547
+    },
+    {
+      "path": "addons/godot_ai/utils/mcp_server_state.gd.uid",
+      "sha256": "0454bc89b123487b8a90927318fa4ec91315971ff0e798395191bc5d225e6f8a",
+      "bytes": 20
+    },
+    {
+      "path": "addons/godot_ai/utils/mcp_startup_path.gd",
+      "sha256": "f382b7fe7e61246b9afff82dd131653a728cb23727b48b54dd8a5c2b61e527ea",
+      "bytes": 1498
+    },
+    {
+      "path": "addons/godot_ai/utils/mcp_startup_path.gd.uid",
+      "sha256": "570bec0886f6787fd3a74de10f76df90840b284a02f2edf4f4dfff956d7b2933",
+      "bytes": 20
+    },
+    {
+      "path": "addons/godot_ai/utils/path_validator.gd",
+      "sha256": "8327df4fc5fd3969a0c566c425012dd2f8a861556260aa4d6d630a2d2bcd74ba",
+      "bytes": 8966
+    },
+    {
+      "path": "addons/godot_ai/utils/path_validator.gd.uid",
+      "sha256": "dbbce00244442b32cc776f39d815a4c09c5ce840f3da001d5aa5db37dd1fa0ef",
+      "bytes": 20
+    },
+    {
+      "path": "addons/godot_ai/utils/port_resolver.gd",
+      "sha256": "fb62df4ca553b0eba42be492ad0a2e55b561d70257dad6f6781fccbb73529819",
+      "bytes": 13964
+    },
+    {
+      "path": "addons/godot_ai/utils/port_resolver.gd.uid",
+      "sha256": "4f386419a069705d93a56b64395add29e23e9f74745934a515813c119eb96c70",
+      "bytes": 19
+    },
+    {
+      "path": "addons/godot_ai/utils/resource_io.gd",
+      "sha256": "6d7a76d0e45cf5ac8426f9a16338d624e8a43a6db9934157f162f73e8452a9f0",
+      "bytes": 12851
+    },
+    {
+      "path": "addons/godot_ai/utils/resource_io.gd.uid",
+      "sha256": "1759b54639494e1fd14b97a87cae668500555e0141148a9e2aea04d3d1d2b48e",
+      "bytes": 20
+    },
+    {
+      "path": "addons/godot_ai/utils/scene_path.gd",
+      "sha256": "ab457ce39833897d7448a01e4fe397e44cab022eb407c0b3384bf5bc2bbec7fd",
+      "bytes": 7545
+    },
+    {
+      "path": "addons/godot_ai/utils/scene_path.gd.uid",
+      "sha256": "1d74b073f8cbc0778b3facbba2a7039553a657710f93899c2514104b221a6560",
+      "bytes": 20
+    },
+    {
+      "path": "addons/godot_ai/utils/screenshot_encode.gd",
+      "sha256": "6655c7a62d8458656303dc97744f0122aa32b46506d5b6c8b921e599241b085b",
+      "bytes": 1487
+    },
+    {
+      "path": "addons/godot_ai/utils/screenshot_encode.gd.uid",
+      "sha256": "010f223143d099028ccafba428f9cdb40c05d59b0a949dae49eab339bfb8b006",
+      "bytes": 20
+    },
+    {
+      "path": "addons/godot_ai/utils/server_lifecycle.gd",
+      "sha256": "cb34dde6927af9aac4bb2ce958c348a608e50a583d9e7dc48cbab403c6bcb873",
+      "bytes": 94901
+    },
+    {
+      "path": "addons/godot_ai/utils/server_lifecycle.gd.uid",
+      "sha256": "546899b3a5d4024aac3b001ca634e8e74d74343faba27e491ac03af2c3fd6bb1",
+      "bytes": 20
+    },
+    {
+      "path": "addons/godot_ai/utils/server_version_check.gd",
+      "sha256": "0a75e33ee8f1c5a940c3b45888b82011d8d77dcbe97dcc54403b6a1c30fef089",
+      "bytes": 4871
+    },
+    {
+      "path": "addons/godot_ai/utils/server_version_check.gd.uid",
+      "sha256": "b71827a9383a60c02e26d59c19530cfc65a2df0d523220780e5283a9a8573f82",
+      "bytes": 20
+    },
+    {
+      "path": "addons/godot_ai/utils/settings.gd",
+      "sha256": "8e7409077186eeb15a4a88eeaceb79bacb01d9cfb72bbee4bae745e5c8bcce2f",
+      "bytes": 6074
+    },
+    {
+      "path": "addons/godot_ai/utils/settings.gd.uid",
+      "sha256": "99e66f1dfe502b81097d3d83819bc211e42ef3b3a97bff4ffd3d672bf21b26dc",
+      "bytes": 19
+    },
+    {
+      "path": "addons/godot_ai/utils/structured_log_ring.gd",
+      "sha256": "7bb5b56f3b5ec3ba4427b44ac5867005c01ac8a3d84735afd38479993e1f4d7f",
+      "bytes": 5282
+    },
+    {
+      "path": "addons/godot_ai/utils/structured_log_ring.gd.uid",
+      "sha256": "5ff3dab0db39995b662e5aea73ae0223ba92f6a219a283141d29ef9bce6667a1",
+      "bytes": 20
+    },
+    {
+      "path": "addons/godot_ai/utils/surfaced_error_tracker.gd",
+      "sha256": "a7e6fc7f4525aa64ceec15a7ab3eab6188f32f744fdd714ad1f4a819e9ede236",
+      "bytes": 23645
+    },
+    {
+      "path": "addons/godot_ai/utils/surfaced_error_tracker.gd.uid",
+      "sha256": "09b485e56fdd3a69a42d9b74400816bd36943fe15d0781da3aefe4b51be0dc6b",
+      "bytes": 19
+    },
+    {
+      "path": "addons/godot_ai/utils/update_manager.gd",
+      "sha256": "e6e910254d910df1399decc09fe9b87ef27b7e25355f40d471ac4cc08f14c6f9",
+      "bytes": 31734
+    },
+    {
+      "path": "addons/godot_ai/utils/update_manager.gd.uid",
+      "sha256": "2a2e8422a89307dc7c57711daa1aab0629b5a54ec7f108097a36c2273a0735d0",
+      "bytes": 20
+    },
+    {
+      "path": "addons/godot_ai/utils/update_mixed_state.gd",
+      "sha256": "4b6a5ce720bf1914b7d033a258e662bfb54f7402c4a193b005f6a38521afc7b3",
+      "bytes": 6233
+    },
+    {
+      "path": "addons/godot_ai/utils/update_mixed_state.gd.uid",
+      "sha256": "ed8d5d6740f1bcc183897ec4407487bea769160573353887d7811a8decf8ca3f",
+      "bytes": 20
+    },
+    {
+      "path": "addons/godot_ai/utils/uv_cache_cleanup.gd",
+      "sha256": "2f75771088514910b48ff26269e64064a37984f50ba91284185cf3955985269b",
+      "bytes": 6444
+    },
+    {
+      "path": "addons/godot_ai/utils/uv_cache_cleanup.gd.uid",
+      "sha256": "d209b2b5de32eb6cfeb7b18c8e785f26011d44326b43794478967da7705eace4",
+      "bytes": 20
+    },
+    {
+      "path": "addons/godot_ai/utils/variant_serializer.gd",
+      "sha256": "ce32633655dc27753df37a174bdb31cd905d5f580f89f7e2a1c19e3ba37ada57",
+      "bytes": 3154
+    },
+    {
+      "path": "addons/godot_ai/utils/variant_serializer.gd.uid",
+      "sha256": "3954570c851e2a1c908b24dfe1e542c622feb5efb1ee5137bdf1a201cadafbbc",
+      "bytes": 20
+    },
+    {
+      "path": "addons/godot_ai/utils/windows_port_reservation.gd",
+      "sha256": "fbf0060529259bb97dbeb8a0a0f4dce8bbf0ab6a140b9e62170b67908763d14d",
+      "bytes": 5248
+    },
+    {
+      "path": "addons/godot_ai/utils/windows_port_reservation.gd.uid",
+      "sha256": "f369812cbcfa0201ed23ca05081ad8981a0200f53a8ef7e4ba690d722bf13abb",
+      "bytes": 20
+    },
+    {
+      "path": "addons/godot_ai/vision_routing.gd",
+      "sha256": "47003ad23232ca2fa671df81abf9ca948cbaaa16a91e4855d33cb47c19b7937c",
+      "bytes": 43790
+    },
+    {
+      "path": "addons/godot_ai/vision_routing.gd.uid",
+      "sha256": "47ddab7fc353d2a49c3dcf4bbaa5e0e9f05116f7c7fc6bc5ece12246ad0a1494",
+      "bytes": 20
+    },
+    {
+      "path": "addons/health_bar_x/icon.svg",
+      "sha256": "afd19ee971c7979a544a234dd3f75e624653b7176d4d3c691c2c09ee58d40f79",
+      "bytes": 290
+    },
+    {
+      "path": "addons/health_bar_x/icon.svg.import",
+      "sha256": "197c8ea7e1e3acfdc7ee9f20c8ca3cea140960ef7a0fec51265b97af0c67bca5",
+      "bytes": 1033
+    },
+    {
+      "path": "addons/health_bar_x/plugin.cfg",
+      "sha256": "0861c373242680e87d689b78f182a7403b568471d06aa873dc5c60d5d16e2105",
+      "bytes": 193
+    },
+    {
+      "path": "addons/health_bar_x/plugin.gd",
+      "sha256": "490aaa8b81365fcde06b99bfc3fb9db807fc9e742538aa88f548c58fad309aed",
+      "bytes": 755
+    },
+    {
+      "path": "addons/health_bar_x/plugin.gd.uid",
+      "sha256": "ae8e06c0ca9f293f64e625462d153efdd15da936336bd78abd469ae7fd085fd3",
+      "bytes": 20
+    },
+    {
+      "path": "addons/health_bar_x/runtime/health_bar_x_2d.gd",
+      "sha256": "682f3a0f11c72ada3fe051ff2f67db5af39385dd18f7790e9252fbcaf1d11fef",
+      "bytes": 11684
+    },
+    {
+      "path": "addons/health_bar_x/runtime/health_bar_x_2d.gd.uid",
+      "sha256": "089d8a8e38ed27751b8f0dbf7fd712f27e63a46988691c0ace45ed60ec3c473a",
+      "bytes": 20
+    },
+    {
+      "path": "addons/health_bar_x/runtime/health_bar_x_control.gd",
+      "sha256": "5edb3e51529356382bc11e0e9ff229a361f5452008da265c93903cdfbdd56bb5",
+      "bytes": 10423
+    },
+    {
+      "path": "addons/health_bar_x/runtime/health_bar_x_control.gd.uid",
+      "sha256": "3c078232c43b081b60034d2a682764acbe4480f6072b98a218f2ebda3b8dc482",
+      "bytes": 20
+    },
+    {
+      "path": "addons/health_bar_x/runtime/health_bar_x_draw.gd",
+      "sha256": "defc52097b8c9460b9195128bb7ec9edffaf8cb41bdc403c10359bf343f9a9d2",
+      "bytes": 6201
+    },
+    {
+      "path": "addons/health_bar_x/runtime/health_bar_x_draw.gd.uid",
+      "sha256": "881bf545e763e512a3f0e26f20da2c548dbd7d5eef1d7fe649192cf507f2f8fd",
+      "bytes": 20
+    },
+    {
+      "path": "addons/health_bar_x/runtime/health_bar_x_enums.gd",
+      "sha256": "b0350ac255c1eb49622d30afc6995d4cf79085d69b9094a8d8c16e7f83c0af37",
+      "bytes": 356
+    },
+    {
+      "path": "addons/health_bar_x/runtime/health_bar_x_enums.gd.uid",
+      "sha256": "c9e5e2b492d63abb5474d86bf15ff53ddf898dc7a19b5db6aeebc885805fd343",
+      "bytes": 20
+    },
+    {
+      "path": "addons/health_bar_x/runtime/health_bar_x_style.gd",
+      "sha256": "2c601aab2c3ba8ab006c216049a103cab1a5c8b2f98748019da8d288211c5ab9",
+      "bytes": 4884
+    },
+    {
+      "path": "addons/health_bar_x/runtime/health_bar_x_style.gd.uid",
+      "sha256": "f75295f4ccf33cae8147c13dce2c5845cfd198491ea1051283aa3316b21645e2",
+      "bytes": 20
+    },
+    {
+      "path": "addons/logger/LogConfig.gd",
+      "sha256": "5e46b16cf75fb048f2b67ef3a061c198e9cb5e7fee3aec6384383d1a4cc62ead",
+      "bytes": 3018
+    },
+    {
+      "path": "addons/logger/LogConfig.gd.uid",
+      "sha256": "c7fcd360b4e495a540e776bc1d266d87778ff4f6036364c487a087c8fc45a933",
+      "bytes": 20
+    },
+    {
+      "path": "addons/logger/LogSettings.gd",
+      "sha256": "c39b619d5349da452aa03499eb8b6568297fb023bcfb8fcfee57a810ac797daf",
+      "bytes": 4682
+    },
+    {
+      "path": "addons/logger/LogSettings.gd.uid",
+      "sha256": "eb78fc14e452089457e027ce5c590d5e8e090cec9aa12c45dd5d9ea6f62676e1",
+      "bytes": 20
+    },
+    {
+      "path": "addons/logger/Microbe.gd",
+      "sha256": "df90bf80b9b4af41922858404e46c32c16fa27ecae0d576e1dfcfc1c5cbf9bda",
+      "bytes": 1050
+    },
+    {
+      "path": "addons/logger/Microbe.gd.uid",
+      "sha256": "a916d37dc3286c72d7d443bc574f5cb088602b2901662ab0457c789a5d99f192",
+      "bytes": 20
+    },
+    {
+      "path": "addons/logger/_LogInternalPrinter.gd",
+      "sha256": "377d9ba815531d5d002522bd31aa7492a5cdc7e41da57dab16f0ab807df3b05c",
+      "bytes": 15896
+    },
+    {
+      "path": "addons/logger/_LogInternalPrinter.gd.uid",
+      "sha256": "a0ba377694b9fdad41f0c1f47bc7b57cde117756f0e77ba7c14f088ba2718ecc",
+      "bytes": 20
+    },
+    {
+      "path": "addons/logger/_ObjectParser.gd",
+      "sha256": "c66244506fd6047cd1cb1a06066b889c4306334307ff2692149996426b85120e",
+      "bytes": 1920
+    },
+    {
+      "path": "addons/logger/_ObjectParser.gd.uid",
+      "sha256": "051c1185c2d969d7628615bdb60c194262acc18ad3e78c8adb4b9edee20badd4",
+      "bytes": 19
+    },
+    {
+      "path": "addons/logger/log-stream.gd",
+      "sha256": "4666f84302b802a670cdf50e86369215ca0e4daeed54da437098494fcda0c555",
+      "bytes": 8883
+    },
+    {
+      "path": "addons/logger/log-stream.gd.uid",
+      "sha256": "90118edc5fd134d2c27c0d630c4b4c975272194be46a94019d5ad3cefd7b11e2",
+      "bytes": 20
+    },
+    {
+      "path": "addons/logger/logger.gd",
+      "sha256": "50a31c5c44820317142fa42fb9bd13fce156e1729b90251e7d0d19a51b991950",
+      "bytes": 132
+    },
+    {
+      "path": "addons/logger/logger.gd.uid",
+      "sha256": "0ae43f07fceaa5780f7e5179319b37a2de9b2fa4561a57a949251fc07df2db6d",
+      "bytes": 20
+    },
+    {
+      "path": "addons/logger/plugin.cfg",
+      "sha256": "6393ae85cfdc731ca67ca3e1619a3186ce025896d76cd626faf8987a90296cc7",
+      "bytes": 1104
+    },
+    {
+      "path": "addons/logger/plugin.gd",
+      "sha256": "1469f45b62511cae82cf6719166f959b915fa71d9388876ad14b85c63f17a867",
+      "bytes": 364
+    },
+    {
+      "path": "addons/logger/plugin.gd.uid",
+      "sha256": "933bb72f63aaf42e1a9f5c56135d9703282c9886612cd496ec49e797e36755b9",
+      "bytes": 20
+    },
+    {
+      "path": "addons/minimize_html_build/LICENSE",
+      "sha256": "7e663397cbe4aecd365845a8c848779391e150d7c7cfe8dedd19c1ecc7ec72e9",
+      "bytes": 1072
+    },
+    {
+      "path": "addons/minimize_html_build/README.md",
+      "sha256": "8c26ccd177776b7accc96a91e2d48c923f974ad2e8772951a49af9e0a1e7322d",
+      "bytes": 4031
+    },
+    {
+      "path": "addons/minimize_html_build/classes/mhep_comporesser.gd",
+      "sha256": "518776f90be441aca0c2fcd9162e24a5c3c1596e7ef633cbe857f01491cfba2b",
+      "bytes": 5071
+    },
+    {
+      "path": "addons/minimize_html_build/classes/mhep_comporesser.gd.uid",
+      "sha256": "9f605af5503e6bc5145ab1d78b88ac062840b6989ec2768a356c3c6ba8055af6",
+      "bytes": 20
+    },
+    {
+      "path": "addons/minimize_html_build/classes/mhep_copier.gd",
+      "sha256": "7fc2e0bb3ea358a3eb43bcb9bd7df9784521ec7f08603c7937bf3a4f1fa4b73c",
+      "bytes": 1194
+    },
+    {
+      "path": "addons/minimize_html_build/classes/mhep_copier.gd.uid",
+      "sha256": "598cfe5bc3c24ed65eed0b4e2062a9c3e7a9ca0def8d82d428611ff3cdc1c810",
+      "bytes": 20
+    },
+    {
+      "path": "addons/minimize_html_build/classes/mhep_export_info.gd",
+      "sha256": "9fe19abd756afea2180e593de7af9d1e490aafc46d3b408127aeb1ffa8b9f2ac",
+      "bytes": 1317
+    },
+    {
+      "path": "addons/minimize_html_build/classes/mhep_export_info.gd.uid",
+      "sha256": "5776ce940a4a6e32a00fbf7d98d50f27a8fc3bd2c7fbc2429bf850eff74ce8e0",
+      "bytes": 20
+    },
+    {
+      "path": "addons/minimize_html_build/classes/mhep_html.gd",
+      "sha256": "94f646d024b7e6884aca4bc8ee66b4ad4cd7a6ae50ac8d64e042af7f125feed2",
+      "bytes": 1783
+    },
+    {
+      "path": "addons/minimize_html_build/classes/mhep_html.gd.uid",
+      "sha256": "2d272ba199f70335bef2c0debf2051cf5e1cc8e7d97f4d8f1b082a46eb3b401d",
+      "bytes": 20
+    },
+    {
+      "path": "addons/minimize_html_build/classes/mhep_js.gd",
+      "sha256": "41cd1995208e2c13db84e32b1b274f1469e7cdcf0cdc7d390809e1e1198ea603",
+      "bytes": 4045
+    },
+    {
+      "path": "addons/minimize_html_build/classes/mhep_js.gd.uid",
+      "sha256": "c9443735783f7dfffece68e36d04fa6d1ebf0052bb7391bbb649c8ebec5fdc4d",
+      "bytes": 20
+    },
+    {
+      "path": "addons/minimize_html_build/classes/mhep_utils.gd",
+      "sha256": "0dd6b29b8501e9df8469a33fc509dc1c50b969a1c7c006791a038eeb1d861a87",
+      "bytes": 1372
+    },
+    {
+      "path": "addons/minimize_html_build/classes/mhep_utils.gd.uid",
+      "sha256": "c97f91fa7b0a8e524759fd6bfac3f9e0928b04c2f6f5a74523e08955ba024a3e",
+      "bytes": 20
+    },
+    {
+      "path": "addons/minimize_html_build/export_plugin.gd",
+      "sha256": "643025cefa6ed19b1ae7879f1515b12984411b2f42c8a6e8c3b8ac7b637dc3a7",
+      "bytes": 1071
+    },
+    {
+      "path": "addons/minimize_html_build/export_plugin.gd.uid",
+      "sha256": "e3df334d9861346ccdb4bf2b25c38ffe46ca434cba2a1619298e371fc88bdb20",
+      "bytes": 20
+    },
+    {
+      "path": "addons/minimize_html_build/plugin.cfg",
+      "sha256": "20ea1d9a8dab9223a6967faae7196b378d3489cdedb5670858c2028f51764d18",
+      "bytes": 157
+    },
+    {
+      "path": "addons/minimize_html_build/plugin.gd",
+      "sha256": "e81d80bfac6769d403b168641d9ae98616fbcf9ce125bf06cf2466ce169d71aa",
+      "bytes": 240
+    },
+    {
+      "path": "addons/minimize_html_build/plugin.gd.uid",
+      "sha256": "3ed76bc9231c351383024d17e1d044799f7f029339c7f3c8676f331877d06e59",
+      "bytes": 19
+    },
+    {
+      "path": "addons/minimize_html_build/vendor/bin/compress/compress",
+      "sha256": "df096dc10870dbada9641bebb4cb6e940b0dfa0a3caa8ba3b8d37218d069d56e",
+      "bytes": 2523358
+    },
+    {
+      "path": "addons/minimize_html_build/vendor/bin/compress/compress.exe",
+      "sha256": "0438a197c555f50eabeb7b1113cdba63670fdbb4b6d05586cbd7e44c0f4c6d53",
+      "bytes": 2285056
+    },
+    {
+      "path": "addons/minimize_html_build/vendor/bin/compress/src/compress.go",
+      "sha256": "20ea9b36dae5a29dc8bcfb8d0e1552a21a9acda9e1135e7f4c8e45375e7b2cc0",
+      "bytes": 538
+    },
+    {
+      "path": "addons/minimize_html_build/vendor/bin/compress/src/go.mod",
+      "sha256": "8eb99aae9b59d420bcdd86283e2f2dcc663d3881ecf860d6c7344a9fdc0a2c52",
+      "bytes": 53
+    },
+    {
+      "path": "addons/minimize_html_build/vendor/bin/compress/src/go.sum",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "addons/minimize_html_build/vendor/bin/minify/LICENSE",
+      "sha256": "2af9fd60950a663c718cc1c9f298b4b1ca976ed54a54d1c4ab1f6c0efc4524eb",
+      "bytes": 1074
+    },
+    {
+      "path": "addons/minimize_html_build/vendor/bin/minify/README.md",
+      "sha256": "43bf8fd84407d65a79a075c966f5ad528b67272e320f21ec4dc89fb7b4aee672",
+      "bytes": 10064
+    },
+    {
+      "path": "addons/minimize_html_build/vendor/bin/minify/minify",
+      "sha256": "980bcc3dbcf8b9d60346cf83272c80d901c2fcbd2cfb9933e4dba2fa37609ac3",
+      "bytes": 5058744
+    },
+    {
+      "path": "addons/minimize_html_build/vendor/bin/minify/minify.exe",
+      "sha256": "4b5b58fe181d3157e63a17edc0caae49f1743f9376ea4a99ca6d724ed1d15bad",
+      "bytes": 5303296
+    },
+    {
+      "path": "addons/minimize_html_build/vendor/pako_inflate.min.js",
+      "sha256": "fa226c8e1e3556993260e6a5c1fe94e225da59b3418a06811fdc51d308f8bb43",
+      "bytes": 21479
+    },
+    {
+      "path": "build_web.sh",
+      "sha256": "b46fa3d20826e03d884c07d2450b2d7a3a2b9b100aa56c0bac2ced193a641532",
+      "bytes": 3553
+    },
+    {
+      "path": "export_presets.cfg",
+      "sha256": "d36c65449e7a53b2c561f8d07dae1d5e3d0263e457e34f983f24a691226c829d",
+      "bytes": 1346
+    },
+    {
+      "path": "icon.svg",
+      "sha256": "437c6faa5033c5e7bc30d1f833a1f7b604680e7350b6d36eb259123f7ae07c5d",
+      "bytes": 5258
+    },
+    {
+      "path": "icon.svg.import",
+      "sha256": "54e973bf12b6a21df5541a64c4570440e60eefa9b225e2e627f4eff19f159722",
+      "bytes": 1012
+    },
+    {
+      "path": "levels/BOX_ARENA.md",
+      "sha256": "664c6e616e8d79c0d84798051112b83baa188b38954be44c7f8a69573dce4567",
+      "bytes": 3717
+    },
+    {
+      "path": "levels/MainTestingLevel.tscn",
+      "sha256": "7d7e3fd1bb7cc284553b529065e8c5dd3806f8c92e30213e833c71b432f9472c",
+      "bytes": 502423
+    },
+    {
+      "path": "levels/box_arena.gd",
+      "sha256": "3d6e0ef185c6002ba9858a8a3eea70101682380720f318332c19aabedcf60db1",
+      "bytes": 1486
+    },
+    {
+      "path": "levels/box_arena.gd.uid",
+      "sha256": "b5b221cfebbf9a7ae9bddea98540a81b7e55eb7c9b356ebc44ab1adaca7ee01a",
+      "bytes": 20
+    },
+    {
+      "path": "levels/box_arena.tscn",
+      "sha256": "5cb350579701a99e97a04d251e81afadc62264e7227dc3256d33f4207b72c399",
+      "bytes": 28159
+    },
+    {
+      "path": "levels/parkour/README.md",
+      "sha256": "adeaa0b316da145fb2a34ff60d91972de1392dfb3b45ef4eeea6d91c43c13da9",
+      "bytes": 11955
+    },
+    {
+      "path": "levels/parkour/long_course.tscn",
+      "sha256": "a891ea65892629e8c9279ff9c686cd7600099050c03b1e18e7feae6df1061239",
+      "bytes": 54408
+    },
+    {
+      "path": "levels/parkour/parkour_trial.gd",
+      "sha256": "375988f7a8a56a4e2b82db19916772b024a21c749489310bfc3e7fb66bee63c7",
+      "bytes": 12522
+    },
+    {
+      "path": "levels/parkour/parkour_trial.gd.uid",
+      "sha256": "90ea8139f3fc61cad4e8ccd7d0679b4c135c22b94f3ebea2f343ecd121c17739",
+      "bytes": 19
+    },
+    {
+      "path": "levels/parkour/parkour_trial.tscn",
+      "sha256": "728c3008f809e9dbd13abc0db55a711e2b5ec2d1261d6ed706bd496b2b166f36",
+      "bytes": 15601
+    },
+    {
+      "path": "levels/parkour/riptide.tscn",
+      "sha256": "84df98c48fd8b32533483d2225f1c813da12b41f821119056e15aa8818132f1e",
+      "bytes": 47029
+    },
+    {
+      "path": "levels/parkour/switchyard.tscn",
+      "sha256": "f09533c8a3a8ff5d2e43f0497ea7751fde027522afc821d9e9e629f27146a655",
+      "bytes": 39571
+    },
+    {
+      "path": "levels/test_box.gd",
+      "sha256": "18afcbeb6d23ee45ddcdbef160866f29f1fef8a4a8e6c810fef7e0a71b593de5",
+      "bytes": 1559
+    },
+    {
+      "path": "levels/test_box.gd.uid",
+      "sha256": "cfd02c795506a5690c8a45d97be5830e0e3ba71d5c03d242289fce12e165af03",
+      "bytes": 20
+    },
+    {
+      "path": "levels/test_box.tscn",
+      "sha256": "abfecf3f8ae7d9ef8a57ee341575bc66fabd74c063df70b3c15383064974448a",
+      "bytes": 7601
+    },
+    {
+      "path": "levels/traversal_tests/README.md",
+      "sha256": "e9b9689188bc200bca3d31423e544b61a2f6e5c241127b9a66cdc19a18bd8087",
+      "bytes": 5952
+    },
+    {
+      "path": "levels/traversal_tests/reset_hazard.gd",
+      "sha256": "086afbf7746c399d9faf46a45e3bca9ea046eea8c81bb6ad3c1722b265dae586",
+      "bytes": 387
+    },
+    {
+      "path": "levels/traversal_tests/reset_hazard.gd.uid",
+      "sha256": "e683e22bafff7fdd292986406dada34fb7f479c2d4dfe7fae7a006c9c3f3858c",
+      "bytes": 20
+    },
+    {
+      "path": "levels/traversal_tests/reset_hazard.tscn",
+      "sha256": "c6e4aed9c2f1b7e6d45090707aafdcf4c647c38391b95cac6d094d9c4f44940a",
+      "bytes": 730
+    },
+    {
+      "path": "levels/traversal_tests/traversal_01_basic_hook.tscn",
+      "sha256": "b9f85c22f93aa45ddecf08997aadf49cf65cccd75d67d544e6f977eae73e385c",
+      "bytes": 3794
+    },
+    {
+      "path": "levels/traversal_tests/traversal_02_hook_dash.tscn",
+      "sha256": "75e882c0bf5238cd4ea95784047af6136fec94d00d9732993f9bed90cb5c9bd1",
+      "bytes": 3808
+    },
+    {
+      "path": "levels/traversal_tests/traversal_03_hook_chain.tscn",
+      "sha256": "7d90bf083a377459ea206aca1ea0fd96f6c1f1a3f3804e9da144fa3aa275b4fc",
+      "bytes": 4499
+    },
+    {
+      "path": "levels/traversal_tests/traversal_04_vertical.tscn",
+      "sha256": "84e760632ee913af2aa01e62eb8893b95a13c158a97ca62cc126765cbbcd6cb5",
+      "bytes": 5204
+    },
+    {
+      "path": "levels/traversal_tests/traversal_05_gauntlet.tscn",
+      "sha256": "88c2bee200043cff08a8a8d77c6415d0a31d27611be1f86492e1e6fcc0cf4d88",
+      "bytes": 5134
+    },
+    {
+      "path": "levels/traversal_tests/traversal_room.gd",
+      "sha256": "1d8ec82d0b31ab71090c571650b5dccad4c9ab19ba80c311e241bf78688c5f4f",
+      "bytes": 3023
+    },
+    {
+      "path": "levels/traversal_tests/traversal_room.gd.uid",
+      "sha256": "b751a68a5c807dcbb67cb61dc34e7fe791c37bbbc6918151f5c05e21f2641a0c",
+      "bytes": 20
+    },
+    {
+      "path": "notes.md",
+      "sha256": "7161652fab611ad91c56d7993d92f3c4bbea32854178e63b36a85eb3aff902e9",
+      "bytes": 10084
+    },
+    {
+      "path": "project.godot",
+      "sha256": "c2ac457123dc597f736b1d5eb028b098bb5fa7d597426f761c926c62e96faef4",
+      "bytes": 6079
+    },
+    {
+      "path": "publish.sh",
+      "sha256": "3e02307ff4767be25e0eff16122de0281e536ca8454d49933ad571651da1e70e",
+      "bytes": 670
+    },
+    {
+      "path": "scenes/FXs/FXManager.tscn",
+      "sha256": "47f6556db64a10ea7eafc2ccbd7a35f60c754a5a730d59a0a00c79786f93bdcd",
+      "bytes": 635
+    },
+    {
+      "path": "scenes/FXs/blood_decal/blood_decal_images/splat00.png",
+      "sha256": "6cf9e7365a1778aea0bd049bdda98bbc397cb99f9e9837b6b8fff427906fc63f",
+      "bytes": 2061
+    },
+    {
+      "path": "scenes/FXs/blood_decal/blood_decal_images/splat00.png.import",
+      "sha256": "7b681a226a80982dbad90a119f6f13863f0864d55b8097aa3a767b494c287a3f",
+      "bytes": 1015
+    },
+    {
+      "path": "scenes/FXs/blood_decal/blood_decal_images/splat01.png",
+      "sha256": "fc8405c557e843ca77068cc25357d44b792e58646f6ffd6cfb6beac0f8cb9ae2",
+      "bytes": 2304
+    },
+    {
+      "path": "scenes/FXs/blood_decal/blood_decal_images/splat01.png.import",
+      "sha256": "9d8875d2dd841d830981820b2719715e34bd0f4779a005b05b56e0d2579d0e8a",
+      "bytes": 966
+    },
+    {
+      "path": "scenes/FXs/blood_decal/blood_decal_images/splat02.png",
+      "sha256": "e7e3c5a5c581fc5a4f260ec57cf8745ff26cf6ae25be7bd93a8141ef93699b97",
+      "bytes": 2514
+    },
+    {
+      "path": "scenes/FXs/blood_decal/blood_decal_images/splat02.png.import",
+      "sha256": "94da0acadc0e1869227256f3767e5a5ff7d3b8ec1c8bfc8a0465bee6286db56b",
+      "bytes": 967
+    },
+    {
+      "path": "scenes/FXs/blood_decal/blood_decal_images/splat03.png",
+      "sha256": "90e60a8e379f2f335059d3f274b2bff13fe1d2d505b7c9029f537f33f627daec",
+      "bytes": 2188
+    },
+    {
+      "path": "scenes/FXs/blood_decal/blood_decal_images/splat03.png.import",
+      "sha256": "ec0cfcb9ecfcfdd7fa2612c9e204071e7862db8fdb840b08c61321716bdf9986",
+      "bytes": 966
+    },
+    {
+      "path": "scenes/FXs/blood_decal/blood_decal_images/splat04.png",
+      "sha256": "cfc50b5e272956c82da3e6e6e9385534c6937a1d1550043152ec44d523cbc101",
+      "bytes": 2013
+    },
+    {
+      "path": "scenes/FXs/blood_decal/blood_decal_images/splat04.png.import",
+      "sha256": "687383bf110ab2affa7fd67cd781cd1008f2f67cdb297507f36f4da381d42c68",
+      "bytes": 967
+    },
+    {
+      "path": "scenes/FXs/blood_decal/blood_decal_images/splat05.png",
+      "sha256": "f3d45d79e3158740800095a42a9441eb3268834679f61cdce59fb3d89c92ad3f",
+      "bytes": 2005
+    },
+    {
+      "path": "scenes/FXs/blood_decal/blood_decal_images/splat05.png.import",
+      "sha256": "1dcebb3c3c66a41da92272e93387e75a47e48b623dc922bc970ea1aded80d491",
+      "bytes": 966
+    },
+    {
+      "path": "scenes/FXs/blood_decal/blood_decal_images/splat06.png",
+      "sha256": "1e86d6ab8522d8e3b3498abee54428a6f8da56652142d9dde831cba33daeeb2e",
+      "bytes": 1899
+    },
+    {
+      "path": "scenes/FXs/blood_decal/blood_decal_images/splat06.png.import",
+      "sha256": "8baf4b39a9c86df65b4a14460ff49d222ea404cda3a27fecfed0db4af85adc2f",
+      "bytes": 967
+    },
+    {
+      "path": "scenes/FXs/blood_decal/blood_decal_images/splat07.png",
+      "sha256": "b08d33b0faef3bea3a99105fb53f00b7f21eba36aaebc2d6523d91a8ce8fd2fd",
+      "bytes": 1894
+    },
+    {
+      "path": "scenes/FXs/blood_decal/blood_decal_images/splat07.png.import",
+      "sha256": "75365ac2db15e404b4e1d7093e14e448d345f639cca91268146bb16b00a072c2",
+      "bytes": 967
+    },
+    {
+      "path": "scenes/FXs/blood_decal/blood_decal_images/splat08.png",
+      "sha256": "50fb7a44bf56246ec971ffb737d2ea415fa62b341eadf13ded6109a2fb19a5c3",
+      "bytes": 1966
+    },
+    {
+      "path": "scenes/FXs/blood_decal/blood_decal_images/splat08.png.import",
+      "sha256": "ce3d0dc4223f2d1f90845cbe188c540671bddf7dd2e8ae2f35b7e68b41f24ca1",
+      "bytes": 966
+    },
+    {
+      "path": "scenes/FXs/blood_decal/blood_decal_images/splat09.png",
+      "sha256": "b52f50bd59f9624fcd4aff65534fb5a67328f924105959cb08e056fb0f301852",
+      "bytes": 2119
+    },
+    {
+      "path": "scenes/FXs/blood_decal/blood_decal_images/splat09.png.import",
+      "sha256": "63cebf92476b4e14a00a46be54418eb2d8fe679c4e3bd72adf420b284daf81e4",
+      "bytes": 967
+    },
+    {
+      "path": "scenes/FXs/blood_decal/blood_decal_images/splat10.png",
+      "sha256": "f54712422fe02640f69fa1b9870db88a8e3a9664cacabc384403979cf6c54666",
+      "bytes": 2265
+    },
+    {
+      "path": "scenes/FXs/blood_decal/blood_decal_images/splat10.png.import",
+      "sha256": "65db8080582fb9e68b0ef099bb49ce44b1aac7ba60590497fd1cc924af8b4209",
+      "bytes": 1015
+    },
+    {
+      "path": "scenes/FXs/blood_decal/blood_decal_images/splat11.png",
+      "sha256": "c5263c91875e888d0c31e15c20fae55c327d85ee4e54c596762782c97dd2c747",
+      "bytes": 2066
+    },
+    {
+      "path": "scenes/FXs/blood_decal/blood_decal_images/splat11.png.import",
+      "sha256": "2a6534903358b882cf6725b1b849a7ddac3d06409f2c651d60a3fd7d132c6689",
+      "bytes": 967
+    },
+    {
+      "path": "scenes/FXs/blood_decal/blood_decal_images/splat12.png",
+      "sha256": "d7b678633742505af7e6d25ee3feab09298fc238a049b772984efb5bb6d6b2e3",
+      "bytes": 1814
+    },
+    {
+      "path": "scenes/FXs/blood_decal/blood_decal_images/splat12.png.import",
+      "sha256": "036643fa2cdddab0ce05038427874f4214a798594a19cd7ef51127a474f71afb",
+      "bytes": 1014
+    },
+    {
+      "path": "scenes/FXs/blood_decal/blood_decal_images/splat13.png",
+      "sha256": "bd8be1dec654a53fc29a57b00f609f4e73cd8e83081c8327b05e76bdcdb56229",
+      "bytes": 1894
+    },
+    {
+      "path": "scenes/FXs/blood_decal/blood_decal_images/splat13.png.import",
+      "sha256": "ede9147524582919c176c3dec5a259cc4d43506830f03e5ba52f052c39820d3f",
+      "bytes": 967
+    },
+    {
+      "path": "scenes/FXs/blood_decal/blood_decal_images/splat14.png",
+      "sha256": "7b902016c68a63e7ab9232133de74d25d8cdd6015c89a39e36be8696a525612c",
+      "bytes": 2150
+    },
+    {
+      "path": "scenes/FXs/blood_decal/blood_decal_images/splat14.png.import",
+      "sha256": "aecf4ae2beec0e67d407ca1c8a64d038663262f0f59ece0b597ef1c5218e2c29",
+      "bytes": 967
+    },
+    {
+      "path": "scenes/FXs/blood_decal/blood_decal_images/splat15.png",
+      "sha256": "188050f14389867babd10a992e81f31cbd06825fde0cd933fb71fc53c28ae2cb",
+      "bytes": 1817
+    },
+    {
+      "path": "scenes/FXs/blood_decal/blood_decal_images/splat15.png.import",
+      "sha256": "20f32f831ec6224512dcc74076d0a1c400c918e477cc6fb830aa5fe0b9a3f285",
+      "bytes": 1014
+    },
+    {
+      "path": "scenes/FXs/blood_decal/blood_decal_images/splat16.png",
+      "sha256": "682048b383ff06bce548cbf2ea099d6c1bb0ea6342d64d5ea114f375fcb92992",
+      "bytes": 2067
+    },
+    {
+      "path": "scenes/FXs/blood_decal/blood_decal_images/splat16.png.import",
+      "sha256": "2ec9d05eb558a72bed53155b8ab41762657e03cdd3574869f9319b07465d5717",
+      "bytes": 966
+    },
+    {
+      "path": "scenes/FXs/blood_decal/blood_decal_images/splat17.png",
+      "sha256": "69ac1f826abf7248bcd2a2727926c3f0fa42fa2f39ed3434456f265d58c9c830",
+      "bytes": 2218
+    },
+    {
+      "path": "scenes/FXs/blood_decal/blood_decal_images/splat17.png.import",
+      "sha256": "eb54699cf1875101acd3f65518684aa9fd91846dfd7b8bb210e24fcc407b729e",
+      "bytes": 967
+    },
+    {
+      "path": "scenes/FXs/blood_decal/blood_decal_images/splat18.png",
+      "sha256": "fa41cf4ef5cf90f81ae55e2c711d6814fee8266dff59bf93aa1526ba1fdb4876",
+      "bytes": 2158
+    },
+    {
+      "path": "scenes/FXs/blood_decal/blood_decal_images/splat18.png.import",
+      "sha256": "fd848eb1c85dec03154e618297a6da337eb8489deb701e60102bde8beadf76b0",
+      "bytes": 967
+    },
+    {
+      "path": "scenes/FXs/blood_decal/blood_decal_images/splat19.png",
+      "sha256": "68e6887263bfa673fd017b302caf6dbc2878211a7f4b3be3536fc9fc1fdf2b5c",
+      "bytes": 2515
+    },
+    {
+      "path": "scenes/FXs/blood_decal/blood_decal_images/splat19.png.import",
+      "sha256": "61a5db213a817d93d411ce8a9503da751e47e1e29f1f4b8270d4da95f572e07a",
+      "bytes": 967
+    },
+    {
+      "path": "scenes/FXs/blood_decal/blood_decal_images/splat20.png",
+      "sha256": "ae08f85cb1088e3f129b841ebd8074c78037e69764b0e913774d50800ee64d8e",
+      "bytes": 2638
+    },
+    {
+      "path": "scenes/FXs/blood_decal/blood_decal_images/splat20.png.import",
+      "sha256": "fc04c8a254bf2f9a4bd693366eb28509c0ecea5a012b7a1bd7f9c0c78810742c",
+      "bytes": 1015
+    },
+    {
+      "path": "scenes/FXs/blood_decal/blood_decal_images/splat21.png",
+      "sha256": "3490ce0c827b2df6e1096da7de2f281fb704d84cdd0ccb4d13c6a4f01e3c4d55",
+      "bytes": 1836
+    },
+    {
+      "path": "scenes/FXs/blood_decal/blood_decal_images/splat21.png.import",
+      "sha256": "10bd690b4ad0a8c7b1eabc7fbd52333e2726075501066b29590b70ca58f7053b",
+      "bytes": 967
+    },
+    {
+      "path": "scenes/FXs/blood_decal/blood_decal_images/splat22.png",
+      "sha256": "293603e508333a81a6a1290f62779837e9d4bee8d230c7eed0c6c4ded8282f0c",
+      "bytes": 1789
+    },
+    {
+      "path": "scenes/FXs/blood_decal/blood_decal_images/splat22.png.import",
+      "sha256": "400cd253672417f4c0533e0d3ac4a6e5a30ef42562a188d04b48be16770891c1",
+      "bytes": 967
+    },
+    {
+      "path": "scenes/FXs/blood_decal/blood_decal_images/splat23.png",
+      "sha256": "cef564c633a777e12bb62b74790ef3899dc69146d7deae762e08c5dc6bc5762b",
+      "bytes": 1822
+    },
+    {
+      "path": "scenes/FXs/blood_decal/blood_decal_images/splat23.png.import",
+      "sha256": "0fc8d1dc1e1042153d23520b5cc4ef8ea5656a61b74a290a63635670c42026df",
+      "bytes": 967
+    },
+    {
+      "path": "scenes/FXs/blood_decal/blood_decal_images/splat24.png",
+      "sha256": "6d08d02131b6785538adb7605df3cbf564cd4eb93b3ab703461910fa7c3d9e43",
+      "bytes": 2086
+    },
+    {
+      "path": "scenes/FXs/blood_decal/blood_decal_images/splat24.png.import",
+      "sha256": "507ea2e9de89272aebc33f3f848664b8446ce51cef2b5d61127244b2ee6b8eb8",
+      "bytes": 967
+    },
+    {
+      "path": "scenes/FXs/blood_decal/blood_decal_images/splat25.png",
+      "sha256": "d680467aecb7b9092ca10546131f49b6765abf2c81f012df6876f2f123b4c685",
+      "bytes": 1873
+    },
+    {
+      "path": "scenes/FXs/blood_decal/blood_decal_images/splat25.png.import",
+      "sha256": "231bdef0c0a9e893b8ab78fd1cf83bfd82cfba89711c0dabb1e38f40301bccae",
+      "bytes": 1015
+    },
+    {
+      "path": "scenes/FXs/blood_decal/blood_decal_images/splat26.png",
+      "sha256": "87ba9a92fd451dde8a23e53f27f86ae264c872ba23448e87888bb8b63245fd01",
+      "bytes": 2718
+    },
+    {
+      "path": "scenes/FXs/blood_decal/blood_decal_images/splat26.png.import",
+      "sha256": "e6c3f0d22fe2102fdcab744df2c1ef3069da634544f21725db025886e6acfa32",
+      "bytes": 967
+    },
+    {
+      "path": "scenes/FXs/blood_decal/blood_decal_images/splat27.png",
+      "sha256": "d7a026e538e9c69a79719f8dd4c308dd326d8c45c329b83a83a575ceca92e65b",
+      "bytes": 2320
+    },
+    {
+      "path": "scenes/FXs/blood_decal/blood_decal_images/splat27.png.import",
+      "sha256": "a923a5945621766d322eb7e8ba518c40556ca62e2539b4ac8731ef108304b54f",
+      "bytes": 966
+    },
+    {
+      "path": "scenes/FXs/blood_decal/blood_decal_images/splat28.png",
+      "sha256": "892617af3b568a71a997f0c981aaa7f79cca52b05035d7aaeab105ab11135c55",
+      "bytes": 2462
+    },
+    {
+      "path": "scenes/FXs/blood_decal/blood_decal_images/splat28.png.import",
+      "sha256": "9d388fefab25febe5dc28181985e55fb0b5730fb3b31a4c2847853854b2a9b4f",
+      "bytes": 967
+    },
+    {
+      "path": "scenes/FXs/blood_decal/blood_decal_images/splat29.png",
+      "sha256": "8fde88845b386e91e73526019dcfbfa27879a477a47a9a4284d20a7451bc6fec",
+      "bytes": 2299
+    },
+    {
+      "path": "scenes/FXs/blood_decal/blood_decal_images/splat29.png.import",
+      "sha256": "e88690c9e12884daa129bdb9efb26aea1641fcc168e0e8eb4787b859ce11b35c",
+      "bytes": 967
+    },
+    {
+      "path": "scenes/FXs/blood_decal/blood_decal_images/splat30.png",
+      "sha256": "eec0adfc40a2c538fc948f10a8e69e0cbda107f94728882af55ccac80a37d791",
+      "bytes": 2348
+    },
+    {
+      "path": "scenes/FXs/blood_decal/blood_decal_images/splat30.png.import",
+      "sha256": "1b577092b20f833f1eb8bb0134a692c68e8daf2fa4416415cff533684aaa23af",
+      "bytes": 967
+    },
+    {
+      "path": "scenes/FXs/blood_decal/blood_decal_images/splat31.png",
+      "sha256": "46d356c2bb1385838a435a03d9874d310739de6fa786853f6b5c2a5bf97abc83",
+      "bytes": 2112
+    },
+    {
+      "path": "scenes/FXs/blood_decal/blood_decal_images/splat31.png.import",
+      "sha256": "ac4cfc0bfb2fb74068936a96f419ef479936d1e558a46422e5633c8784b8b6fa",
+      "bytes": 966
+    },
+    {
+      "path": "scenes/FXs/blood_decal/blood_decal_images/splat32.png",
+      "sha256": "628f6dd394cd53b2696dd6f5aff72d3b98bc6dc7bb93170419eea5ed8f4e50e8",
+      "bytes": 2105
+    },
+    {
+      "path": "scenes/FXs/blood_decal/blood_decal_images/splat32.png.import",
+      "sha256": "643402f157297f6d22c950fd3041cb4d1b26dc113efa9a3b2e55230c51e8d058",
+      "bytes": 967
+    },
+    {
+      "path": "scenes/FXs/blood_decal/blood_decal_images/splat33.png",
+      "sha256": "7ec53549b434a8eae89b2858f985c03618876d995e40941a69da6a0ebcb6d914",
+      "bytes": 2687
+    },
+    {
+      "path": "scenes/FXs/blood_decal/blood_decal_images/splat33.png.import",
+      "sha256": "8c826d7faef4b54a13a1528e4c194f491864ad501bb9a5300967d5c8650d33a7",
+      "bytes": 967
+    },
+    {
+      "path": "scenes/FXs/blood_decal/blood_decal_images/splat34.png",
+      "sha256": "105b120b8c2fb052ce630a4dd55ae6894f75bbd6837e2197690d56b9b9ff9f1b",
+      "bytes": 2812
+    },
+    {
+      "path": "scenes/FXs/blood_decal/blood_decal_images/splat34.png.import",
+      "sha256": "f0fb00f40ca2a89e896527868be6ef75099c9434f3a76c38a8cdfb12d03193f3",
+      "bytes": 967
+    },
+    {
+      "path": "scenes/FXs/blood_decal/blood_decal_images/splat35.png",
+      "sha256": "aaa35292ee87c44d88fa5c0d9b247b558e723645bf2e1f6bf465872e4aeed3ef",
+      "bytes": 2546
+    },
+    {
+      "path": "scenes/FXs/blood_decal/blood_decal_images/splat35.png.import",
+      "sha256": "80cc1ce51b265ceb531f273ffca935007e020352c704aad22107aa186a60c7b5",
+      "bytes": 967
+    },
+    {
+      "path": "scenes/FXs/blood_decal/blood_decal_manager.gd",
+      "sha256": "05e0b5b9ca3f6813fcd76979d85fcfed9682eb1a0ebe50b6e8c4de1a376a6abc",
+      "bytes": 4388
+    },
+    {
+      "path": "scenes/FXs/blood_decal/blood_decal_manager.gd.uid",
+      "sha256": "498323b74c50d5a91835d4ba5087681ac54ea1d6eb474e3037f336add24c2ed7",
+      "bytes": 20
+    },
+    {
+      "path": "scenes/FXs/blood_decal/blood_decal_manager.tscn",
+      "sha256": "f6ad6bc1a234f47a69107ec14cacb109e8e79f474d9d2b955c1f86c42cd9e166",
+      "bytes": 10401
+    },
+    {
+      "path": "scenes/FXs/blood_particles/blood_fx/1_100x100px.png",
+      "sha256": "7d12c4c5416b9ef811f4c3a33cb0b9cc009486181ca8cc9efb89d405231240a4",
+      "bytes": 4555
+    },
+    {
+      "path": "scenes/FXs/blood_particles/blood_fx/1_100x100px.png.import",
+      "sha256": "59013c5b14501b5071453d3eeec9ea4d3722944a7e4f1fe43e0f139764f6216a",
+      "bytes": 973
+    },
+    {
+      "path": "scenes/FXs/blood_particles/blood_fx/2_100x100px.png",
+      "sha256": "ffef735f760f6a4b60171671c787d7b409e7e4cd034655f5368b1832e9208457",
+      "bytes": 3678
+    },
+    {
+      "path": "scenes/FXs/blood_particles/blood_fx/2_100x100px.png.import",
+      "sha256": "df0868c4687a66f9f7c68c39e06339553e9a16c7039c090c2526007559d3337a",
+      "bytes": 972
+    },
+    {
+      "path": "scenes/FXs/blood_particles/blood_fx/3_100x100px.png",
+      "sha256": "6472ab9d2c2fb47534cd9fc746af2f836cd7c799eb0d82142fe5345da8f75f0f",
+      "bytes": 6667
+    },
+    {
+      "path": "scenes/FXs/blood_particles/blood_fx/3_100x100px.png.import",
+      "sha256": "7994bf2b2fea60702ed2a3f31173f9b04bfcca3e1bff0a2e3e4bf259abb5a11f",
+      "bytes": 972
+    },
+    {
+      "path": "scenes/FXs/blood_particles/blood_fx/4_100x100px.png",
+      "sha256": "eb297ed2f3e7c207afaa6dde40b234ca3acaccc58a9f08495adbec07922c2322",
+      "bytes": 2751
+    },
+    {
+      "path": "scenes/FXs/blood_particles/blood_fx/4_100x100px.png.import",
+      "sha256": "25d2fc774a13abdbab6bdb472dc2996402a3603282d155beb9b775821a6b6ef1",
+      "bytes": 972
+    },
+    {
+      "path": "scenes/FXs/blood_particles/blood_fx/5_100x100px.png",
+      "sha256": "7db3fa33cc45e378ecffd055149405e463692691356cd4a1e835f1637577d471",
+      "bytes": 5982
+    },
+    {
+      "path": "scenes/FXs/blood_particles/blood_fx/5_100x100px.png.import",
+      "sha256": "e4530d97fb5d1a0d4bef520d03f3cd48a7886f631efdb629143eed420ffe4b4b",
+      "bytes": 972
+    },
+    {
+      "path": "scenes/FXs/blood_particles/enemy_death_particles.gd",
+      "sha256": "a1d8578949fca397109766c0706168a0c2cfe214e079ad1591242f01b156818e",
+      "bytes": 577
+    },
+    {
+      "path": "scenes/FXs/blood_particles/enemy_death_particles.gd.uid",
+      "sha256": "efdcf62fa25c02e18ebfebd372a036b8f2964268812adb7e680ed0b9ee51bddc",
+      "bytes": 20
+    },
+    {
+      "path": "scenes/FXs/blood_particles/enemy_death_particles.tscn",
+      "sha256": "bb45af6ca4b4a3c99d709e681ad787a1772720aadb88742ee2c24cb490dd9d34",
+      "bytes": 2868
+    },
+    {
+      "path": "scenes/FXs/fx_manager.gd",
+      "sha256": "d151bb5d4a8fa8479d888a2365c6942097544a5ed6c3c6560328857b2ba7ad20",
+      "bytes": 1624
+    },
+    {
+      "path": "scenes/FXs/fx_manager.gd.uid",
+      "sha256": "4894d77aa28bcbee0dd621ab5c2d0c24f735e8b8796c1efbc88de2b05de29ec7",
+      "bytes": 20
+    },
+    {
+      "path": "scenes/debug_menu/debug_menu.gd",
+      "sha256": "b87e066eda0bd48ae0673ecc2f1d1f29d30969bab39c8d375ae0bc03e1e4c9ba",
+      "bytes": 21828
+    },
+    {
+      "path": "scenes/debug_menu/debug_menu.gd.uid",
+      "sha256": "8bf4a27470ba6b2006f7fbdaa5aeab5a6814102585412485b51d2d32d24419a5",
+      "bytes": 20
+    },
+    {
+      "path": "scenes/debug_menu/debug_menu.tscn",
+      "sha256": "906ebb33f3cb7416922d1c81b4f58423db0ec7ecd7a4cca6e53502da16f5db14",
+      "bytes": 15569
+    },
+    {
+      "path": "scenes/enemies/box_enemy.gd",
+      "sha256": "8e1eeba486fb67cf31f5b2507a17d90cb06b5e9f8c2499ff46ae6b67310085d3",
+      "bytes": 7360
+    },
+    {
+      "path": "scenes/enemies/box_enemy.gd.uid",
+      "sha256": "bac2917e0ff20187e15bf64ff1773f9ceb70e63d0051afe46e9d1117d4aaf4b2",
+      "bytes": 19
+    },
+    {
+      "path": "scenes/enemies/charger/enemy_charger.gd",
+      "sha256": "800b4d63a234826988e60a84947b5355a1f42d5e934cbc694ed91648a32314de",
+      "bytes": 3227
+    },
+    {
+      "path": "scenes/enemies/charger/enemy_charger.gd.uid",
+      "sha256": "30db3b89efd9795ba56263c7d89f00c8d5c7c66215f0870359cbe06e5f875482",
+      "bytes": 20
+    },
+    {
+      "path": "scenes/enemies/charger/enemy_charger.tscn",
+      "sha256": "c609697e0a2efe221a936581725b1849ade48da8175a2d22303b2eae2b508661",
+      "bytes": 892
+    },
+    {
+      "path": "scenes/enemies/enemy.tscn",
+      "sha256": "5d131bfad1016ed238ac9123fd87fe20472989a7e27b339fe973e125f98e71aa",
+      "bytes": 5731
+    },
+    {
+      "path": "scenes/enemies/enemy_base.gd",
+      "sha256": "96ac77979d8c6ccacd2b0c9ab334732576278e14bf0e1c0a7c908a35577a10e2",
+      "bytes": 11985
+    },
+    {
+      "path": "scenes/enemies/enemy_base.gd.uid",
+      "sha256": "77981df32b289781191847c72f8052adb80ea4630e81571643e0e81afb58f725",
+      "bytes": 20
+    },
+    {
+      "path": "scenes/enemies/hit_flash.gdshader",
+      "sha256": "7759840db9ff3b75a87b3990e58e2f6a09db7f6f7d431506c13d3adbe5917a94",
+      "bytes": 365
+    },
+    {
+      "path": "scenes/enemies/hit_flash.gdshader.uid",
+      "sha256": "78907262930f802e7959d78f58940dde632a8787502b0a08a73a781d549cc1d0",
+      "bytes": 19
+    },
+    {
+      "path": "scenes/enemies/jumping_frog_sprites.png",
+      "sha256": "16bbe28b91e7dc80c31ddd7c45e94bcf6847dad59bb056abe8f7f0980bed7200",
+      "bytes": 236271
+    },
+    {
+      "path": "scenes/enemies/jumping_frog_sprites.png.import",
+      "sha256": "c12cd4da3fcb0acfb14a5253245b57ddb5ede83678aa8b718fe1def38abe66a9",
+      "bytes": 978
+    },
+    {
+      "path": "scenes/enemies/melee/enemy_melee.gd",
+      "sha256": "9a9df723ed502abf056ded23e5e174a1dd56bd35c06954fe5d0338172310adba",
+      "bytes": 166
+    },
+    {
+      "path": "scenes/enemies/melee/enemy_melee.gd.uid",
+      "sha256": "2b05ff7e24fb86de2ff14330da2bbabfdd7b9e7d670a2ca190d279570e079b91",
+      "bytes": 20
+    },
+    {
+      "path": "scenes/enemies/melee/enemy_melee.png",
+      "sha256": "990eef9f8f27d6fcee935191219e7891f8bd4baf6e4a8d7edd7ea85cd52f83fa",
+      "bytes": 79476
+    },
+    {
+      "path": "scenes/enemies/melee/enemy_melee.png.import",
+      "sha256": "f2d41f0654ca182bf92a5e0d7b455850cf0fc57bfdc0eb774b9e41b7326152bc",
+      "bytes": 1005
+    },
+    {
+      "path": "scenes/enemies/melee/enemy_melee.tscn",
+      "sha256": "2b1ecc894810de3df6aab9eb96c7489411ccc8977664e5c0eef82371e2f1699b",
+      "bytes": 856
+    },
+    {
+      "path": "scenes/enemies/pack_leader/enemy_pack_leader.gd",
+      "sha256": "100e4c826f57520996d5e480f405ee5afbb6431b16ba11f0224b4d203b6c1006",
+      "bytes": 1689
+    },
+    {
+      "path": "scenes/enemies/pack_leader/enemy_pack_leader.gd.uid",
+      "sha256": "f824c988f2ef139d9d4f9ae86605bc97501bb138b0e30cdc0bf4bddf5b801dbc",
+      "bytes": 19
+    },
+    {
+      "path": "scenes/enemies/pack_leader/enemy_pack_leader.tscn",
+      "sha256": "ca1c7015d0afeacdc321857ba49157aed8006f705cb19e0bc9dbf414ce78cc4a",
+      "bytes": 901
+    },
+    {
+      "path": "scenes/enemies/shooter/enemy_shooter.gd",
+      "sha256": "ee32008de7bc31a10f7cf43a4b7e9a3dbf6bec880bbd4b8a48421c125a509d81",
+      "bytes": 2946
+    },
+    {
+      "path": "scenes/enemies/shooter/enemy_shooter.gd.uid",
+      "sha256": "3f950745886a08e6fdeffd13cf3f509dc84a06456d7577b4b36a279cdf42579f",
+      "bytes": 20
+    },
+    {
+      "path": "scenes/enemies/shooter/enemy_shooter.png",
+      "sha256": "a6612cdf0539a610bafb291deb8e97e0d011fe5dc8cb6bd7684f6cdce1da6877",
+      "bytes": 97341
+    },
+    {
+      "path": "scenes/enemies/shooter/enemy_shooter.png.import",
+      "sha256": "88f81c526f0e1a6a8a1fde41519ada88e31ced48ebba7d772baa7da173596346",
+      "bytes": 1014
+    },
+    {
+      "path": "scenes/enemies/shooter/enemy_shooter.tscn",
+      "sha256": "37a47053638bba92eac67b0b298b7916348bbee0a6120eccd9191dcb0532cc1f",
+      "bytes": 489
+    },
+    {
+      "path": "scenes/enemies/shooter/projectile/bullet.gd",
+      "sha256": "b71784fcafa72abdb82523b910738b6089c8639ee10dc09aa4cde189d57c618a",
+      "bytes": 1039
+    },
+    {
+      "path": "scenes/enemies/shooter/projectile/bullet.gd.uid",
+      "sha256": "2fe0102fdf4394aae8e26fdaf7b6248761c66fec749f4631474272a0a52e008e",
+      "bytes": 20
+    },
+    {
+      "path": "scenes/enemies/shooter/projectile/bullet.png",
+      "sha256": "1f399bdcdffd92378500516251ec2aee18e12ce71e76b7536bb016ccfa0bf2f6",
+      "bytes": 1529
+    },
+    {
+      "path": "scenes/enemies/shooter/projectile/bullet.png.import",
+      "sha256": "a04f5a1feffbc35ddc370ecf20f92a7275e06e5a4519e79894fcd61d5db6c3f3",
+      "bytes": 1003
+    },
+    {
+      "path": "scenes/enemies/shooter/projectile/bullet.tscn",
+      "sha256": "f60512e0f895041a62c346231e89aac2ae0cf6dc5337b73728e6adaadf96d6d3",
+      "bytes": 3813
+    },
+    {
+      "path": "scenes/enemies/spitting_frog_sprites.png",
+      "sha256": "58922102eb1e958d1f1cd490c6f3bfdf1cf0097a2b9be5005628fe4e59ae1ecf",
+      "bytes": 152718
+    },
+    {
+      "path": "scenes/enemies/spitting_frog_sprites.png.import",
+      "sha256": "5845f762864f649852d10912a4c96a6a417331ebe5e611056b211b929676c7d8",
+      "bytes": 981
+    },
+    {
+      "path": "scenes/enemies/stagger_outline.gdshader",
+      "sha256": "7289529ef249e9114cacf28d935f3263b08c36df817004ac0d862b1563699f17",
+      "bytes": 239
+    },
+    {
+      "path": "scenes/enemies/stagger_outline.gdshader.uid",
+      "sha256": "053f0785e3055f6a403a40796439b023c22787440a5fe847793e78512ba1c9b1",
+      "bytes": 19
+    },
+    {
+      "path": "scenes/general/debug_fly_camera.gd",
+      "sha256": "80aa6ee387f07a14bff8efa6c471e75190bdf6fed757430bfc0853e66d2c204b",
+      "bytes": 4820
+    },
+    {
+      "path": "scenes/general/debug_fly_camera.gd.uid",
+      "sha256": "41989799d3598bece04e6d24a127cb61ed4819e0ae3098e586f23464da2d67a2",
+      "bytes": 19
+    },
+    {
+      "path": "scenes/general/debug_menu/debug_menu.gd",
+      "sha256": "3e44d4b6b9cda018c214e816d63675b743c6fb84d05d35b1fcc32e2e3efa528c",
+      "bytes": 22676
+    },
+    {
+      "path": "scenes/general/debug_menu/debug_menu.gd.uid",
+      "sha256": "50faf5f0a229a1067853538cd701e977328d7c82bbe7816eb62ba579afb1e6cd",
+      "bytes": 19
+    },
+    {
+      "path": "scenes/general/debug_menu/debug_menu.tscn",
+      "sha256": "35f21367bfd844c38727a7c8f888644bca13ac60ff5cc45989449fa47e3a627c",
+      "bytes": 14725
+    },
+    {
+      "path": "scenes/general/enemy_director.gd",
+      "sha256": "a93bed1ff460f1baa77fc11c5129bcaafc20f1dbd3a4f8496f4a63a2a3cdac10",
+      "bytes": 8498
+    },
+    {
+      "path": "scenes/general/enemy_director.gd.uid",
+      "sha256": "19c2bca4faaa0c5b5992e04558661ba367c0bce066891e700b67703cd6998250",
+      "bytes": 19
+    },
+    {
+      "path": "scenes/general/enemy_marker.gd",
+      "sha256": "14f70c04d28376dcad663de6d80a74dddaeda00f79b32de66aa232b57bd8b52a",
+      "bytes": 584
+    },
+    {
+      "path": "scenes/general/enemy_marker.gd.uid",
+      "sha256": "a9de29ebaca655c2bf3bbf8b1eeb3438a8cf1959babf45b6b094bc49f75069c2",
+      "bytes": 20
+    },
+    {
+      "path": "scenes/general/game_manager.gd",
+      "sha256": "ceb8768b0bd84ee13046680dccc9a699955618a6b89bd855a6a12583fa449994",
+      "bytes": 892
+    },
+    {
+      "path": "scenes/general/game_manager.gd.uid",
+      "sha256": "3ba98026f8e3b4532378595e51c054592e6fdf104583f566d646903f4ced974d",
+      "bytes": 19
+    },
+    {
+      "path": "scenes/general/game_manager.tscn",
+      "sha256": "2bfad211d6912de73a28ba29ff938f1f9aabb2d2593a3846e9567253fda30df7",
+      "bytes": 248
+    },
+    {
+      "path": "scenes/general/health.gd",
+      "sha256": "75245e606a69eb498c97b9e832baa7b98af6712888e463c00dde61d54b7bd03b",
+      "bytes": 334
+    },
+    {
+      "path": "scenes/general/health.gd.uid",
+      "sha256": "f086893d60bc369aa569b070ba07cca9530e4cb7a2c0e4c2ea8aaed7ada4cf62",
+      "bytes": 20
+    },
+    {
+      "path": "scenes/general/health.tscn",
+      "sha256": "2be3c4d33d3b170da2738e08468c8b45a7ccfc960ef0bff914d02f54519ba29a",
+      "bytes": 240
+    },
+    {
+      "path": "scenes/general/hurtbox.gd",
+      "sha256": "f59e13e6413b40f8fb233ce0e4031a20d441b6b1997915eeee527917bfcade6f",
+      "bytes": 1512
+    },
+    {
+      "path": "scenes/general/hurtbox.gd.uid",
+      "sha256": "892dd5bde4a0df1de7b60b4e9fbbbadb27d009e4865b3c684a0722bea5573f10",
+      "bytes": 20
+    },
+    {
+      "path": "scenes/general/sound_manager.gd",
+      "sha256": "ad1fec6b652d98dd943bb65cf5a1cfd02ef7f267e9a44ec1af2641665f6e839d",
+      "bytes": 2694
+    },
+    {
+      "path": "scenes/general/sound_manager.gd.uid",
+      "sha256": "f8957fb9bd260ab14d4b2bb488ab8d78f5dc61c04752b67a200877e4749bffc6",
+      "bytes": 19
+    },
+    {
+      "path": "scenes/general/sound_manager.tscn",
+      "sha256": "2578986e43fc5cc4391864a1368e701b8106f7d229b08458c16618ec2be9a166",
+      "bytes": 315
+    },
+    {
+      "path": "scenes/hazards/moving_spike_ball.gd",
+      "sha256": "3470200e25fb54315baeee3bf32ef3a87e67016ae824f14d5a3e0e9e335e5f02",
+      "bytes": 1654
+    },
+    {
+      "path": "scenes/hazards/moving_spike_ball.gd.uid",
+      "sha256": "eaee9d5beec5cf8d5c507627dd0a81e0888ca2dae82c5cf136a2152cd99eaaf3",
+      "bytes": 19
+    },
+    {
+      "path": "scenes/hazards/moving_spike_ball.tscn",
+      "sha256": "ec6c01ebb57856a0da7baefe8fb8b9da4fd16a0d593f0c84d181e65800345dff",
+      "bytes": 1685
+    },
+    {
+      "path": "scenes/hazards/spike_bed.gd",
+      "sha256": "d2d5bfdb6b8f0fbadd78d74de047cd85c6dbc29597941d091b7e715b2872266d",
+      "bytes": 555
+    },
+    {
+      "path": "scenes/hazards/spike_bed.gd.uid",
+      "sha256": "ba1ae7f4881a61ae9f4dd635b12ca981d1a490545c3301183c9f330fc28e0995",
+      "bytes": 20
+    },
+    {
+      "path": "scenes/hazards/spike_bed.tscn",
+      "sha256": "d85f11b68f71b149a5e9865abf0db7b3a54bd6916da0eade2c34dd3aad19263a",
+      "bytes": 1201
+    },
+    {
+      "path": "scenes/parkour/grapple_anchor.gd",
+      "sha256": "9274d71b3000bb7210f858e24b2a612b0183d25110d449568f78fb8d12c25b98",
+      "bytes": 471
+    },
+    {
+      "path": "scenes/parkour/grapple_anchor.gd.uid",
+      "sha256": "58cacde2064b339512899fa07bfb632cc33e0e6d0d11ae17d46e511f7d1b82c2",
+      "bytes": 19
+    },
+    {
+      "path": "scenes/parkour/grapple_anchor.tscn",
+      "sha256": "ad1b9428109bd532e6c6c98c7a58312dc4b26c88a50e104723d23c2c4c88c972",
+      "bytes": 2435
+    },
+    {
+      "path": "scenes/parkour/parkour_juice.gd",
+      "sha256": "c610c1b1ff4de1891d825869c1f6b67b98fb9f0eb1a678507f34f20e1c70bde7",
+      "bytes": 7562
+    },
+    {
+      "path": "scenes/parkour/parkour_particles.gd",
+      "sha256": "ce3f5576883869d684a6b48273279828af37dc3b776eaca135e8e78583064fbf",
+      "bytes": 11158
+    },
+    {
+      "path": "scenes/parkour/presentation_settings.gd",
+      "sha256": "1c012b11016ca070f68fe1f9005c975e16371c3e62154dbf807818f0141c0e1e",
+      "bytes": 836
+    },
+    {
+      "path": "scenes/parkour/speed_distortion.gdshader",
+      "sha256": "657a3b80290efb228d809ef80b8e3c9ed261c7a73e8e9bef4adc0794833fab7a",
+      "bytes": 1450
+    },
+    {
+      "path": "scenes/parkour/spring_pad.gd",
+      "sha256": "0b4ce60b8a5b4b0d8be2173a3a14c38bc6fe7ad9ebed60ddcff31b74f90d3696",
+      "bytes": 2343
+    },
+    {
+      "path": "scenes/parkour/spring_pad.gd.uid",
+      "sha256": "b413f36f4e971f7c2f8ae59a43b49bbe25101d13030d8880ba4e3f6ecd512332",
+      "bytes": 20
+    },
+    {
+      "path": "scenes/parkour/spring_pad.tscn",
+      "sha256": "9a5f1f9c071dfab6a4943ef4a4b9662ad8cf26acb2683a4ffce139473f53bde0",
+      "bytes": 2455
+    },
+    {
+      "path": "scenes/parkour/trial_clock.gd",
+      "sha256": "ce06126acaa80806655aab76ff83fbf983f83614994a2593216374054c8d671e",
+      "bytes": 2596
+    },
+    {
+      "path": "scenes/parkour/trial_clock.gd.uid",
+      "sha256": "66ae02f495acc6a7e59a96f8d1cf31a97bac3efff1b9161d62e7ce301266148e",
+      "bytes": 20
+    },
+    {
+      "path": "scenes/pickups/pickup.gd",
+      "sha256": "8dcea8a669c80481323e41444250d9444b09d3cf0518f43c938cb43d2f0333ae",
+      "bytes": 849
+    },
+    {
+      "path": "scenes/pickups/pickup.gd.uid",
+      "sha256": "853a73abec80a490eeadd26b31b9227eadf5bd2ee87827eb5f9ed091d14aefc9",
+      "bytes": 18
+    },
+    {
+      "path": "scenes/pickups/pickup.tscn",
+      "sha256": "a5e7a1f0f51f3b871934868e7cf6978d60ab50df5ad5e6d6e00b1957bead233c",
+      "bytes": 736
+    },
+    {
+      "path": "scenes/pickups/pickups.png",
+      "sha256": "e49f17bdaf967f54fb14012b7aa439bcee0e08208633b605ef965e806973e980",
+      "bytes": 1959
+    },
+    {
+      "path": "scenes/pickups/pickups.png.import",
+      "sha256": "e5c9a3d890d29418740b734aee167db71864e8326fadd89676f2b4d7a18a5d10",
+      "bytes": 988
+    },
+    {
+      "path": "scenes/player/combo_flames.gdshader",
+      "sha256": "a6a954393cde5e779e33b6715ffbfd4b51daa8723481116c8a40dc94e34079ed",
+      "bytes": 1368
+    },
+    {
+      "path": "scenes/player/combo_flames.gdshader.uid",
+      "sha256": "b1a62550c2edfda67f65d071a3936aef0a16159b211c4bf43c6fbc1a480713d6",
+      "bytes": 20
+    },
+    {
+      "path": "scenes/player/combo_meter.gd",
+      "sha256": "0ba6eb9ed69e37fe441362199e1e97472cbdee41f7049ab1a942fb91c044345b",
+      "bytes": 2468
+    },
+    {
+      "path": "scenes/player/combo_meter.gd.uid",
+      "sha256": "d6f6b6971313f408c888faced67bd235dbd4a6d09e350afbe5e40b56f4f749ab",
+      "bytes": 19
+    },
+    {
+      "path": "scenes/player/combo_meter.tscn",
+      "sha256": "86092f24839315f8bc4cb12d6933f53015d1493f84a2792b4cefe40cc5b6c620",
+      "bytes": 1864
+    },
+    {
+      "path": "scenes/player/hands.png",
+      "sha256": "0dadf4b880c2cfd4e8229fd574c760611e285253bb71c53cb3c83985cff9f9df",
+      "bytes": 69615
+    },
+    {
+      "path": "scenes/player/hands.png.import",
+      "sha256": "0173c0b19e059778e27e8262d1ff1a873f1992af83e9d1dffde2510925f4d5d8",
+      "bytes": 933
+    },
+    {
+      "path": "scenes/player/health_bar_style.tres",
+      "sha256": "b77424fbeebc780834f6ad0a50e002e6a236cbd390a896c0bb94ae66d734f99d",
+      "bytes": 676
+    },
+    {
+      "path": "scenes/player/hud.gd",
+      "sha256": "df04d0c9a1b7da031f02e9a47a1cec8db0d6549bc1246de7ee6f8813e213e26b",
+      "bytes": 13451
+    },
+    {
+      "path": "scenes/player/hud.gd.uid",
+      "sha256": "6896723d9e70166e98f2d5056d4891ab5830a085d53e60ee4b596f8d57349b25",
+      "bytes": 20
+    },
+    {
+      "path": "scenes/player/hurt_vignette.png",
+      "sha256": "46671eb7d942cfc20eb9b7370087166e34990fa46585cb62ffc19de9f7fad245",
+      "bytes": 177423
+    },
+    {
+      "path": "scenes/player/hurt_vignette.png.import",
+      "sha256": "3c937a9fde512918fcb5665337d7721735cf801b671b8871c98d1bd53a2c577d",
+      "bytes": 957
+    },
+    {
+      "path": "scenes/player/lock-target.png",
+      "sha256": "13213490e1bf3f291ada5f2ebafa819a3a70e6512f1f196e0429e796d910acc3",
+      "bytes": 236
+    },
+    {
+      "path": "scenes/player/lock-target.png.import",
+      "sha256": "498f7a3a2808eec317971e26ad396b4ff62f09b0a3045a0838999cb81fb484e1",
+      "bytes": 1056
+    },
+    {
+      "path": "scenes/player/mobile_controls.gd",
+      "sha256": "b56cd7b804e272d06a6ade407e8074b4b4750e0c16c99421c9edb66badabc1c9",
+      "bytes": 5978
+    },
+    {
+      "path": "scenes/player/mobile_controls.gd.uid",
+      "sha256": "1906817a26be212f15af0951aa17b4a0d7fb7100f1aeff9d9883783a62b2f2a3",
+      "bytes": 19
+    },
+    {
+      "path": "scenes/player/player.gd",
+      "sha256": "4d03a01841ce06b7855c3440dbb1ccd119f4a0a34eb7dcc506d250d2bc110e56",
+      "bytes": 19552
+    },
+    {
+      "path": "scenes/player/player.gd.uid",
+      "sha256": "3e1eb11bfd9430753569c43511264ec0dbe6af6d683a73985c14ad7a39101a80",
+      "bytes": 19
+    },
+    {
+      "path": "scenes/player/player.tscn",
+      "sha256": "1b04d13422bdb0d7379298fc270118f7c08aa3ff5d2a10d6c5e1e1b1abd16633",
+      "bytes": 8945
+    },
+    {
+      "path": "scenes/player/speedlines.gdshader",
+      "sha256": "60273037b66da3960efadb7191a5a24cfedc64c07b7525bba9e407b25eb7cfa3",
+      "bytes": 2600
+    },
+    {
+      "path": "scenes/player/speedlines.gdshader.uid",
+      "sha256": "21ee1e4e6abba5e49d4523e87c26768a9cc7ead23f094056d43cffa60b4bd4e8",
+      "bytes": 19
+    },
+    {
+      "path": "scenes/playtest/game_flow.gd",
+      "sha256": "3416c537f296a9bd672a948b3775ec6e81aea96d10f2079a77501ea627c352fd",
+      "bytes": 4141
+    },
+    {
+      "path": "scenes/playtest/game_flow.gd.uid",
+      "sha256": "03b694e0d968e3c8bf6e8ebdd3b60168c7a70e03e71efabeaad31cac015858f5",
+      "bytes": 20
+    },
+    {
+      "path": "scenes/playtest/level_exit.gd",
+      "sha256": "cfde17f1102455bf75123be5c2d3c75c40df281cb92712ea4a74869412a473c1",
+      "bytes": 426
+    },
+    {
+      "path": "scenes/playtest/level_exit.gd.uid",
+      "sha256": "e1a1937aa732032d83646615c61fcbb71a3c6fabfb12c9ff58eec7cce0c7449f",
+      "bytes": 20
+    },
+    {
+      "path": "scenes/playtest/level_exit.tscn",
+      "sha256": "8435428fd800daef83538a0546a2ef8520721e4fee45584873952105a9fbead8",
+      "bytes": 371
+    },
+    {
+      "path": "scenes/playtest/level_session.gd",
+      "sha256": "4df54b9df89ef41e5e15b01ec482e3736cb7949fb7cf53c32bb7eceaa8420053",
+      "bytes": 6544
+    },
+    {
+      "path": "scenes/playtest/level_session.gd.uid",
+      "sha256": "f295fe862b3213883d34839e94160079c3df4bdd471afffe8679522af4fa29e7",
+      "bytes": 20
+    },
+    {
+      "path": "scenes/playtest/main_menu.gd",
+      "sha256": "e4e763c45c44a3a996656eab80142dbb6f76679ae1b89223b98732ece2b87de8",
+      "bytes": 8895
+    },
+    {
+      "path": "scenes/playtest/main_menu.gd.uid",
+      "sha256": "d188a98adeab66de95cc3c400fab0bc5ab8340078d1597d868baa616b91e1678",
+      "bytes": 20
+    },
+    {
+      "path": "scenes/playtest/main_menu.tscn",
+      "sha256": "bc8020808e6504e5b31564e4a4e25827a82617944d30f9ded39f44e626e315e9",
+      "bytes": 237
+    },
+    {
+      "path": "scenes/playtest/playtest_ui.gd",
+      "sha256": "2c754428140cec5607180cdd7989b01477c8a36fe6ee810c21f667ff16dc2d35",
+      "bytes": 1333
+    },
+    {
+      "path": "scenes/playtest/playtest_ui.gd.uid",
+      "sha256": "abba419c232037bc436ba7d786f4ca169e09f33595359f2b047112459365ecab",
+      "bytes": 19
+    },
+    {
+      "path": "scenes/shaders/noir_environment.tres",
+      "sha256": "d0ade7e143914e16a5c2687e74448119d158313526cd476ac1f2cecb092f6587",
+      "bytes": 172
+    },
+    {
+      "path": "scenes/shaders/noir_sprite.gdshader",
+      "sha256": "2f06d2ecfc21c0210e9de1ebd2e25bd64c4ba0da67e1f078abb9a8b1cd0e5ea6",
+      "bytes": 1589
+    },
+    {
+      "path": "scenes/shaders/noir_sprite.gdshader.uid",
+      "sha256": "2541d1e360a3cfb785748871c8b8f1107e2c91db7508df3907d8777a13cf4008",
+      "bytes": 20
+    },
+    {
+      "path": "scenes/shaders/noir_world.gdshader",
+      "sha256": "9158c808b9d2929c26b04d6dca73893ef7074b437c3bdd8b668f9cefc62f9fda",
+      "bytes": 2005
+    },
+    {
+      "path": "scenes/shaders/noir_world.gdshader.uid",
+      "sha256": "8360949b10fa0e8cf89be37b3e98e0c3c8ce79c27a0f564ad1bb99f4bab5023c",
+      "bytes": 20
+    },
+    {
+      "path": "scenes/shaders/noir_world.tres",
+      "sha256": "b05e69cd3ef05a22c5936408f3687151bcf0c623476de5f3fd90439f99be4dd3",
+      "bytes": 479
+    },
+    {
+      "path": "scenes/shaders/toon_world.gdshader",
+      "sha256": "2b2a7e1bb470010f3f5a3240a422b0c31ec673cf122419648eefb263a7bee7ed",
+      "bytes": 850
+    },
+    {
+      "path": "scenes/shaders/toon_world.gdshader.uid",
+      "sha256": "80f7ec9d080fe5a1164e0509c86945a4ae74f860bd9aa5cb31a64a6eb210dc47",
+      "bytes": 20
+    },
+    {
+      "path": "scenes/weapons/HitScanWeapon.gd",
+      "sha256": "39302179dcea2775ec72587b1c756eb926eb236764d5aa9231d16124e974b2b9",
+      "bytes": 12816
+    },
+    {
+      "path": "scenes/weapons/HitScanWeapon.gd.uid",
+      "sha256": "c07f36712735d114d52c38e7218b6a33935bc7b7252ccf3c948e4c40feb4d135",
+      "bytes": 20
+    },
+    {
+      "path": "scenes/weapons/bullet_tracer.tscn",
+      "sha256": "70a2ef84e9a5b4a42d303e677f0f19b0c020ceaa38839b89c76a1514162e55ce",
+      "bytes": 1934
+    },
+    {
+      "path": "scenes/weapons/bulletdecal.png",
+      "sha256": "8e2564089514b05a53682ad6bec926cae73f49ec11cd2a5c23db2428f8f0256b",
+      "bytes": 10860
+    },
+    {
+      "path": "scenes/weapons/bulletdecal.png.import",
+      "sha256": "0f2c76d3ec7013c47498ce8649e80e96ce9c3a6dbe50a5bc1117c0cd8e555878",
+      "bytes": 999
+    },
+    {
+      "path": "scenes/weapons/compat_bullet_decals.tscn",
+      "sha256": "f6f33c31e14142dc2f658086a44d1bbb615cfa5448e17eb3b6b3607d1852de7c",
+      "bytes": 1611
+    },
+    {
+      "path": "scenes/weapons/weapon.gd",
+      "sha256": "bb508138769d3ac994f4e07bc6bc4c1dba5db967def3ac7d28aec510187b77a6",
+      "bytes": 436
+    },
+    {
+      "path": "scenes/weapons/weapon.gd.uid",
+      "sha256": "e2a1f2b450883d749dfa70f100e0ebacd4501c723600008ec6966880d47e93d6",
+      "bytes": 19
+    },
+    {
+      "path": "scenes/weapons/weapon.tscn",
+      "sha256": "b99759766537dfe0b689d18f4ef0b98a35fa3c62ab79159a8795c768127d0509",
+      "bytes": 658
+    },
+    {
+      "path": "script_templates/.gdignore",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "script_templates/RoommateStyle/empty_style.gd",
+      "sha256": "a7661e66ae67bb7541341e2d19be4d9d23bbc3848db6801f90f8e8ec35efd004",
+      "bytes": 134
+    },
+    {
+      "path": "sfx/bullet_hits_environment.wav",
+      "sha256": "39195824cafccb25c762dc8ac2481b5d930ee8b32f186c067a30c9154826028f",
+      "bytes": 140480
+    },
+    {
+      "path": "sfx/bullet_hits_environment.wav.import",
+      "sha256": "d9d9fcfdace1ef8746bde3e61211a9692c60db60843509190aa23c9f1c573123",
+      "bytes": 531
+    },
+    {
+      "path": "sfx/enemy_death.wav",
+      "sha256": "309286a579d5728b353d18dfbe6a3ec896bd13c8570132f7fd550c59da63da2c",
+      "bytes": 151316
+    },
+    {
+      "path": "sfx/enemy_death.wav.import",
+      "sha256": "5db0ce4e8d1f125e9f3a9fc90c6c178b54bf1402008ec6a24a3d1b64d02f74b9",
+      "bytes": 495
+    },
+    {
+      "path": "sfx/enemy_death2.wav",
+      "sha256": "ccadca6637ad72763834563d746ef58dc6a81330389d54b70af7cb1fa52c264f",
+      "bytes": 151316
+    },
+    {
+      "path": "sfx/enemy_death2.wav.import",
+      "sha256": "bf8f5aba7f3fc50036b9fb50e29699a45276e96ebbd53e1432f7e2f1e4da52ed",
+      "bytes": 498
+    },
+    {
+      "path": "sfx/enemy_shoots.wav",
+      "sha256": "63c9db8fa87f2c44dcc94b29efbcf80fcf08f72e9449d84b6db3f82e9504bd52",
+      "bytes": 302516
+    },
+    {
+      "path": "sfx/enemy_shoots.wav.import",
+      "sha256": "6968a20ba7f456c3699ce6d6fd7600d7e8672b5abe7b1fc94f43aed2631b10ac",
+      "bytes": 498
+    },
+    {
+      "path": "sfx/enemy_takes_damage.wav",
+      "sha256": "ec1ebfe6583e55cccd7ab394a45e147eb1fa890a30d3c2f7c034c4b806724d10",
+      "bytes": 544438
+    },
+    {
+      "path": "sfx/enemy_takes_damage.wav.import",
+      "sha256": "3e2992e0b7d99e2c968c1a6034341748659e923162c01022f2465a4f5fe5eaea",
+      "bytes": 516
+    },
+    {
+      "path": "sfx/music.mp3",
+      "sha256": "0260a5bbc2fbc29241826db3132050e214a0d2a767686aa0e2c5c29412437590",
+      "bytes": 1345030
+    },
+    {
+      "path": "sfx/music.mp3.import",
+      "sha256": "adcba3fa912b89b5fb350bd8b4f7cd817c70ddf0cc0fb74b66223ceb07d447d4",
+      "bytes": 348
+    },
+    {
+      "path": "sfx/pause.wav",
+      "sha256": "63b0c9bbddf8395fdc3546ca259f7bc3acfab37dd2411df65a63ddd463227d5f",
+      "bytes": 34348
+    },
+    {
+      "path": "sfx/pause.wav.import",
+      "sha256": "62f1d88180cf03e9bc0cd8225505c0a3359cac5c0ac4700734cd0baed45fca90",
+      "bytes": 477
+    },
+    {
+      "path": "sfx/player_damage.wav",
+      "sha256": "2306a4444f18a2262a02be23c2669092aa9a91dadd0f1ebcc40dea80aecc5794",
+      "bytes": 140416
+    },
+    {
+      "path": "sfx/player_damage.wav.import",
+      "sha256": "95ef010d65b5f63b490529614eb7cd9b2871fd5af6a77ff874b42953f0bdf83c",
+      "bytes": 501
+    },
+    {
+      "path": "sfx/player_death.wav",
+      "sha256": "b42e1ccec95a7a11a80e8128f97bcfd9c82980211a4575218abd8bb74a354afe",
+      "bytes": 227414
+    },
+    {
+      "path": "sfx/player_death.wav.import",
+      "sha256": "6d02021baaca40f5585121a7f8259821d62444826a41b63bf406ac3d99e0f99e",
+      "bytes": 498
+    },
+    {
+      "path": "sfx/player_hit_enemy.wav",
+      "sha256": "7afba0a0d0af6eb12abdbaff856e999a020a5f4bedabfaea6a2122768d1472f8",
+      "bytes": 75716
+    },
+    {
+      "path": "sfx/player_hit_enemy.wav.import",
+      "sha256": "0a767f0e5258c4b406239bda0c2c6c37491cba051d2928c7dc46a0338dd5951d",
+      "bytes": 509
+    },
+    {
+      "path": "sfx/player_pickups_item.wav",
+      "sha256": "e1fa84fb8ac46fa4ef71e824b86181d4a20a868a7f74db43c4e337847ca49427",
+      "bytes": 44856
+    },
+    {
+      "path": "sfx/player_pickups_item.wav.import",
+      "sha256": "87bce75645129a649397ea5fcfb83e3e35391389a056b6d663dc961ef6006ad2",
+      "bytes": 518
+    },
+    {
+      "path": "sfx/player_shoots.wav",
+      "sha256": "f5037f1d0fd1b10fda30fe14007603dfd75bfd1298c4ce90720ef7df02f3d8b8",
+      "bytes": 26872
+    },
+    {
+      "path": "sfx/player_shoots.wav.import",
+      "sha256": "66bb36bcdd4d5e5e64244486f93126ed536778eaa7ad947a48bab7a835b37897",
+      "bytes": 501
+    },
+    {
+      "path": "sfx/player_takes_damage.wav",
+      "sha256": "28cca91c03bcfbae766bc449b740157a5b14c220646028016c03506ccd893402",
+      "bytes": 302516
+    },
+    {
+      "path": "sfx/player_takes_damage.wav.import",
+      "sha256": "582157b35a26b05f5d7ba426721e514bd70d1e0cfe10f5471f889a302f3aa4e8",
+      "bytes": 518
+    },
+    {
+      "path": "sfx/unpause.wav",
+      "sha256": "d9c52545e7c8f4d266675a12fe856323f2545f8a0b09f368478bcec30a43aaaf",
+      "bytes": 33948
+    },
+    {
+      "path": "sfx/unpause.wav.import",
+      "sha256": "dc46e43624630c94d44fb1435210a82491f1be7e929d21f99c7d64b713ef4549",
+      "bytes": 483
+    },
+    {
+      "path": "sfx/win.wav",
+      "sha256": "1f46683a6e959fd2110ed4eddbf693561ea54e1a1482414de6304acd06501688",
+      "bytes": 1005904
+    },
+    {
+      "path": "sfx/win.wav.import",
+      "sha256": "2f21b61af34307b4cdf6ffe9064f5dd95b109c8acd30624038ed2969ffb65da0",
+      "bytes": 470
+    }
+  ]
+}

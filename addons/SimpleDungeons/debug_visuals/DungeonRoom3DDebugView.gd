@@ -39,6 +39,7 @@ func update_visual():
 	if dungeon_room.dungeon_generator and dungeon_room.dungeon_generator.hide_debug_visuals_for_all_generated_rooms and not (dungeon_room.get_parent() is DungeonGenerator3D):
 		show_editor = false
 		show_game = false
+	set_process(Engine.is_editor_hint() or show_game)
 	if not show_editor and not show_game:
 		update_door_visuals(false)
 		for dbg_visual in [wireframe_cube, debug_alert, aabb_with_doors]:

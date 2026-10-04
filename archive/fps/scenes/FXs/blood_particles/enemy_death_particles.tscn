@@ -1,0 +1,106 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scenes/FXs/blood_particles/enemy_death_particles.gd" id="1_script"]
+[ext_resource type="Texture2D" path="res://scenes/FXs/blood_particles/blood_fx/1_100x100px.png" id="2_drops"]
+[ext_resource type="Texture2D" path="res://scenes/FXs/blood_decal/blood_decal_images/splat10.png" id="3_splat"]
+
+[sub_resource type="Gradient" id="Gradient_fade"]
+offsets = PackedFloat32Array(0, 0.55, 1)
+colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0)
+
+[sub_resource type="StandardMaterial3D" id="Material_drop"]
+transparency = 1
+shading_mode = 0
+vertex_color_use_as_albedo = true
+albedo_texture = ExtResource("2_drops")
+billboard_mode = 3
+particles_anim_h_frames = 6
+particles_anim_v_frames = 6
+particles_anim_loop = false
+
+[sub_resource type="StandardMaterial3D" id="Material_splat"]
+transparency = 1
+shading_mode = 0
+vertex_color_use_as_albedo = true
+albedo_color = Color(0.85, 0.005, 0.015, 1)
+albedo_texture = ExtResource("3_splat")
+billboard_mode = 3
+
+[sub_resource type="QuadMesh" id="Mesh_drop"]
+material = SubResource("Material_drop")
+size = Vector2(0.7, 1.0)
+
+[sub_resource type="QuadMesh" id="Mesh_splat"]
+material = SubResource("Material_splat")
+size = Vector2(0.42, 0.42)
+
+[node name="EnemyDeathParticles" type="Node3D"]
+script = ExtResource("1_script")
+
+[node name="Cloud" type="CPUParticles3D" parent="."]
+emitting = false
+amount = 256
+lifetime = 1.15
+one_shot = true
+explosiveness = 1.0
+lifetime_randomness = 0.25
+emission_shape = 1
+emission_sphere_radius = 0.65
+spread = 180.0
+gravity = Vector3(0, -3, 0)
+initial_velocity_min = 1.0
+initial_velocity_max = 4.5
+scale_amount_min = 0.5
+scale_amount_max = 1.8
+angle_min = -180.0
+angle_max = 180.0
+color_ramp = SubResource("Gradient_fade")
+draw_order = 2
+cast_shadow = 0
+mesh = SubResource("Mesh_drop")
+
+[node name="Spray" type="CPUParticles3D" parent="."]
+emitting = false
+amount = 128
+lifetime = 0.8
+one_shot = true
+explosiveness = 1.0
+lifetime_randomness = 0.2
+emission_shape = 1
+emission_sphere_radius = 0.45
+spread = 65.0
+gravity = Vector3(0, -4, 0)
+initial_velocity_min = 5.0
+initial_velocity_max = 11.0
+scale_amount_min = 0.7
+scale_amount_max = 2.2
+angle_min = -180.0
+angle_max = 180.0
+color_ramp = SubResource("Gradient_fade")
+draw_order = 2
+cast_shadow = 0
+mesh = SubResource("Mesh_drop")
+
+[node name="Splashes" type="CPUParticles3D" parent="."]
+emitting = false
+amount = 48
+lifetime = 0.9
+one_shot = true
+explosiveness = 1.0
+lifetime_randomness = 0.2
+emission_shape = 1
+emission_sphere_radius = 0.5
+spread = 180.0
+gravity = Vector3(0, -2, 0)
+initial_velocity_min = 1.0
+initial_velocity_max = 4.0
+scale_amount_min = 0.6
+scale_amount_max = 1.9
+angle_min = -180.0
+angle_max = 180.0
+angular_velocity_min = -120.0
+angular_velocity_max = 120.0
+color_ramp = SubResource("Gradient_fade")
+draw_order = 2
+cast_shadow = 0
+mesh = SubResource("Mesh_splat")

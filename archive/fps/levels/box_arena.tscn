@@ -1,0 +1,938 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://levels/box_arena.gd" id="1_script"]
+[ext_resource type="PackedScene" uid="uid://giwqconkotrq" path="res://scenes/player/player.tscn" id="2_player"]
+[ext_resource type="Script" path="res://scenes/enemies/box_enemy.gd" id="box_enemy"]
+[ext_resource type="PackedScene" uid="uid://3hg1hwcymhb" path="res://scenes/enemies/melee/enemy_melee.tscn" id="3_melee"]
+[ext_resource type="PackedScene" uid="uid://b55psnniystqb" path="res://scenes/enemies/shooter/enemy_shooter.tscn" id="4_shooter"]
+
+[ext_resource type="PackedScene" path="res://scenes/hazards/spike_bed.tscn" id="spikes"]
+
+[ext_resource type="PackedScene" path="res://scenes/hazards/moving_spike_ball.tscn" id="moving_spikes"]
+
+[ext_resource type="Material" path="res://scenes/shaders/noir_world.tres" id="NoirWorld"]
+[ext_resource type="Environment" path="res://scenes/shaders/noir_environment.tres" id="NoirEnvironment"]
+[node name="BoxArena" type="Node3D"]
+process_mode = 3
+script = ExtResource("1_script")
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = ExtResource("NoirEnvironment")
+
+[node name="Sun" type="DirectionalLight3D" parent="."]
+transform = Transform3D(0.70710295, 0.00039885938, 0.7071105, -0.3540515, 0.86581945, 0.35355932, -0.61208904, -0.5003564, 0.6123647, 0, 0, 0)
+light_color = Color(1, 0.98, 0.95, 1)
+light_energy = 1.0
+shadow_enabled = true
+shadow_bias = 10.0
+shadow_normal_bias = 10.0
+shadow_transmittance_bias = -16.0
+shadow_opacity = 0.42
+shadow_blur = 0.0
+sky_mode = 1
+[node name="Floor" type="CSGBox3D" parent="."]
+position = Vector3(0.000000, -0.250000, 0.000000)
+size = Vector3(160.000000, 0.500000, 160.000000)
+material = ExtResource("NoirWorld")
+use_collision = true
+
+[node name="NorthWall" type="CSGBox3D" parent="."]
+position = Vector3(0.000000, 5.000000, -80.250000)
+size = Vector3(160.500000, 10.000000, 0.500000)
+material = ExtResource("NoirWorld")
+use_collision = true
+
+[node name="SouthWall" type="CSGBox3D" parent="."]
+position = Vector3(0.000000, 5.000000, 80.250000)
+size = Vector3(160.500000, 10.000000, 0.500000)
+material = ExtResource("NoirWorld")
+use_collision = true
+
+[node name="WestWall" type="CSGBox3D" parent="."]
+position = Vector3(-80.250000, 5.000000, 0.000000)
+size = Vector3(0.500000, 10.000000, 160.500000)
+material = ExtResource("NoirWorld")
+use_collision = true
+
+[node name="EastWall" type="CSGBox3D" parent="."]
+position = Vector3(80.250000, 5.000000, 0.000000)
+size = Vector3(0.500000, 10.000000, 160.500000)
+material = ExtResource("NoirWorld")
+use_collision = true
+
+[node name="Welcome" type="Label3D" parent="."]
+position = Vector3(0.000000, 6.000000, 49.000000)
+rotation_degrees = Vector3(0, 0, 0)
+text = "THE BOX / CLEAR THE ARENA"
+font_size = 70
+pixel_size = 0.008
+outline_size = 12
+modulate = Color(0.95, 0.95, 0.95, 1)
+
+[node name="WelcomeHint" type="Label3D" parent="."]
+position = Vector3(0.000000, 4.800000, 49.000000)
+rotation_degrees = Vector3(0, 0, 0)
+text = "49 ENEMIES / CHOOSE YOUR ROUTE"
+font_size = 40
+pixel_size = 0.008
+outline_size = 12
+modulate = Color(0.95, 0.95, 0.95, 1)
+
+[node name="Cover00" type="CSGBox3D" parent="."]
+position = Vector3(-27.000000, 2.000000, -27.000000)
+size = Vector3(6.000000, 4.000000, 6.000000)
+material = ExtResource("NoirWorld")
+use_collision = true
+
+[node name="Cover01" type="CSGBox3D" parent="."]
+position = Vector3(-27.000000, 2.000000, 27.000000)
+size = Vector3(6.000000, 4.000000, 6.000000)
+material = ExtResource("NoirWorld")
+use_collision = true
+
+[node name="Cover10" type="CSGBox3D" parent="."]
+position = Vector3(27.000000, 2.000000, -27.000000)
+size = Vector3(6.000000, 4.000000, 6.000000)
+material = ExtResource("NoirWorld")
+use_collision = true
+
+[node name="Cover11" type="CSGBox3D" parent="."]
+position = Vector3(27.000000, 2.000000, 27.000000)
+size = Vector3(6.000000, 4.000000, 6.000000)
+material = ExtResource("NoirWorld")
+use_collision = true
+
+[node name="LowCover0" type="CSGBox3D" parent="."]
+position = Vector3(-9.000000, 1.000000, -45.000000)
+size = Vector3(5.000000, 2.000000, 3.000000)
+material = ExtResource("NoirWorld")
+use_collision = true
+
+[node name="LowCover1" type="CSGBox3D" parent="."]
+position = Vector3(9.000000, 1.000000, 45.000000)
+size = Vector3(5.000000, 2.000000, 3.000000)
+material = ExtResource("NoirWorld")
+use_collision = true
+
+[node name="LowCover2" type="CSGBox3D" parent="."]
+position = Vector3(-45.000000, 1.000000, 9.000000)
+size = Vector3(5.000000, 2.000000, 3.000000)
+material = ExtResource("NoirWorld")
+use_collision = true
+
+[node name="LowCover3" type="CSGBox3D" parent="."]
+position = Vector3(45.000000, 1.000000, -9.000000)
+size = Vector3(5.000000, 2.000000, 3.000000)
+material = ExtResource("NoirWorld")
+use_collision = true
+
+[node name="CornerDeck0" type="CSGBox3D" parent="."]
+position = Vector3(-54.000000, 4.000000, -54.000000)
+size = Vector3(12.000000, 0.400000, 12.000000)
+material = ExtResource("NoirWorld")
+use_collision = true
+
+[node name="CornerRamp0" type="CSGBox3D" parent="."]
+position = Vector3(-54.000000, 1.950000, -43.500000)
+size = Vector3(4.000000, 0.280000, 11.007270)
+material = ExtResource("NoirWorld")
+use_collision = true
+rotation_degrees = Vector3(24.702430, 0, 0)
+
+[node name="CornerSign0" type="Label3D" parent="."]
+position = Vector3(-54.000000, 7.000000, -54.000000)
+rotation_degrees = Vector3(0, 0, 0)
+text = "NORTHWEST"
+font_size = 48
+pixel_size = 0.008
+outline_size = 12
+modulate = Color(0.95, 0.95, 0.95, 1)
+
+[node name="CornerDeck1" type="CSGBox3D" parent="."]
+position = Vector3(54.000000, 4.000000, -54.000000)
+size = Vector3(12.000000, 0.400000, 12.000000)
+material = ExtResource("NoirWorld")
+use_collision = true
+
+[node name="CornerRamp1" type="CSGBox3D" parent="."]
+position = Vector3(54.000000, 1.950000, -43.500000)
+size = Vector3(4.000000, 0.280000, 11.007270)
+material = ExtResource("NoirWorld")
+use_collision = true
+rotation_degrees = Vector3(24.702430, 0, 0)
+
+[node name="CornerSign1" type="Label3D" parent="."]
+position = Vector3(54.000000, 7.000000, -54.000000)
+rotation_degrees = Vector3(0, 0, 0)
+text = "NORTHEAST"
+font_size = 48
+pixel_size = 0.008
+outline_size = 12
+modulate = Color(0.95, 0.95, 0.95, 1)
+
+[node name="CornerDeck2" type="CSGBox3D" parent="."]
+position = Vector3(-54.000000, 4.000000, 54.000000)
+size = Vector3(12.000000, 0.400000, 12.000000)
+material = ExtResource("NoirWorld")
+use_collision = true
+
+[node name="CornerRamp2" type="CSGBox3D" parent="."]
+position = Vector3(-54.000000, 1.950000, 64.500000)
+size = Vector3(4.000000, 0.280000, 11.007270)
+material = ExtResource("NoirWorld")
+use_collision = true
+rotation_degrees = Vector3(24.702430, 0, 0)
+
+[node name="CornerSign2" type="Label3D" parent="."]
+position = Vector3(-54.000000, 7.000000, 54.000000)
+rotation_degrees = Vector3(0, 0, 0)
+text = "SOUTHWEST"
+font_size = 48
+pixel_size = 0.008
+outline_size = 12
+modulate = Color(0.95, 0.95, 0.95, 1)
+
+[node name="CornerDeck3" type="CSGBox3D" parent="."]
+position = Vector3(54.000000, 4.000000, 54.000000)
+size = Vector3(12.000000, 0.400000, 12.000000)
+material = ExtResource("NoirWorld")
+use_collision = true
+
+[node name="CornerRamp3" type="CSGBox3D" parent="."]
+position = Vector3(54.000000, 1.950000, 64.500000)
+size = Vector3(4.000000, 0.280000, 11.007270)
+material = ExtResource("NoirWorld")
+use_collision = true
+rotation_degrees = Vector3(24.702430, 0, 0)
+
+[node name="CornerSign3" type="Label3D" parent="."]
+position = Vector3(54.000000, 7.000000, 54.000000)
+rotation_degrees = Vector3(0, 0, 0)
+text = "SOUTHEAST"
+font_size = 48
+pixel_size = 0.008
+outline_size = 12
+modulate = Color(0.95, 0.95, 0.95, 1)
+
+[node name="CentralDeck" type="CSGBox3D" parent="."]
+position = Vector3(0.000000, 5.800000, 0.000000)
+size = Vector3(14.000000, 0.400000, 14.000000)
+material = ExtResource("NoirWorld")
+use_collision = true
+
+[node name="CentralSouthRamp" type="CSGBox3D" parent="."]
+position = Vector3(0.000000, 3.050000, 13.250000)
+size = Vector3(4.000000, 0.280000, 14.940214)
+material = ExtResource("NoirWorld")
+use_collision = true
+rotation_degrees = Vector3(25.364417, 0, 0)
+
+[node name="CentralNorthRamp" type="CSGBox3D" parent="."]
+position = Vector3(0.000000, 3.050000, -13.250000)
+size = Vector3(4.000000, 0.280000, 14.940214)
+material = ExtResource("NoirWorld")
+use_collision = true
+rotation_degrees = Vector3(-25.364417, 0, 0)
+
+[node name="CentralSign" type="Label3D" parent="."]
+position = Vector3(0.000000, 8.000000, 0.000000)
+rotation_degrees = Vector3(0, 0, 0)
+text = "HIGH GROUND"
+font_size = 60
+pixel_size = 0.008
+outline_size = 12
+modulate = Color(0.95, 0.95, 0.95, 1)
+
+[node name="CrossStripeX-1" type="CSGBox3D" parent="."]
+position = Vector3(-36.000000, 0.012000, 0.000000)
+size = Vector3(0.350000, 0.024000, 148.000000)
+material = ExtResource("NoirWorld")
+use_collision = false
+
+[node name="CrossStripeZ-1" type="CSGBox3D" parent="."]
+position = Vector3(0.000000, 0.012000, -36.000000)
+size = Vector3(148.000000, 0.024000, 0.350000)
+material = ExtResource("NoirWorld")
+use_collision = false
+
+[node name="CrossStripeX1" type="CSGBox3D" parent="."]
+position = Vector3(36.000000, 0.012000, 0.000000)
+size = Vector3(0.350000, 0.024000, 148.000000)
+material = ExtResource("NoirWorld")
+use_collision = false
+
+[node name="CrossStripeZ1" type="CSGBox3D" parent="."]
+position = Vector3(0.000000, 0.012000, 36.000000)
+size = Vector3(148.000000, 0.024000, 0.350000)
+material = ExtResource("NoirWorld")
+use_collision = false
+
+[node name="Target01Spawn" type="Marker3D" parent="."]
+position = Vector3(-54.000000, 5.000000, 54.000000)
+
+[node name="Target01" parent="Target01Spawn" instance=ExtResource("4_shooter")]
+process_mode = 1
+script = ExtResource("box_enemy")
+arena_role = 0
+move_speed = 1
+roam_radius = 1.5
+stagger_hp_ratio = 1.0
+stagger_duration = 5.0
+
+[node name="Target02Spawn" type="Marker3D" parent="."]
+position = Vector3(-36.000000, 2.050000, 54.000000)
+
+[node name="Target02" parent="Target02Spawn" instance=ExtResource("3_melee")]
+process_mode = 1
+script = ExtResource("box_enemy")
+arena_role = 1
+move_speed = 3
+roam_radius = 6.0
+stagger_hp_ratio = 1.0
+stagger_duration = 5.0
+shot_interval_min = 2.5
+shot_interval_max = 4.0
+
+[node name="Target03Spawn" type="Marker3D" parent="."]
+position = Vector3(-18.000000, 2.050000, 54.000000)
+
+[node name="Target03" parent="Target03Spawn" instance=ExtResource("3_melee")]
+process_mode = 1
+script = ExtResource("box_enemy")
+arena_role = 2
+move_speed = 3.8
+roam_radius = 6.0
+stagger_hp_ratio = 1.0
+stagger_duration = 5.0
+
+[node name="Target04Spawn" type="Marker3D" parent="."]
+position = Vector3(0.000000, 2.050000, 54.000000)
+
+[node name="Target04" parent="Target04Spawn" instance=ExtResource("3_melee")]
+process_mode = 1
+script = ExtResource("box_enemy")
+arena_role = 1
+move_speed = 3
+roam_radius = 6.0
+stagger_hp_ratio = 1.0
+stagger_duration = 5.0
+shot_interval_min = 2.5
+shot_interval_max = 4.0
+
+[node name="Target05Spawn" type="Marker3D" parent="."]
+position = Vector3(18.000000, 2.050000, 54.000000)
+
+[node name="Target05" parent="Target05Spawn" instance=ExtResource("3_melee")]
+process_mode = 1
+script = ExtResource("box_enemy")
+arena_role = 0
+move_speed = 1
+roam_radius = 1.5
+stagger_hp_ratio = 1.0
+stagger_duration = 5.0
+
+[node name="Target06Spawn" type="Marker3D" parent="."]
+position = Vector3(36.000000, 2.050000, 54.000000)
+
+[node name="Target06" parent="Target06Spawn" instance=ExtResource("3_melee")]
+process_mode = 1
+script = ExtResource("box_enemy")
+arena_role = 2
+move_speed = 3.8
+roam_radius = 6.0
+stagger_hp_ratio = 1.0
+stagger_duration = 5.0
+
+[node name="Target07Spawn" type="Marker3D" parent="."]
+position = Vector3(54.000000, 5.000000, 54.000000)
+
+[node name="Target07" parent="Target07Spawn" instance=ExtResource("4_shooter")]
+process_mode = 1
+script = ExtResource("box_enemy")
+arena_role = 0
+move_speed = 1
+roam_radius = 1.5
+stagger_hp_ratio = 1.0
+stagger_duration = 5.0
+
+[node name="Target08Spawn" type="Marker3D" parent="."]
+position = Vector3(-54.000000, 2.050000, 36.000000)
+
+[node name="Target08" parent="Target08Spawn" instance=ExtResource("3_melee")]
+process_mode = 1
+script = ExtResource("box_enemy")
+arena_role = 1
+move_speed = 3
+roam_radius = 6.0
+stagger_hp_ratio = 1.0
+stagger_duration = 5.0
+shot_interval_min = 2.5
+shot_interval_max = 4.0
+
+[node name="Target09Spawn" type="Marker3D" parent="."]
+position = Vector3(-36.000000, 2.050000, 36.000000)
+
+[node name="Target09" parent="Target09Spawn" instance=ExtResource("3_melee")]
+process_mode = 1
+script = ExtResource("box_enemy")
+arena_role = 2
+move_speed = 3.8
+roam_radius = 6.0
+stagger_hp_ratio = 1.0
+stagger_duration = 5.0
+
+[node name="Target10Spawn" type="Marker3D" parent="."]
+position = Vector3(-18.000000, 2.050000, 36.000000)
+
+[node name="Target10" parent="Target10Spawn" instance=ExtResource("3_melee")]
+process_mode = 1
+script = ExtResource("box_enemy")
+arena_role = 1
+move_speed = 3
+roam_radius = 6.0
+stagger_hp_ratio = 1.0
+stagger_duration = 5.0
+shot_interval_min = 2.5
+shot_interval_max = 4.0
+
+[node name="Target11Spawn" type="Marker3D" parent="."]
+position = Vector3(0.000000, 2.050000, 36.000000)
+
+[node name="Target11" parent="Target11Spawn" instance=ExtResource("3_melee")]
+process_mode = 1
+script = ExtResource("box_enemy")
+arena_role = 0
+move_speed = 1
+roam_radius = 1.5
+stagger_hp_ratio = 1.0
+stagger_duration = 5.0
+
+[node name="Target12Spawn" type="Marker3D" parent="."]
+position = Vector3(18.000000, 2.050000, 36.000000)
+
+[node name="Target12" parent="Target12Spawn" instance=ExtResource("3_melee")]
+process_mode = 1
+script = ExtResource("box_enemy")
+arena_role = 2
+move_speed = 3.8
+roam_radius = 6.0
+stagger_hp_ratio = 1.0
+stagger_duration = 5.0
+
+[node name="Target13Spawn" type="Marker3D" parent="."]
+position = Vector3(36.000000, 2.050000, 36.000000)
+
+[node name="Target13" parent="Target13Spawn" instance=ExtResource("3_melee")]
+process_mode = 1
+script = ExtResource("box_enemy")
+arena_role = 0
+move_speed = 1
+roam_radius = 1.5
+stagger_hp_ratio = 1.0
+stagger_duration = 5.0
+
+[node name="Target14Spawn" type="Marker3D" parent="."]
+position = Vector3(54.000000, 2.050000, 36.000000)
+
+[node name="Target14" parent="Target14Spawn" instance=ExtResource("3_melee")]
+process_mode = 1
+script = ExtResource("box_enemy")
+arena_role = 0
+move_speed = 1
+roam_radius = 1.5
+stagger_hp_ratio = 1.0
+stagger_duration = 5.0
+
+[node name="Target15Spawn" type="Marker3D" parent="."]
+position = Vector3(-54.000000, 2.050000, 18.000000)
+
+[node name="Target15" parent="Target15Spawn" instance=ExtResource("3_melee")]
+process_mode = 1
+script = ExtResource("box_enemy")
+arena_role = 2
+move_speed = 3.8
+roam_radius = 6.0
+stagger_hp_ratio = 1.0
+stagger_duration = 5.0
+
+[node name="Target16Spawn" type="Marker3D" parent="."]
+position = Vector3(-36.000000, 2.050000, 18.000000)
+
+[node name="Target16" parent="Target16Spawn" instance=ExtResource("3_melee")]
+process_mode = 1
+script = ExtResource("box_enemy")
+arena_role = 1
+move_speed = 3
+roam_radius = 6.0
+stagger_hp_ratio = 1.0
+stagger_duration = 5.0
+shot_interval_min = 2.5
+shot_interval_max = 4.0
+
+[node name="Target17Spawn" type="Marker3D" parent="."]
+position = Vector3(-18.000000, 2.050000, 18.000000)
+
+[node name="Target17" parent="Target17Spawn" instance=ExtResource("3_melee")]
+process_mode = 1
+script = ExtResource("box_enemy")
+arena_role = 0
+move_speed = 1
+roam_radius = 1.5
+stagger_hp_ratio = 1.0
+stagger_duration = 5.0
+
+[node name="Target18Spawn" type="Marker3D" parent="."]
+position = Vector3(9.000000, 2.050000, 18.000000)
+
+[node name="Target18" parent="Target18Spawn" instance=ExtResource("3_melee")]
+process_mode = 1
+script = ExtResource("box_enemy")
+arena_role = 2
+move_speed = 3.8
+roam_radius = 6.0
+stagger_hp_ratio = 1.0
+stagger_duration = 5.0
+
+[node name="Target19Spawn" type="Marker3D" parent="."]
+position = Vector3(18.000000, 2.050000, 18.000000)
+
+[node name="Target19" parent="Target19Spawn" instance=ExtResource("3_melee")]
+process_mode = 1
+script = ExtResource("box_enemy")
+arena_role = 0
+move_speed = 1
+roam_radius = 1.5
+stagger_hp_ratio = 1.0
+stagger_duration = 5.0
+
+[node name="Target20Spawn" type="Marker3D" parent="."]
+position = Vector3(36.000000, 2.050000, 18.000000)
+
+[node name="Target20" parent="Target20Spawn" instance=ExtResource("3_melee")]
+process_mode = 1
+script = ExtResource("box_enemy")
+arena_role = 0
+move_speed = 1
+roam_radius = 1.5
+stagger_hp_ratio = 1.0
+stagger_duration = 5.0
+
+[node name="Target21Spawn" type="Marker3D" parent="."]
+position = Vector3(54.000000, 2.050000, 18.000000)
+
+[node name="Target21" parent="Target21Spawn" instance=ExtResource("3_melee")]
+process_mode = 1
+script = ExtResource("box_enemy")
+arena_role = 1
+move_speed = 3
+roam_radius = 6.0
+stagger_hp_ratio = 1.0
+stagger_duration = 5.0
+shot_interval_min = 2.5
+shot_interval_max = 4.0
+
+[node name="Target22Spawn" type="Marker3D" parent="."]
+position = Vector3(-54.000000, 2.050000, 0.000000)
+
+[node name="Target22" parent="Target22Spawn" instance=ExtResource("3_melee")]
+process_mode = 1
+script = ExtResource("box_enemy")
+arena_role = 1
+move_speed = 3
+roam_radius = 6.0
+stagger_hp_ratio = 1.0
+stagger_duration = 5.0
+shot_interval_min = 2.5
+shot_interval_max = 4.0
+
+[node name="Target23Spawn" type="Marker3D" parent="."]
+position = Vector3(-36.000000, 2.050000, 0.000000)
+
+[node name="Target23" parent="Target23Spawn" instance=ExtResource("3_melee")]
+process_mode = 1
+script = ExtResource("box_enemy")
+arena_role = 0
+move_speed = 1
+roam_radius = 1.5
+stagger_hp_ratio = 1.0
+stagger_duration = 5.0
+
+[node name="Target24Spawn" type="Marker3D" parent="."]
+position = Vector3(-18.000000, 2.050000, 0.000000)
+
+[node name="Target24" parent="Target24Spawn" instance=ExtResource("3_melee")]
+process_mode = 1
+script = ExtResource("box_enemy")
+arena_role = 2
+move_speed = 3.8
+roam_radius = 6.0
+stagger_hp_ratio = 1.0
+stagger_duration = 5.0
+
+[node name="Target25Spawn" type="Marker3D" parent="."]
+position = Vector3(0.000000, 6.800000, 0.000000)
+
+[node name="Target25" parent="Target25Spawn" instance=ExtResource("4_shooter")]
+process_mode = 1
+script = ExtResource("box_enemy")
+arena_role = 0
+move_speed = 1
+roam_radius = 1.5
+stagger_hp_ratio = 1.0
+stagger_duration = 5.0
+
+[node name="Target26Spawn" type="Marker3D" parent="."]
+position = Vector3(18.000000, 2.050000, 0.000000)
+
+[node name="Target26" parent="Target26Spawn" instance=ExtResource("3_melee")]
+process_mode = 1
+script = ExtResource("box_enemy")
+arena_role = 0
+move_speed = 1
+roam_radius = 1.5
+stagger_hp_ratio = 1.0
+stagger_duration = 5.0
+
+[node name="Target27Spawn" type="Marker3D" parent="."]
+position = Vector3(36.000000, 2.050000, 0.000000)
+
+[node name="Target27" parent="Target27Spawn" instance=ExtResource("3_melee")]
+process_mode = 1
+script = ExtResource("box_enemy")
+arena_role = 1
+move_speed = 3
+roam_radius = 6.0
+stagger_hp_ratio = 1.0
+stagger_duration = 5.0
+shot_interval_min = 2.5
+shot_interval_max = 4.0
+
+[node name="Target28Spawn" type="Marker3D" parent="."]
+position = Vector3(54.000000, 2.050000, 0.000000)
+
+[node name="Target28" parent="Target28Spawn" instance=ExtResource("3_melee")]
+process_mode = 1
+script = ExtResource("box_enemy")
+arena_role = 2
+move_speed = 3.8
+roam_radius = 6.0
+stagger_hp_ratio = 1.0
+stagger_duration = 5.0
+
+[node name="Target29Spawn" type="Marker3D" parent="."]
+position = Vector3(-54.000000, 2.050000, -18.000000)
+
+[node name="Target29" parent="Target29Spawn" instance=ExtResource("3_melee")]
+process_mode = 1
+script = ExtResource("box_enemy")
+arena_role = 0
+move_speed = 1
+roam_radius = 1.5
+stagger_hp_ratio = 1.0
+stagger_duration = 5.0
+
+[node name="Target30Spawn" type="Marker3D" parent="."]
+position = Vector3(-36.000000, 2.050000, -18.000000)
+
+[node name="Target30" parent="Target30Spawn" instance=ExtResource("3_melee")]
+process_mode = 1
+script = ExtResource("box_enemy")
+arena_role = 2
+move_speed = 3.8
+roam_radius = 6.0
+stagger_hp_ratio = 1.0
+stagger_duration = 5.0
+
+[node name="Target31Spawn" type="Marker3D" parent="."]
+position = Vector3(-18.000000, 2.050000, -18.000000)
+
+[node name="Target31" parent="Target31Spawn" instance=ExtResource("3_melee")]
+process_mode = 1
+script = ExtResource("box_enemy")
+arena_role = 0
+move_speed = 1
+roam_radius = 1.5
+stagger_hp_ratio = 1.0
+stagger_duration = 5.0
+
+[node name="Target32Spawn" type="Marker3D" parent="."]
+position = Vector3(9.000000, 2.050000, -18.000000)
+
+[node name="Target32" parent="Target32Spawn" instance=ExtResource("3_melee")]
+process_mode = 1
+script = ExtResource("box_enemy")
+arena_role = 0
+move_speed = 1
+roam_radius = 1.5
+stagger_hp_ratio = 1.0
+stagger_duration = 5.0
+
+[node name="Target33Spawn" type="Marker3D" parent="."]
+position = Vector3(18.000000, 2.050000, -18.000000)
+
+[node name="Target33" parent="Target33Spawn" instance=ExtResource("3_melee")]
+process_mode = 1
+script = ExtResource("box_enemy")
+arena_role = 1
+move_speed = 3
+roam_radius = 6.0
+stagger_hp_ratio = 1.0
+stagger_duration = 5.0
+shot_interval_min = 2.5
+shot_interval_max = 4.0
+
+[node name="Target34Spawn" type="Marker3D" parent="."]
+position = Vector3(36.000000, 2.050000, -18.000000)
+
+[node name="Target34" parent="Target34Spawn" instance=ExtResource("3_melee")]
+process_mode = 1
+script = ExtResource("box_enemy")
+arena_role = 2
+move_speed = 3.8
+roam_radius = 6.0
+stagger_hp_ratio = 1.0
+stagger_duration = 5.0
+
+[node name="Target35Spawn" type="Marker3D" parent="."]
+position = Vector3(54.000000, 2.050000, -18.000000)
+
+[node name="Target35" parent="Target35Spawn" instance=ExtResource("3_melee")]
+process_mode = 1
+script = ExtResource("box_enemy")
+arena_role = 1
+move_speed = 3
+roam_radius = 6.0
+stagger_hp_ratio = 1.0
+stagger_duration = 5.0
+shot_interval_min = 2.5
+shot_interval_max = 4.0
+
+[node name="Target36Spawn" type="Marker3D" parent="."]
+position = Vector3(-54.000000, 2.050000, -36.000000)
+
+[node name="Target36" parent="Target36Spawn" instance=ExtResource("3_melee")]
+process_mode = 1
+script = ExtResource("box_enemy")
+arena_role = 2
+move_speed = 3.8
+roam_radius = 6.0
+stagger_hp_ratio = 1.0
+stagger_duration = 5.0
+
+[node name="Target37Spawn" type="Marker3D" parent="."]
+position = Vector3(-36.000000, 2.050000, -36.000000)
+
+[node name="Target37" parent="Target37Spawn" instance=ExtResource("3_melee")]
+process_mode = 1
+script = ExtResource("box_enemy")
+arena_role = 0
+move_speed = 1
+roam_radius = 1.5
+stagger_hp_ratio = 1.0
+stagger_duration = 5.0
+
+[node name="Target38Spawn" type="Marker3D" parent="."]
+position = Vector3(-18.000000, 2.050000, -36.000000)
+
+[node name="Target38" parent="Target38Spawn" instance=ExtResource("3_melee")]
+process_mode = 1
+script = ExtResource("box_enemy")
+arena_role = 0
+move_speed = 1
+roam_radius = 1.5
+stagger_hp_ratio = 1.0
+stagger_duration = 5.0
+
+[node name="Target39Spawn" type="Marker3D" parent="."]
+position = Vector3(0.000000, 2.050000, -36.000000)
+
+[node name="Target39" parent="Target39Spawn" instance=ExtResource("3_melee")]
+process_mode = 1
+script = ExtResource("box_enemy")
+arena_role = 1
+move_speed = 3
+roam_radius = 6.0
+stagger_hp_ratio = 1.0
+stagger_duration = 5.0
+shot_interval_min = 2.5
+shot_interval_max = 4.0
+
+[node name="Target40Spawn" type="Marker3D" parent="."]
+position = Vector3(18.000000, 2.050000, -36.000000)
+
+[node name="Target40" parent="Target40Spawn" instance=ExtResource("3_melee")]
+process_mode = 1
+script = ExtResource("box_enemy")
+arena_role = 2
+move_speed = 3.8
+roam_radius = 6.0
+stagger_hp_ratio = 1.0
+stagger_duration = 5.0
+
+[node name="Target41Spawn" type="Marker3D" parent="."]
+position = Vector3(36.000000, 2.050000, -36.000000)
+
+[node name="Target41" parent="Target41Spawn" instance=ExtResource("3_melee")]
+process_mode = 1
+script = ExtResource("box_enemy")
+arena_role = 1
+move_speed = 3
+roam_radius = 6.0
+stagger_hp_ratio = 1.0
+stagger_duration = 5.0
+shot_interval_min = 2.5
+shot_interval_max = 4.0
+
+[node name="Target42Spawn" type="Marker3D" parent="."]
+position = Vector3(54.000000, 2.050000, -36.000000)
+
+[node name="Target42" parent="Target42Spawn" instance=ExtResource("3_melee")]
+process_mode = 1
+script = ExtResource("box_enemy")
+arena_role = 0
+move_speed = 1
+roam_radius = 1.5
+stagger_hp_ratio = 1.0
+stagger_duration = 5.0
+
+[node name="Target43Spawn" type="Marker3D" parent="."]
+position = Vector3(-54.000000, 5.000000, -54.000000)
+
+[node name="Target43" parent="Target43Spawn" instance=ExtResource("4_shooter")]
+process_mode = 1
+script = ExtResource("box_enemy")
+arena_role = 0
+move_speed = 1
+roam_radius = 1.5
+stagger_hp_ratio = 1.0
+stagger_duration = 5.0
+
+[node name="Target44Spawn" type="Marker3D" parent="."]
+position = Vector3(-36.000000, 2.050000, -54.000000)
+
+[node name="Target44" parent="Target44Spawn" instance=ExtResource("3_melee")]
+process_mode = 1
+script = ExtResource("box_enemy")
+arena_role = 0
+move_speed = 1
+roam_radius = 1.5
+stagger_hp_ratio = 1.0
+stagger_duration = 5.0
+
+[node name="Target45Spawn" type="Marker3D" parent="."]
+position = Vector3(-18.000000, 2.050000, -54.000000)
+
+[node name="Target45" parent="Target45Spawn" instance=ExtResource("3_melee")]
+process_mode = 1
+script = ExtResource("box_enemy")
+arena_role = 1
+move_speed = 3
+roam_radius = 6.0
+stagger_hp_ratio = 1.0
+stagger_duration = 5.0
+shot_interval_min = 2.5
+shot_interval_max = 4.0
+
+[node name="Target46Spawn" type="Marker3D" parent="."]
+position = Vector3(0.000000, 2.050000, -54.000000)
+
+[node name="Target46" parent="Target46Spawn" instance=ExtResource("3_melee")]
+process_mode = 1
+script = ExtResource("box_enemy")
+arena_role = 2
+move_speed = 3.8
+roam_radius = 6.0
+stagger_hp_ratio = 1.0
+stagger_duration = 5.0
+
+[node name="Target47Spawn" type="Marker3D" parent="."]
+position = Vector3(18.000000, 2.050000, -54.000000)
+
+[node name="Target47" parent="Target47Spawn" instance=ExtResource("3_melee")]
+process_mode = 1
+script = ExtResource("box_enemy")
+arena_role = 1
+move_speed = 3
+roam_radius = 6.0
+stagger_hp_ratio = 1.0
+stagger_duration = 5.0
+shot_interval_min = 2.5
+shot_interval_max = 4.0
+
+[node name="Target48Spawn" type="Marker3D" parent="."]
+position = Vector3(36.000000, 2.050000, -54.000000)
+
+[node name="Target48" parent="Target48Spawn" instance=ExtResource("3_melee")]
+process_mode = 1
+script = ExtResource("box_enemy")
+arena_role = 0
+move_speed = 1
+roam_radius = 1.5
+stagger_hp_ratio = 1.0
+stagger_duration = 5.0
+
+[node name="Target49Spawn" type="Marker3D" parent="."]
+position = Vector3(54.000000, 5.000000, -54.000000)
+
+[node name="Target49" parent="Target49Spawn" instance=ExtResource("4_shooter")]
+process_mode = 1
+script = ExtResource("box_enemy")
+arena_role = 0
+move_speed = 1
+roam_radius = 1.5
+stagger_hp_ratio = 1.0
+stagger_duration = 5.0
+
+[node name="PlayerSpawn" type="Marker3D" parent="."]
+position = Vector3(0, 0.5, 72)
+
+[node name="Player" parent="PlayerSpawn" instance=ExtResource("2_player")]
+process_mode = 1
+
+[node name="Hazards" type="Node3D" parent="."]
+process_mode = 1
+
+[node name="SpikeBed0" parent="Hazards" instance=ExtResource("spikes")]
+position = Vector3(-36.000000, 0.000000, 9.000000)
+
+[node name="SpikeBed1" parent="Hazards" instance=ExtResource("spikes")]
+position = Vector3(36.000000, 0.000000, -9.000000)
+
+[node name="SpikeBed2" parent="Hazards" instance=ExtResource("spikes")]
+position = Vector3(0.000000, 0.000000, 36.000000)
+
+[node name="Sweeper0" parent="Hazards" instance=ExtResource("moving_spikes")]
+position = Vector3(-36.000000, 1.500000, -27.000000)
+half_travel = Vector3(12.000000, 0.000000, 0.000000)
+period_seconds = 8.0
+phase = 0.0
+
+[node name="Sweeper1" parent="Hazards" instance=ExtResource("moving_spikes")]
+position = Vector3(36.000000, 1.500000, 27.000000)
+half_travel = Vector3(12.000000, 0.000000, 0.000000)
+period_seconds = 8.5
+phase = 0.25
+
+[node name="Sweeper2" parent="Hazards" instance=ExtResource("moving_spikes")]
+position = Vector3(27.000000, 1.500000, -36.000000)
+half_travel = Vector3(0.000000, 0.000000, 12.000000)
+period_seconds = 9.0
+phase = 0.5
+
+[node name="Sweeper3" parent="Hazards" instance=ExtResource("moving_spikes")]
+position = Vector3(-27.000000, 1.500000, 36.000000)
+half_travel = Vector3(0.000000, 0.000000, 12.000000)
+period_seconds = 9.5
+phase = 0.75
+
+[node name="TrialOverlay" type="CanvasLayer" parent="."]
+
+[node name="Stopwatch" type="Label" parent="TrialOverlay"]
+anchors_preset = 10
+anchor_right = 1.0
+offset_top = 12.0
+offset_bottom = 42.0
+grow_horizontal = 2
+horizontal_alignment = 1
+theme_override_font_sizes/font_size = 20
+text = "KILL ALL ENEMIES"
