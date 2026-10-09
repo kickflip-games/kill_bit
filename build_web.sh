@@ -21,10 +21,10 @@ fi
 mkdir -p build/web build/staging
 touch build/.gdignore
 find build/web -maxdepth 1 -type f -delete
-# Only the runtime logger is staged from addons; editor tools stay in source.
+# Only runtime dependencies are staged from addons; editor tools stay in source.
 # An isolated export checkout keeps the desktop editor's import cache intact.
-rsync -a --delete --delete-excluded --exclude '.git/' --exclude '.godot/' --exclude 'build/' --exclude 'archive/' \
-    --include '/addons/' --include '/addons/logger/***' --exclude '/addons/***' \
+rsync -a --delete --delete-excluded --exclude '.git/' --exclude '.claude/' --exclude '.agents/' --exclude '.codex/' --exclude '.env*' --exclude '.godot/' --exclude 'build/' --exclude 'archive/' \
+    --include '/addons/' --include '/addons/logger/***' --include '/addons/decal_compatibility/***' --include '/addons/health_bar_x/***' --include '/addons/debug_draw_3d/***' --exclude '/addons/***' \
     --exclude 'scenes/general/debug_menu/' --exclude 'tools/' --exclude '_*validation*' ./ build/staging/
 python3 - "$GODOT_BIN" <<'PY'
 from pathlib import Path
@@ -32,7 +32,7 @@ import re, subprocess, sys
 p = Path('build/staging/project.godot')
 s = p.read_text()
 s = re.sub(r'^DebugMenu=.*\n', '', s, flags=re.M)
-s = re.sub(r'^\w+=\"\*res://addons/(?!logger/)[^\"]*\"\n', '', s, flags=re.M)
+s = re.sub(r'^\w+=\"\*res://addons/(?!logger/|debug_draw_3d/)[^\"]*\"\n', '', s, flags=re.M)
 s = re.sub(r'^enabled=PackedStringArray\(.*\)$', 'enabled=PackedStringArray()', s, flags=re.M)
 s = s.replace('Log="*uid://b4w2rvoel3ush"', 'Log="*res://addons/logger/logger.gd"')
 version = subprocess.check_output([sys.argv[1], '--version'], text=True).strip()
@@ -58,6 +58,9 @@ html/canvas_resize_policy=2
 html/focus_canvas_on_start=true
 progressive_web_app/enabled=false
 ''')
+for name in ['scenes/weapons/compat_bullet_decals.tscn', 'scenes/FXs/blood_decal/blood_decal_manager.tscn']:
+    scene = Path('build/staging') / name
+    scene.write_text(re.sub(r'^buffer = PackedFloat32Array\(.*\)\n', '', scene.read_text(), flags=re.M))
 print('Export runtime:', version)
 PY
 "$GODOT_BIN" --headless --path build/staging --editor --quit > build/import.log 2>&1
@@ -68,6 +71,14 @@ from pathlib import Path
 import re, sys
 errors = [f"{path}: {line}" for path in (Path('build/import.log'), Path('build/export.log'))
           for line in path.read_text().splitlines() if re.search(r'ERROR:|SCRIPT ERROR:|Parse Error:', line)]
+# Godot 4.6's headless exporter retains a dummy shader from the decal addon
+# at shutdown. This does not affect the exported Web runtime; report it, while
+# keeping every import, parse, script and other export error fatal.
+shutdown_notice = "ERROR: 1 RID allocations of type 'N13RendererDummy15MaterialStorage11DummyShaderE' were leaked at exit."
+notices = [entry for entry in errors if entry.endswith(shutdown_notice)]
+errors = [entry for entry in errors if not entry.endswith(shutdown_notice)]
+for notice in notices:
+    print('Headless exporter shutdown notice: ' + notice, file=sys.stderr)
 if errors:
     print('\n'.join(errors), file=sys.stderr)
     sys.exit('Web build reported errors. Inspect build/import.log and build/export.log.')
@@ -79,8 +90,8 @@ fi
 python3 - <<'PY'
 from pathlib import Path
 from zipfile import ZipFile, ZIP_DEFLATED
-with ZipFile('build/switchback-web.zip', 'w', ZIP_DEFLATED) as archive:
+with ZipFile('build/kill-bit-web.zip', 'w', ZIP_DEFLATED) as archive:
     for file in sorted(Path('build/web').iterdir()):
         if file.is_file(): archive.write(file, file.name)
-print('Ready: build/switchback-web.zip')
+print('Ready: build/kill-bit-web.zip')
 PY

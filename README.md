@@ -1,40 +1,22 @@
-# SWITCHBACK
+# KILL BIT
 
-A first-person parkour time-trial game. **VEILRUN · CITY RUN** connects seven
-sectors of one misty industrial city. Build momentum, bend your trajectory with
-architectural anchors, release into an arc and carry speed into the next sector.
-Open the project and choose the city run. Earlier courses are available under
-comparison courses:
+A fast Doom-style FPS with billboard enemies, shooting, enemy target locks,
+hook-smashes, health, ammunition, pickups and a black-and-white world with red
+blood accents. Start the two-stage combat campaign or choose FIRST BLOOD / THE BOX.
+Shoot to stagger an enemy, then lock and click again to smash through it.
 
-- **VEILRUN:** five rooftop sectors, safe and fast lines, vertical pulls and prototype medals.
-- **SWITCHBACK:** long circuit, springs, aerial links and a sky hairpin.
-- **RIPTIDE:** downhill surf banks and sweeping transfers.
-- **SWITCHYARD:** offset openings, slalom, split routes and bridge jumps.
+WASD / arrows move, mouse turns, left click shoots or smashes a locked enemy,
+Space jumps or smashes a lock, Escape pauses, and F5 retries the stage.
+The gun, health and ammunition HUD stay visible during combat. Touch FIRE and
+JUMP use the same combat actions.
 
-WASD/arrows move, mouse looks and Space jumps with a short coyote window and
-input buffer. Hold either mouse button or touch PULL to attract; release to fly.
-Passing an anchor also releases automatically while preserving your trajectory.
-The city supports vertical aiming, surf banks and momentum pulls.
-R retries the city sector for practice; Shift+R starts a fresh full run.
-Comparison courses keep R for a full retry. Backspace recovers; Escape pauses.
-Touch controls provide the same actions. Each course saves its own clean-run
-personal best and checkpoint splits on the device.
+The parkour courses, city assets, clocks, records, movement solvers and editor
+source moved to `../parkour_game`, maintained in
+[`kickflip-games/veilrun_parkour`](https://github.com/kickflip-games/veilrun_parkour).
 
-Movement feedback includes anchor highlights, short pull cues, speed-scaled wind,
-particle bursts, peripheral streaks,
-speed FOV, camera lean and a light edge distortion. **Effects strength** on the
-menu scales presentation from 0–100% without changing movement or grapple locks.
-
-The active project contains the parkour game. The complete original FPS source
-is preserved in [archive/fps](archive/fps), with a manifest; it is excluded from
-the active game and Web build.
-
-The application is named **SWITCHBACK**. On native startup, existing personal bests and
-presentation settings are imported from the legacy `Kill Bit` save directory
-when their new destination files are missing. The import keeps the original
-files and does not overwrite preferences or scores already saved by SWITCHBACK.
-
-[Anchor-pull implementation and tuning](levels/parkour/ANCHOR_PULL.md) ·
-[Continuous city audit](levels/parkour/CITY_CONSOLIDATION_AUDIT.md) ·
-[Course details and validation](levels/parkour/README.md) ·
-[Playtest and Web build](PLAYTEST.md)
+`./publish.sh --build-only` builds `build/web/index.html` and
+`build/kill-bit-web.zip` using an isolated staging project.
+`./publish.sh` builds and uploads to [Kill Bit](https://avivajpeyi.itch.io/kill-bit).
+Set `GODOT_BIN` (or `GODOT`), `BUTLER` or `ITCH_TARGET` to override the defaults.
+Godot and Web export templates must match. The builder defaults to the installed
+Godot 4.6 stable runtime and fails on import or script errors.

@@ -1,23 +1,32 @@
 extends Node
-## The active parkour player is shared by course and presentation code.
+
+signal kill_registered
+
+const IMPACT_PAUSE_INTERVAL: int = 5
+const IMPACT_PAUSE_DURATION: float = 0.02
 
 var player: Node3D
+var kill_count: int = 0
 
 func _ready() -> void:
-	_migrate_parkour_saves()
+	Log.info("GameManager ready")
+	Log.current_log_level = Log.LogLevel.DEBUG
 
-func register_player(value: Node3D) -> void:
-	player = value
+func register_player(p):
+	player = p
+	Log.info("Player registered")
+	get_tree().call_group("enemies", "set_player", player)
 
-func _migrate_parkour_saves() -> void:
-	# Keep existing times and preferences when the working title changes.
-	# Existing destination files always take precedence over the old project.
-	var old_directory := OS.get_user_data_dir().get_base_dir().path_join("Kill Bit")
-	for filename: String in ["parkour_bests.cfg", "parkour_settings.cfg"]:
-		var destination := "user://" + filename
-		var source := old_directory.path_join(filename)
-		if FileAccess.file_exists(destination) or not FileAccess.file_exists(source):
-			continue
-		var error := DirAccess.copy_absolute(source, ProjectSettings.globalize_path(destination))
-		if error != OK:
-			push_warning("Could not migrate %s: %s" % [filename, error_string(error)])
+func register_kill() -> void:
+	kill_count += 1
+	kill_registered.emit()
+	Log.info("Kill registered", {"kill_count": kill_count})
+	if kill_count % IMPACT_PAUSE_INTERVAL == 0:
+		_trigger_impact_pause()
+
+func _trigger_impact_pause() -> void:
+	Log.dbg("Impact pause triggered", {"kill_count": kill_count})
+	Engine.time_scale = 0.0
+	# ignore_time_scale = true so the timer runs in real time, not game time
+	await get_tree().create_timer(IMPACT_PAUSE_DURATION, true, false, true).timeout
+	Engine.time_scale = 1.0

@@ -1,138 +1,109 @@
-# SWITCHBACK — Agent Context
+# KILL BIT — Agent Context
 
-## Project
+## Project Overview
+A Doom-style 2.5D FPS game built in **Godot 4** with a **Sin City aesthetic** (B&W with red blood accents).
+The player moves in 3D space but all characters/enemies are rendered as 2D billboard sprites (Sprite3D).
+Target platform: Web (Compatibility renderer).
 
-A first-person parkour time-trial game in Godot 4, targeting Web with the
-Compatibility renderer. Players run, jump, surf banks, pull toward reusable anchors
-and chase course-local clean-run personal bests. Keep the existing controls and
-physics unless the user requests a movement change.
+## Rendering
+- **Renderer: Compatibility** (required for web export)
+- `shader_type spatial` with `render_mode unshaded` on all enemy/character Sprite3Ds
+- Hit flash shader: `scenes/enemies/hit_flash.gdshader` (spatial, not canvas_item)
+- Speedlines: `scenes/player/speedlines.gdshader` (canvas_item on a CanvasLayer ColorRect)
+- Noir world shader: `scenes/shaders/noir_world.gdshader` — apply to MeshInstance3D geometry (walls, floors, doors); uses `light()` with adaptive circular halftone, Fresnel rim, 4-zone branchless B&W + blood red classification
+- Noir sprite shader: `scenes/shaders/noir_sprite.gdshader` — drop-in replacement for `hit_flash.gdshader` on enemy/pickup Sprite3D; same `active`/`flash_color` uniforms so `enemy_base.gd` needs no changes; desaturates sprite to B&W, preserves red channel for blood details
+- All Sprite3D materials need `resource_local_to_scene = true` for per-instance shader params
+- Level needs explicit `WorldEnvironment` + `DirectionalLight3D` — Compatibility has no free ambient light
 
-The original FPS project is preserved under `archive/fps`, with a source
-manifest. The archive is reference material and is excluded from active imports
-and exports. Do not edit or reintroduce archived systems as part of parkour work.
-Never SSH to Ozstar; prepare scripts for the user to run manually if needed.
+## Architecture
 
-## Active scenes and systems
+### Autoloads (project.godot)
+- `GameManager` — `scenes/general/game_manager.tscn` — kill count, impact pause, player ref
+- `SoundManager` — `scenes/general/sound_manager.tscn` — all audio, fire-and-forget SFX pattern
+- `Log` — logger addon singleton
 
-| System | Path |
-| --- | --- |
-| Player and camera | `scenes/player/player.tscn`, `player.gd` |
-| HUD and pause | `scenes/player/hud.gd`, HUD inside the player scene |
-| Touch controls | `scenes/player/mobile_controls.gd` |
-| Acceleration solver | `scenes/parkour/anchor_pull.gd` |
-| Horizontal direction control | `scenes/parkour/air_control.gd` |
-| Ghost-ready recorder | `scenes/parkour/run_recorder.gd` |
-| Anchor acquisition | `scenes/parkour/grapple_controller.gd`, `grapple_controller.tscn` |
-| Permanent anchors | `scenes/parkour/grapple_anchor.gd`, `grapple_anchor.tscn` |
-| Directional springs | `scenes/parkour/spring_pad.gd`, `spring_pad.tscn` |
-| Shared course lifecycle | `levels/parkour/parkour_trial.gd` |
-| Course clock and PBs | `scenes/parkour/trial_clock.gd` |
-| Presentation | `scenes/parkour/parkour_juice.gd`, `parkour_particles.gd` |
-| Screen effects | `scenes/player/speedlines.gdshader`, `scenes/parkour/speed_distortion.gdshader` |
-| Effects preference | `scenes/parkour/presentation_settings.gd` |
-| Shared city sky / roof | `scenes/parkour/city_sky.tres`, `city_roof.tres` |
-| Course city scenery | `levels/parkour/*_city_scenery.tscn`; VEILRUN uses `rooftop_city_district.tscn` |
+### Key Scenes
+| Scene | Path |
+|---|---|
+| Player | `scenes/player/player.tscn` |
+| HUD | inside player.tscn — `Hud` CanvasLayer with `process_mode = ALWAYS` |
+| Melee Enemy | `scenes/enemies/melee/enemy_melee.tscn` |
+| Shooter Enemy | `scenes/enemies/shooter/enemy_shooter.tscn` |
+| Bullet | `scenes/enemies/shooter/projectile/bullet.tscn` |
+| Weapon (hitscan) | `scenes/weapons/weapon.tscn` / `HitScanWeapon.gd` |
+| Pickup | `scenes/pickups/pickup.gd` |
+| Health node | `scenes/general/health.tscn` — emits `died` / `damaged` signals |
+| Hurtbox | `scenes/general/hurtbox.gd` — Area3D, handles damage + `delete_after` / `repeat_cooldown` |
+| BloodDecals | `scenes/blood_decal/blood_decal_manager.tscn` — extends DecalInstanceCompatibility, sphere-cast blood spray |
+| BulletDecals | `scenes/weapons/bullet_decal_manager.tscn` — extends DecalInstanceCompatibility, bullet holes |
 
-The primary `levels/parkour/MainCityRun.tscn` instances seven modular city sectors,
-one player and six invisible timing boundaries. It combines momentum pull,
-horizontal manual aim and surf, with a separate `veilrun_city_v1` PB identity. Its editable
-Cyclops blocks live in `tools/city_authoring/MainCityCyclops.tscn`; regenerate
-with `tools/build_main_city.py` and `tools/export_main_city.gd`, then validate
-actual capsules, branches, checkpoint entry states and anchor LOS.
+### Enemy System
+- `enemy_base.gd` (`BaseEnemy`) — shared base: movement, hit-stun, hit-flash, die, take_damage
+- `enemy_melee.gd` (`MeleeEnemy`) — sets `movement_type = MovementType.FLANK`, calls `super._ready()`
+- `enemy_shooter.gd` (`EnemyShooter`) — sets `movement_type = MovementType.STRAFE`, fires bullets
+- Movement types: `STATIONARY`, `DIRECT`, `FLANK`, `STRAFE`
+- All enemies must be in the `"enemies"` group for `GameManager.register_player()` to reach them
 
-The reference `levels/parkour/rooftop_trial.tscn` (VEILRUN ROOFTOPS) opts into
-`use_momentum_pull` and `vertical_look_enabled`. It has five sectors, four gates
-and placeholder medals. The three comparison courses are `levels/parkour/parkour_trial.tscn` (SWITCHBACK),
-`riptide.tscn` and `switchyard.tscn`. The long extension is `long_course.tscn`.
-Course root fields select the title, ID, checkpoint paths, finish path, sectors,
-fall height and grapple acquisition bounds. RIPTIDE and SWITCHYARD opt into
-`surf_mode`; non-surf boosted landings decay smoothly back to ordinary running.
+### Damage / Hurtbox Architecture
+- **`hurtbox.gd` owns damage** — calls `body.take_damage(damage)` on `body_entered`
+- `delete_after = false` + `repeat_cooldown = 0.5` → melee/contact damage
+- `delete_after = false` + `repeat_cooldown = 0.0` → bullet hurtbox (bullet.gd self-destructs instead)
+- `bullet.gd` connects `body_entered` only for FX + `queue_free()` — no `take_damage` call
+- Bullet hurtbox uses `set_deferred("monitoring", false)` then `set_deferred("monitoring", true)` on spawn to avoid spawn-overlap false positives
+- On `die()`, enemy's Hurtbox monitoring is disabled via `hurtbox.set_deferred("monitoring", false)`
 
-## Contracts
+### Decal System (DecalInstanceCompatibility plugin)
+- `BloodDecals` and `BulletDecals` extend `DecalInstanceCompatibility` directly
+- Uses MultiMesh for efficient rendering — 4-5 draw calls total vs 50+ with old system
+- `BloodDecals` has 4 random textures, 100 instances = 100 blood decals in 4 draw calls
+- `BulletDecals` has 100 bullet holes in 1 draw call
+- Ring buffer pattern — automatically cycles through instances when pool fills
+- Built-in fade-out via `fade_out_instance()` with custom_data alpha tweening
+- Classes handle raycasting, positioning, rotation, and lifecycle scheduling
+- Blood spray uses sphere-casting pattern — casts rays in multiple random directions biased toward attacker
+- Decals naturally conform to any surface (floors, walls, corners) via normal-based orientation
+- Random scale (0.7–1.2) normally, 2x on death; 5 rays on damage, 12 rays on death
+- Random texture selection from `BLOOD_TEXTURES` array on each blood decal spawn
 
-- The player owns body physics, jump, hook flight/release and capsule restoration.
-  `player.grapple` owns acquisition and LOS. Production input uses `press_pull()`
-  and `release_pull()`; `request_hook()` is the legacy programmatic toggle.
-- InputMap action `grapple` covers hold-to-pull. `jump_or_dash` remains the jump
-  action. Press acquires, release immediately disengages and preserves momentum.
-  Auto-release consumes the press; acquiring again needs a fresh press. Pause,
-  focus loss and recovery cancel held input. Touch uses the same hold/release
-  dispatch; internal legacy signal names may remain.
-- `AnchorPull` integrates attraction with incoming radial/tangential velocity,
-  gravity and bounded horizontal steering. Release/arrival preserve velocity within the cap.
-  Momentum pulls also release after approaching and passing the fixture. Arrival
-  uses the actual collision-free body segment; colliding slide chords are not
-  treated as swept arrivals. An outside-radius pass uses the release cue.
-  Incoming motion away from the fixture may turn toward it before this guard arms.
-  Release at the first actual closest pass without a minimum-progress gate;
-  nearby overhead flybys at speed can release before building much lift.
-  Earlier courses retain fixed-speed flight. Manual pitch affects roof aiming.
-- `AirControl` redirects horizontal momentum, scales rates with analog strength,
-  and brakes opposing input before reversing. Keep vertical/no-input arcs and
-  grounded surf-bank behavior; wall contact retains the collision-projected tangent.
-- Acquire anchors through angular, range, base-frustum and collision checks.
-  Camera roll, dip and speed FOV must not change accepted targets.
-- `spring_pad.gd` owns one launch per physical entry. It checks approach height,
-  vertical velocity and forward movement, and resets its entry latch on exit.
-- Recording is bounded and separate from body physics. Practice clears samples;
-  only clean saved improvements emit PB-eligible recordings. Medals are per course.
-- The course clock advances only while RUNNING and unpaused. Checkpoints are
-  ordered. Recovery marks PRACTICE; a practice finish cannot replace a PB.
-- Retry recreates READY. Checkpoint recovery clears inputs, hook state, capsule
-  reduction, spring latches, camera offsets and particles.
-- The continuous main city opts into in-place sector retry on R and full clean
-  retry on Shift+R. Sector retry uses authored entry pose/velocity and marks the
-  full run PRACTICE. Comparison courses retain R for full retry. Sector records
-  and full-run PBs remain separate; artificial entry states cannot save records.
-- `ParkourJuice` is presentation only. It must never change body velocity,
-  transforms, collision, inputs, timing or grapple scoring. Strength zero is
-  neutral; pause freezes its clock and particle lifetimes. Finish bursts fade
-  naturally after gameplay becomes inactive.
-- HUD uses `PROCESS_MODE_ALWAYS` for pause controls; body and particles pause.
-  World screen distortion draws at CanvasLayer 0 before the HUD at layer 1.
+### HUD / Player
+- Gun is a `Sprite2D` (`GunSprite`) in a `Control` node inside `Hud` CanvasLayer
+- Weapon bob/sway driven in `hud.gd._update_weapon_bob_sway()` by translating `gun_sprite.position`
+- Screen shake in `player.gd` — offsets `camera.position` from `_camera_base_pos`
+- Speed lines driven by `player.velocity.length()` via `remap()` + `lerpf()` in `hud.gd`
+- Pause: `get_tree().paused` toggled in `hud.gd`; HUD CanvasLayer has `process_mode = ALWAYS`
 
-## Saves, rendering and audio
+### Audio (SoundManager)
+- Fire-and-forget: `AudioStreamPlayer` created, played, then `finished.connect(queue_free)`
+- `play_enemy_death()` picks randomly from two death sounds
+- All SFX constants are preloaded in `sound_manager.gd`
 
-PBs/splits live in `user://parkour_bests.cfg`; effects strength lives in
-`user://parkour_settings.cfg`. Native startup imports each legacy
-`Kill Bit` file only if its destination is missing. Keep both originals and new
-files intact. Tests must use isolated PB paths and never save real preferences.
+### Impact Pause
+- Every 5th kill: `Engine.time_scale = 0.0` for 0.02s
+- Uses `create_timer(duration, true, false, true)` — `ignore_time_scale = true` so timer runs in real time
 
-City scenery is static and collision-free. Preserve route body-corridor clearance,
-including lower recovery lanes; import rebaked OBJ meshes before visual audits.
+## Common Gotchas
+- **Sprite3D needs `shader_type spatial`** — canvas_item shaders don't work on 3D nodes
+- **`resource_local_to_scene = true`** on ShaderMaterials — required for per-instance shader params
+- **Export vars serialised as `null` in .tscn** — can happen when script changes after scene was created; remove the `= null` lines from the .tscn
+- **Double `body_entered` connections** — if a hurtbox script and a parent script both connect the same signal, both fire; architecture fix: only one script owns the response
+- **`await` in freeable nodes** — use `set_deferred` instead of `await get_tree().physics_frame` to avoid freed-lambda errors
+- **Lambda captures in tween callbacks** — lambdas in `fade_out_instance()` capture decal refs; DecalInstanceCompatibility guards with validity checks internally
+- **Compatibility mode** — no free ambient light; Level01.tscn needs `WorldEnvironment` + `DirectionalLight3D`
 
-Use the Compatibility renderer and explicit `WorldEnvironment` /
-`DirectionalLight3D` in each course. Keep screen effects simple, aspect-aware and
-clear in the center; preserve zero-strength color output. Duplicate effect
-materials per player instance. The particle pool must remain bounded.
+## Logging
+Uses the `Log` addon (autoloaded as `Log`):
+- `Log.info(msg, {dict})` — game state changes (kills, game start/over, pickups, enemy deaths)
+- `Log.dbg(msg, {dict})` — frequent events (damage, shots fired, hurtbox hits)
+- Raise `Log.current_log_level = Log.LogLevel.INFO` to silence debug spam in production
 
-`SoundManager` owns background music and short feedback sounds. Its
-`AudioStreamPlayer` children clean up on completion. Accelerated headless tests
-should stop playback before teardown so the audio mixer can release resources.
-`Log` provides the project logger; do not add frame-by-frame logs to normal play.
+## Repository boundary
 
-## Validation and build
+This repository contains KILL BIT combat. Parkour courses, city assets, timers,
+records and movement solvers are maintained separately in `../parkour_game`.
+Do not reintroduce those systems here. The title menu runs the two combat stages;
+normal combat uses hitscan shooting and staggered enemy lock/hook-smash.
+Keep the gun, health and ammunition HUD visible. Beat-gated hooks remain an
+isolated combat prototype, outside the normal campaign.
 
-Cyclops Level Builder 1.5.0 is installed and enabled in the source project
-(`addons/cyclops_level_builder/plugin.cfg`). Use it for future level geometry and
-blockouts: block/prism/cylinder/stair creation, face/edge/vertex editing, clipping,
-snapping and UV/material editing. Keep the editable authoring scene. Its Godot
-scene exporter converts Cyclops blocks to ordinary meshes and optional convex
-collision bodies, preserving collision layers/masks. Validate the exported
-capsule clearances, anchor LOS and checkpoints before replacing playable geometry.
-Current courses use authored boxes and baked meshes; they have no CyclopsBlock
-dependency. Web staging excludes Cyclops scripts and its autoload, so exported
-runtime scenes must work without the editor addon. Installation/configuration is
-confirmed from source; editor interaction is a separate check.
-
-Read `levels/parkour/README.md`, `ANCHOR_PULL.md`, `ROOFTOP.md` and `PLAYTEST.md` for commands and evidence limits.
-Use the actual capsule and collision geometry for route, jump, surf and hook
-checks. Preserve acquisition boundary, wall/LOS, checkpoint, clock persistence,
-pause and touch-dispatch assertions when refactoring. Engine validation is
-separate from human balance, comfort and physical-device handling.
-
-`./build_web.sh` stages the active project and creates `build/web/index.html`
-and `build/switchback-web.zip`. Exclude `archive/fps` from staging and export.
-Do not publish or claim a public release without explicit user authorization
-and fresh browser evidence. Keep game logic outside `addons/`; retain required
-test/dev tools without activating the archived FPS code.
+Never SSH to Ozstar; provide scripts for the user to run manually.
+Never add AI attribution or branding to branches, commits, PRs or artifacts.

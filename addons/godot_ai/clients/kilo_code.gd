@@ -11,14 +11,6 @@ func _init() -> void:
 		"windows": "$APPDATA/Code/User/globalStorage/kilocode.kilo-code/settings/mcp_settings.json",
 		"linux": "$XDG_CONFIG_HOME/Code/User/globalStorage/kilocode.kilo-code/settings/mcp_settings.json",
 	}
-	## globalStorage follows VS Code's user data, which the Flathub build keeps
-	## in its own app directory (see vscode.gd).
-	config_path_candidates = {
-		"linux": [
-			path_template["linux"],
-			"~/.var/app/com.visualstudio.code/config/Code/User/globalStorage/kilocode.kilo-code/settings/mcp_settings.json",
-		],
-	}
 	server_key_path = PackedStringArray(["mcpServers"])
 	## Kilo Code (like Roo) defaults a typeless entry to SSE transport, which
 	## returns HTTP 400 against our streamable-http endpoint on `/mcp`. Pin
@@ -43,3 +35,4 @@ func _init() -> void:
 		"disabledTools", "env",
 	])
 	command_timeout_fields = PackedStringArray(["timeout"])
+	command_supports_url_fallback = true
