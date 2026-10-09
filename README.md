@@ -1,5 +1,7 @@
 # KILL BIT
 
+[![KILL BIT cover](docs/marketing/killbit-cover.png)](https://avivajpeyi.itch.io/kill-bit)
+
 A fast Doom-style FPS with billboard enemies, shooting, enemy target locks,
 hook-smashes, health, ammunition, pickups and a black-and-white world with red
 blood accents. Start the two-stage combat campaign or choose FIRST BLOOD / THE BOX.
